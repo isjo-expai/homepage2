@@ -986,6 +986,7 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
  .sim .rf-right{min-height:515px}
 }
 </style>
+<link rel="stylesheet" href="assets/mining.css">
 </head>
 <body>
 <div id="pbar"></div><div id="sidenav" role="navigation" aria-label="섹션 바로가기"></div>
@@ -995,7 +996,7 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
     <a class="logo" href="#top"><img src="images_html/expai_logo_dark.png" alt="EXPAI"/></a>
     <ul>
       <li><a href="#brain">Episode Brain</a></li>
-      <li><a href="#mining">기술</a></li>
+      <li><a href="#mining">Episode Mining</a></li>
       <li><a href="#rc">제품</a></li>
       <li><a href="#reflex-live">시연</a></li>
       <li><a href="#bench">벤치마크</a></li>
@@ -1010,7 +1011,7 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
 </nav>
 <div id="mnav" onclick="this.classList.remove('open')">
 <a href="#brain">Episode Brain</a>
-<a href="#mining">기술</a>
+<a href="#mining">Episode Mining</a>
 <a href="#rc">제품</a>
 <a href="#reflex-live">시연</a>
 <a href="#bench">벤치마크</a>
@@ -1082,11 +1083,11 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
   <div class="wrap">
     <div class="sec-head">
 <div><div class="kick rv">EPISODE MINING · 연구 개발 알고리즘</div><h2 class="rv">작업 기록에서<br><em>전문가의 경험</em>을 찾습니다</h2></div>
-<p class="lead rv">Episode Mining은 흩어진 기록에서 판단의 단서를 찾는 연구입니다. 담당자가 근거를 확인하고 승인한 경험을 다음 작업에서 다시 활용합니다.</p>
+<p class="lead rv">작업지시서에는 점검 순서가 적혀 있습니다. 숙련자가 그 순서를 바꾼 이유는 어디에 남을까요? Episode&nbsp;Mining은 여러 기록에서 판단의 단서를 자동으로 찾는 연구입니다.</p>
     </div>
     <div class="mine">
       <div class="pipe rv" id="pipe">
-<div class="st card on"><div class="n">01</div><div><b>작업 기록</b><p>설비 신호와 알람, 생산 실적을 함께 봅니다.</p></div></div>
+<div class="st card on"><div class="n">01</div><div><b>작업 기록</b><p>설비 신호와 알람, 작업 로그를 함께 봅니다.</p></div></div>
 <div class="st card"><div class="n">02</div><div><b>사건 확인</b><p>반복된 작업과 평소와 다른 상황을 살핍니다.</p></div></div>
 <div class="st card"><div class="n">03</div><div><b>대응 확인</b><p>그때 담당자가 무엇을 보고 조치했는지 찾습니다.</p></div></div>
 <div class="st card"><div class="n">04</div><div><b>검토와 승인</b><p>현장의 확인을 거친 경험에 근거를 남깁니다.</p></div></div>
@@ -1103,12 +1104,134 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
         </div>
         <div class="acts">
 <div class="episode-card" id="episode-card"><small>Episode</small><b id="episode-id">EP-001</b><span>조작 → 판단 → 조치</span></div>
-          <div class="mine-note">2026년 12월 특허 출원<div class="more"><button data-detail="mining-info">연구와 가상 사례</button></div></div>
+          <div class="mine-note">2026년 12월 특허 출원<div class="more"><a href="#mining-flow">경험이 쌓이는 과정 ↓</a><button data-detail="mining-info">사례 요약</button></div></div>
         </div>
       </div>
     </div>
   </div>
 </section>
+<!-- ===== EPISODE MINING · 현장 기록과 승인 ===== -->
+<section id="mining-flow" class="em-chapter" aria-labelledby="em-flow-title">
+  <div class="wrap em-split">
+    <div class="rv">
+      <div class="kick">Episode Mining · 연구 개발 알고리즘</div>
+      <h2 id="em-flow-title">흩어진 작업 기록이<br><em>다음 판단의 근거</em>가 됩니다</h2>
+      <ol class="em-path">
+        <li><h3>경험 후보를 자동으로 찾습니다</h3>
+          <p>같은 작업의 로그, 센서 신호, 알람, 현장 영상, 작업지시서와 조치보고서를 함께 살핍니다.</p></li>
+        <li><h3>담당자가 검토하고 승인합니다</h3>
+          <p>무엇을 보고 어떤 조치를 했는지 확인합니다. 기록만으로 알 수 없는 이유는 담당자에게 묻습니다.</p></li>
+        <li><h3>Episode Brain에 근거와 함께 남깁니다</h3>
+          <p>당시의 상황과 판단, 실제 조치와 그 뒤에 관찰한 결과를 하나의 경험으로 묶습니다.</p></li>
+        <li><h3>다음 작업에서 다시 확인합니다</h3>
+          <p>독립 검증과 승인을 거친 판단 기능만 활용합니다. 담당자는 지금도 같은 조건인지 확인합니다.</p></li>
+      </ol>
+    </div>
+    <div class="rv em-example">
+      <img src="media/act_valve_poster.jpg" alt="설비를 점검하는 작업자의 손과 공구" loading="lazy" width="640" height="360">
+      <div class="em-paper">
+        <p>정비팀의 월 1회 정기 점검 · 가상 사례</p>
+        <div><b>Routine</b><div><h3>평소의 작업 순서</h3><p>지시서에 따라 벨트 장력, 베어링, 윤활 순으로 점검합니다.</p></div></div>
+        <div><b>Event</b><div><h3>점검 순서를 바꾼 날</h3><p>소음과 진동이 기록된 날에는 숙련자가 베어링부터 살폈습니다.</p></div></div>
+        <a href="#mining-demo">시간순으로 점검 기록 보기 <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EPISODE MINING · A2 가상 사례 ===== -->
+<section id="mining-demo" class="em-chapter dark" aria-labelledby="em-case-title">
+  <div class="wrap">
+    <div class="em-heading rv">
+      <div>
+        <div class="kick">Episode Mining · 연구 개발 알고리즘</div>
+        <h2 id="em-case-title">숙련자는 왜 <em>베어링부터</em> 점검했을까요?</h2>
+      </div>
+      <a href="#mining-research">연구 현황으로 이동 <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="em-replay rv" role="group" aria-label="정기 점검 기록 시뮬레이션">
+      <div class="em-order">
+        <p><b>월 1회 정기 점검</b><span>벨트 장력 → 베어링 → 윤활</span></p>
+        <span>가상 사례 · 재구성 예시 · 합성 데이터</span>
+      </div>
+      <div class="em-console">
+        <div class="em-trace">
+          <div class="em-sensor"><b>진동 센서</b><span>작업 순서 기준 · 구간별 예시</span></div>
+          <div class="em-plot" aria-hidden="true">
+            <svg viewBox="0 0 800 110" preserveAspectRatio="none">
+              <path class="em-rules" d="M0 20H800M0 55H800M0 90H800M100 0V110M300 0V110M500 0V110M700 0V110"/>
+              <g class="em-wave"><path/><path/><path/></g>
+            </svg>
+            <i></i><span class="em-unknown" hidden>?</span>
+          </div>
+          <div class="em-times" role="group" aria-label="시점 선택">
+            <button type="button" aria-current="step"><time>13:55</time>소음 확인</button>
+            <button type="button"><time>14:00</time>진동 증가</button>
+            <button type="button"><time>14:02</time>우선 점검</button>
+            <button type="button"><time>14:20</time>재측정</button>
+          </div>
+          <div class="em-record">
+            <div class="em-still" aria-hidden="true">
+              <img src="media/judge_tablet_poster.jpg" loading="lazy" width="640" height="360" alt="">
+              <img src="media/act_valve_poster.jpg" loading="lazy" width="640" height="360" alt="">
+              <span>현장 영상 예시</span>
+            </div>
+            <div class="em-log">
+              <b></b><h3></h3><p></p>
+            </div>
+          </div>
+        </div>
+        <div class="em-file">
+          <div class="em-status" role="group" aria-label="검토 단계 선택">
+            <button type="button">후보 Episode</button>
+            <button type="button">확인 필요</button>
+            <button type="button">승인 후</button>
+          </div>
+          <div class="em-summary">
+            <h3></h3>
+            <dl></dl>
+            <p></p>
+          </div>
+        </div>
+      </div>
+      <div class="em-controls">
+        <button type="button" class="em-play"><span aria-hidden="true">▶</span> 자동 재생</button>
+        <span class="em-hint">스크롤 또는 버튼으로 진행하세요</span>
+        <span class="em-count"></span>
+        <button type="button" class="em-prev" aria-label="이전 단계">←</button>
+        <button type="button" class="em-next"></button>
+      </div>
+      <p class="em-readout" role="status" aria-atomic="true"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EPISODE MINING · 연구 현황 ===== -->
+<section id="mining-research" class="em-chapter" aria-labelledby="em-research-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="kick">Episode Mining · 연구 개발 알고리즘</div>
+        <h2 id="em-research-title">다음 작업에 <em>무엇을</em><br>다시 쓸 수 있을까요?</h2>
+      </div>
+      <p class="lead">Episode Mining은 숙련자가 무엇을 보고 어떻게 대응했는지 찾습니다. <b>후보는 자동으로 찾고, 판단 기능은 독립 검증과 승인 후에만 다시 씁니다.</b></p>
+    </div>
+    <div class="rv">
+      <div class="em-comparison">
+        <div><span>접근 방식</span><span>현장에서 하는 일</span><span>다음 작업에 남는 것</span></div>
+        <div><h3>Episode Mining</h3><p>같은 작업의 여러 기록에서 전문가의 판단과 행동이 달라진 순간을 찾습니다.</p><p>근거와 조치, 후속 관찰을 연결한 Episode와 검증을 거쳐 승인한 판단 기능</p></div>
+        <div><h3>산업 AI 운영 플랫폼</h3><p>설비 상태와 품질을 예측하고 전문가의 판단을 지원합니다.</p><p>운영 중인 모델과 서비스, 예측 결과와 성능 기록</p></div>
+        <div><h3>일반 제조 AI Agent</h3><p>문서에서 근거를 찾아 질문에 답하고 업무 절차를 수행합니다.</p><p>검색할 문서와 도구, 업무 흐름과 설정 이력</p></div>
+      </div>
+      <div class="em-note">대표적인 접근 방식을 비교했습니다. 제품별 기능은 다를 수 있습니다.</div>
+      <div class="em-policy">
+        <div><h3>새 현장에서는 다시 검증합니다</h3><p>현장마다 데이터를 연결하고 권한을 설정한 뒤 검수를 거칩니다. 승인한 판단 기능도 그 현장의 근거로 적용 조건을 다시 확인합니다.</p></div>
+        <div><h3>2026년 12월 특허 출원</h3><div class="more"><button data-detail="approach">접근 방식 자세히 보기</button></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== AMI ===== -->
 <section id="ami">
   <div class="wrap ami">
@@ -1406,7 +1529,7 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
 <dialog id="mining-info" class="sheet" aria-labelledby="mining-title">
 <div class="appbar"><h2 id="mining-title">Episode Mining · 연구 개발 알고리즘</h2><button class="close" aria-label="닫기" autofocus>×</button></div>
 <div class="reading" tabindex="0" role="region" aria-labelledby="mining-title">
-<div><h3>현장 기록에서 판단의 단서를 찾습니다</h3><p>제조 전문가 학습 아키텍처(MERA)는 작업 로그, 센서·알람, 현장 영상, 작업지시서와 조치보고서를 함께 살펴 경험의 후보를 자동으로 찾습니다. 반복되는 정상 작업(Routine)과 예외 상황에서의 판단·조치(Event)를 근거와 함께 Episode Brain에 남기는 연구입니다. 예를 들어 정해진 포장 검사 흐름은 일상 작업이고, 줄무늬를 보고 재검사를 선택한 일은 예외 상황입니다. 2026년 12월 특허를 출원했습니다.</p></div>
+<div><h3>현장 기록에서 판단의 단서를 찾습니다</h3><p>Episode Mining(연구 개발 알고리즘)은 작업 로그, 센서·알람, 현장 영상, 작업지시서와 조치보고서를 함께 살펴 경험의 후보를 자동으로 찾습니다. 반복되는 정상 작업(Routine)과 예외 상황에서의 판단·조치(Event)를 근거와 함께 Episode Brain에 남기는 연구입니다. 예를 들어 정해진 포장 검사 흐름은 일상 작업이고, 줄무늬를 보고 재검사를 선택한 일은 예외 상황입니다. 2026년 12월 특허를 출원했습니다.</p></div>
 <div><h3>가상 사례 · 숙련자는 왜 베어링부터 점검했을까요?</h3><p>월 1회 정기 점검 지시서는 벨트 장력, 베어링, 윤활 순입니다. 정비팀은 평소 이 순서로 점검합니다. 이날은 13:55 순회 중 소음을 확인했고, 14:00 이후 주기적 진동이 증가했습니다. 현장 영상에는 베어링 부근의 고음이 남았습니다.</p></div>
 <div><h3>관찰한 사실과 확인할 내용을 구분합니다</h3><p>14:02 담당자는 베어링부터 점검하고 그리스를 보충했습니다. 14:20 재가동 후 진동을 다시 측정했습니다. 보충 효과는 확인되지 않았습니다. 순서를 바꾼 이유는 담당자에게 확인할 사항입니다.</p></div>
 <div><h3>독립검증과 승인 후에만 다시 씁니다</h3><p>후보와 근거를 검토해 판단 기능을 독립적으로 검증합니다. 공장기술·공장관리 Agent는 승인한 버전만 사용합니다. 예를 들어 2호기에서도 같은 진동과 소음이 관찰됐는지 먼저 묻습니다. 담당자의 판단과 후속 관찰을 새 경험으로 남깁니다.</p></div>
@@ -1416,7 +1539,7 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
 <div class="appbar"><h2 id="approach-title">다음 작업에 무엇을 다시 쓸 수 있나요?</h2><button class="close" aria-label="닫기" autofocus>×</button></div>
 <div class="reading" tabindex="0" role="region" aria-labelledby="approach-title">
 <div><h3>산업 AI 운영 플랫폼과 전문 Agent</h3><p>실시간 데이터, 현장 이력, 매뉴얼과 로그로 설비·품질을 예측하고 전문가의 판단을 지원합니다. 운영자는 모델 성능과 재검증 시점을 관리합니다. 운영 중인 모델과 서비스, 추론·성능 기록을 쌓고 새 현장 시스템과 특화 AI를 공통 운영 환경에 연결합니다.</p></div>
-<div><h3>일반 제조 AI Agent</h3><p>LLM과 문서 검색(RAG), 업무 흐름을 연결해 질문에 답하고 업무를 자동화합니다. 담당자가 지식원과 절차를 구성하고 중요 작업을 검토합니다. 문서 색인, 도구, 업무 흐름과 설정 이력을 활용하며 새 현장에 맞춰 자료·권한·도구와 절차를 조정합니다.</p></div>
+<div><h3>일반 제조 AI Agent</h3><p>문서 검색과 업무 흐름을 연결해 질문에 답하고 업무를 자동화합니다. 담당자가 지식원과 절차를 구성하고 중요 작업을 검토합니다. 문서 색인, 도구, 업무 흐름과 설정 이력을 활용하며 새 현장에 맞춰 자료·권한·도구와 절차를 조정합니다.</p></div>
 <div><h3>EXPAI Episode Mining · 연구 개발 알고리즘</h3><p>같은 작업의 센서, 영상, 작업 이력과 지시서를 함께 보고 숙련자가 판단이나 조치를 바꾼 단서를 찾습니다. 근거·조치·후속 관찰을 한 사건으로 연결합니다. 전문가가 검토하고 승인한 판단 기능을 새 현장에서 재검증합니다.</p></div>
 <div><h3>비교 범위</h3><p>산업 AI 유형은 2026년 12월 열람한 공개 제품 설명을, 일반 제조 AI는 전형적인 구성을 기준으로 정리했습니다. 개별 제품에는 승인·기억·영상 기능이 추가될 수 있습니다. 접근 방식만 비교하며 성능의 우열을 평가하지 않습니다.</p></div>
 </div></dialog>
@@ -1466,6 +1589,7 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
 <div><h3>협력 분야</h3><p>AI 기술과 운영 지원, AI 비전, 생산 현장의 OT 데이터, ERP·WMS 연계를 위해 외부 기술 파트너와 협력합니다. 전북 전주에서는 전북대학교와 MOU를 맺고 연구에 협력합니다.</p></div>
 </div></dialog>
 
+<script defer src="assets/mining.js"></script>
 <script>
 /* always start at the top (no browser scroll restoration on reload / back) */
 if('scrollRestoration' in history)history.scrollRestoration='manual'
@@ -1478,7 +1602,7 @@ const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
 new MutationObserver(()=>$('.burger').setAttribute('aria-expanded',$('#mnav').classList.contains('open'))).observe($('#mnav'),{attributes:true,attributeFilter:['class']})
 const nav=$('#nav');const navSc=()=>nav.classList.toggle('sc',scrollY>24);addEventListener('scroll',navSc,{passive:true});navSc()
 const navLinks=$$('#nav ul a:not(.cta)')
-$$('section[id]').forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id='#'+s.id;navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===id||(id==='#cortex-live'&&a.getAttribute('href')==='#reflex-live')))}}),{rootMargin:'-40% 0px -55% 0px'}).observe(s))
+$$('section[id]').forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=s.classList.contains('em-chapter')?'#mining':'#'+s.id;navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===id||(id==='#cortex-live'&&a.getAttribute('href')==='#reflex-live')))}}),{rootMargin:'-40% 0px -55% 0px'}).observe(s))
 /* reveal */
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'})
 $$('.rv').forEach(el=>ro.observe(el))
@@ -1537,7 +1661,7 @@ const overlay=()=>$('dialog[open],#film-modal.open,#email-modal.open,#bnModal.on
 /* ===== PAGE SNAP (wheel = one section) + side nav ===== */
 {
   const secs=$$('section'),sn=$('#sidenav'),pbar=$('#pbar')
-  const names={top:'처음',problem:'현장의 문제',brain:'Episode Brain',mining:'Episode Mining',ami:'AMI Core',rc:'제품','reflex-live':'공장기술','cortex-live':'공장관리','cs-live':'정비 상담',bench:'벤치마크',film:'영상',fields:'도입 사례',why:'도입 효과',growth:'주요 성과',locations:'거점과 협력',press:'언론 보도',contact:'문의'}
+  const names={top:'처음',problem:'현장의 문제',brain:'Episode Brain',mining:'Episode Mining','mining-flow':'경험의 축적','mining-demo':'베어링 점검 사례','mining-research':'접근 방식과 검증',ami:'AMI Core',rc:'제품','reflex-live':'공장기술','cortex-live':'공장관리','cs-live':'정비 상담',bench:'벤치마크',film:'영상',fields:'도입 사례',why:'도입 효과',growth:'주요 성과',locations:'거점과 협력',press:'언론 보도',contact:'문의'}
   secs.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',(i+1)+' '+names[s.id]);b.innerHTML='<span>'+(names[s.id]||s.id)+'</span>';b.onclick=()=>go(i);sn.appendChild(b)})
   const dots=$$('#sidenav button')
   let cur=0,lock=false,unlockAt=0
@@ -1547,6 +1671,12 @@ const overlay=()=>$('dialog[open],#film-modal.open,#email-modal.open,#bnModal.on
     pbar.style.width=(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%'}
   addEventListener('scroll',sync,{passive:true});sync()
   function go(i){i=clamp(i,0,secs.length-1);lock=true;cur=i;const top=i===secs.length-1?Math.min(document.documentElement.scrollHeight-innerHeight,secs[i].offsetTop):secs[i].offsetTop;scrollTo({top,behavior:reduced?'instant':'smooth'});setTimeout(()=>{lock=false;unlockAt=performance.now()},950)}
+  // Only advance the case in place when its full panel fits the desktop viewport.
+  function caseStep(s,dir){
+    const box=s.getBoundingClientRect()
+    return s.id==='mining-demo' && Math.abs(box.top)<6 && box.bottom<=innerHeight+6 &&
+      window.miningReplay?.step(dir)
+  }
   window.__go=go
   const legacy={'#products':'rc','#digital-brain':'brain'}
   if(legacy[location.hash])document.getElementById(legacy[location.hash]).scrollIntoView({behavior:'instant'})
@@ -1556,13 +1686,19 @@ const overlay=()=>$('dialog[open],#film-modal.open,#email-modal.open,#bnModal.on
     const dy=e.deltaY;if(Math.abs(dy)<(performance.now()-unlockAt<400?60:10))return
     const sc=e.target.closest&&e.target.closest('.rf-right,.cx-chat,.cx-left,.chap,.bn-stage');if(sc&&sc.scrollHeight>sc.clientHeight+2&&((dy>0&&sc.scrollTop+sc.clientHeight<sc.scrollHeight-2)||(dy<0&&sc.scrollTop>2)))return
     const s=secs[cur],top=s.offsetTop,bot=top+s.offsetHeight,y=scrollY,vh=innerHeight
+    if(caseStep(s,Math.sign(dy))){
+      e.preventDefault()
+      lock=true
+      setTimeout(()=>{lock=false;unlockAt=performance.now()},620)
+      return
+    }
     if(dy>0){if(bot-(y+vh)>6)return;if(cur<secs.length-1){e.preventDefault();go(cur+1)}}
     else{const atTop=cur===secs.length-1?(y-top<=6||document.documentElement.scrollHeight-innerHeight-y<=6):y-top<=6;if(!atTop)return;if(cur>0){e.preventDefault();go(cur-1)}}
   },{passive:false})
   addEventListener('keydown',e=>{if(!snapOn()||overlay()||e.defaultPrevented||e.target.closest("button,video,select,[contenteditable]")||['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return
     const s=secs[cur],top=s.offsetTop,bot=top+s.offsetHeight,y=scrollY,vh=innerHeight
-    if(['ArrowDown','PageDown',' '].includes(e.key)&&bot-(y+vh)<=6){e.preventDefault();go(cur+1)}
-    if(['ArrowUp','PageUp'].includes(e.key)&&y-top<=6){e.preventDefault();go(cur-1)}})
+    if(['ArrowDown','PageDown',' '].includes(e.key)&&bot-(y+vh)<=6){e.preventDefault();if(!caseStep(s,1))go(cur+1)}
+    if(['ArrowUp','PageUp'].includes(e.key)&&y-top<=6){e.preventDefault();if(!caseStep(s,-1))go(cur-1)}})
 }
 /* ===== 1. EPISODE MINER canvas ===== */
 function miner(cv,opts={}){
