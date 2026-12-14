@@ -1,0 +1,20 @@
+# Keep archives, editorial sources and review materials off GitHub Pages.
+exclude:
+  - "index_*.html"
+  - index_old.html
+  - index_260710.html
+  - index_v3_dark.html
+  - index_pre3d.html
+  - index_pre_renewal_20261214.html
+  - content
+  - docs
+  - images
+  - extracted_images
+  - ppt_images
+  - images_html
+  - media
+  - _review
+  - _brief
+  - README.md
+  - expai_logo_large.png
+  - expai_logo_resize.jpg

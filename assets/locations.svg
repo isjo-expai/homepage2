@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 480" fill="none" role="img" aria-label="판교와 지점 및 연구 협력 거점 약도">
+ <defs>
+  <pattern id="dot" width="5.8" height="5.8" patternUnits="userSpaceOnUse"><circle cx="2.9" cy="2.9" r="1.9" fill="#9cb8d9"/></pattern>
+  <g id="pin"><circle r="18" fill="currentColor" opacity=".14"/><circle r="8" fill="currentColor" stroke="white" stroke-width="3"/></g>
+ </defs>
+ <g fill="url(#dot)">
+  <path d="M131 93l8-12 13 1 7-13 14-8 12-2 5-9 18-3 12-14 25 6 12-5 10 4 15-7 16-19 7 15 13 24 19 31 19 22 14 24 15 18 8 28-4 22 3 38-4 25 13-4-12 31-5 19-18 26-24 16-7 10-21 6-7-6-2 16-10-1-10-15-9 11-7-7-5 13-11 4-6-22-10 4-1 21-12 9-8-17-8 9-9-4-8 14 6 11-14 7-12-14-5 14-9-7-8 18-17 7-14-5 10-14-10-9 1-18-7-15 8-11-12-13 10-12-3-19 18-12-10-8 21-17 7-12-8-16 11-8-16-20 4-23-9-19-9 5-8-10 7-18-9-5 11-13 10 3 8 14 12-4 5 12 3-9-1-13-12-7 2-14-11-10z"/>
+  <path d="M120 455l14-11 23-5 8 8-4 9-15 7-24 1zM288 376l7 2-1 15-9-2zM103 99l7-7 9 4-1 13-10 2zM98 353l7-11 7 10-9 14zM120 404l-6 11-7-5 5-10z"/>
+ </g>
+ <g stroke="#1464d6" stroke-width="1.6" fill="none">
+  <path d="M191 104 182 126Q259 107 316 214M182 126Q302 157 362 300"/>
+  <path d="M182 126Q145 200 187 279" stroke="#087970" stroke-dasharray="5 6"/>
+  <path d="M191 104 221 71h46M182 126l-39 22H93M318 214l36-25h30M362 300l23 26h27" stroke-width="1.1"/>
+  <path d="M187 279l-39 19H90" stroke="#087970" stroke-width="1.1"/>
+ </g>
+ <g color="#1565df">
+  <use href="#pin" x="191" y="104"/><use href="#pin" x="362" y="300"/>
+  <circle cx="316" cy="214" r="28" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-dasharray="3 3"/>
+  <circle cx="182" cy="126" r="24" fill="currentColor" opacity=".18"/>
+  <use href="#pin" x="182" y="126" color="#073d9f"/><use href="#pin" x="187" y="279" color="#087970"/>
+ </g>
+ <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="17" font-weight="bold" fill="#133668" stroke="#f4f7fb" stroke-width="6" paint-order="stroke">
+  <text x="273" y="77">강남</text><text x="84" y="154" text-anchor="end">판교</text>
+  <text x="393" y="195">경북</text><text x="420" y="331">울산</text><text x="82" y="303" fill="#087970" text-anchor="end">전주</text>
+ </g>
+</svg>
