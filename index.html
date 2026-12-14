@@ -865,6 +865,126 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
   #mining .mv{width:25%}
   #mining .mv.on{box-shadow:0 0 0 1px #89b2c7}
 }
+/* 현장 이미지와 시연 가독성 */
+.cinema .milling{object-position:57% center;filter:saturate(.36) contrast(.9) brightness(.87)}
+.cinema video:nth-child(3){filter:saturate(.31) contrast(.9) brightness(.88)}
+#cs-live{background:#182c3d}
+#cs-live .cs-demo{background:#213a50;border-color:#456074}
+#cs-live .cs-demo img{filter:saturate(.72) contrast(.81) brightness(1.29)}
+#cs-live .cs-desk>span,#cs-live .tabs button{color:#d9e6f1}
+#cs-live .tabs button{border-color:#658099}
+#cs-live .tabs button.on{background:#eff8ff;border-color:#eff8ff;color:#102d42}
+#cs-answer p{background:#126084;color:white}
+#cs-answer b{color:#b8e8ff}
+#cs-next{border-color:#86a2b9;color:white}
+.sim{--min-demo:13px}
+.sim :is(.sim-top .st,.sim-top .ttl,.tabs button,.tabs .note,.rf-cap small,.rf-step b,.rf-step .n,.rf-step .ex .k,.rf-step ol,.rf-step .rep,.rf-meta small,.rf-chart .lg,.rf-chart .stop span,.cx-kpi small,.cx-brief small,.cx-brief li i,.cx-learn small,.cx-learn .row,.msg .who,.msg .why,.msg table,.msg .req,.msg .ok,.bn-tabs button small,.bn-foot p){
+  font-size:var(--min-demo);letter-spacing:0;line-height:1.5
+}
+.sim :is(.msg .who,.bn-tabs button small,.rf-step b,.sim-top .ttl,.rf-chart .lg){color:#b6ccdc}
+.sim .rf-step.on b{color:#ffd3a4}
+.sim .bn-verdict.good{color:#fff;background:#09577a}
+.sim .rf-step{opacity:1}
+.sim .rf-meta div,.sim .cx-kpi div,.sim .tabs,.sim .view,.sim .rf-left,.sim .cx-left,.sim .cx-chat,.sim .bn-side,.sim .bn-win,.sim .rf-step>*{min-width:0}
+.sim .cx-chat{justify-content:flex-start;overflow:auto}
+.sim .cx-chat>:first-child{margin-top:auto}
+.sim .cx-chat>*{flex-shrink:0}
+#reflex-live .vid,#cortex-live .vid{display:block;aspect-ratio:auto;height:auto;max-height:none;overflow:hidden;border:0;background:#eef4f9;color:#10283e}
+.sim .demo-focus{overflow:hidden;aspect-ratio:3.52;max-height:245px;width:100%;position:relative;background:#e8eef3}
+.sim .demo-focus video{width:142%;max-width:none;height:auto;max-height:none;position:absolute;inset:0 auto auto 0;transform:translate(-1%,-10.5%);pointer-events:none}
+.demo-copy{padding:14px 18px;background:#f6f9fc;line-height:1.52;min-height:92px;border-top:1px solid #d1dde8}
+.demo-copy b{display:block;font-size:18px;letter-spacing:-.03em;color:#093d5c;margin-bottom:3px}
+.demo-copy span{font-size:15px;color:#273c52}
+.sim .rf-chart .lg{display:flex;flex-wrap:wrap;column-gap:10px}
+.sim .rf-chart .stop{align-items:flex-end;bottom:8px}
+.sim .rf-chart .stop span{padding:5px 10px;background:#471e26e6;color:#ffe6e6}
+.sim .msg .why{padding:8px 14px}
+#bnModal,#film-modal{flex-direction:column}
+#bnModal video{max-height:73svh}
+#film-modal .box{width:min(1200px,100%,calc(71svh * 16 / 9))}
+.movie-copy{font:450 16px/1.55 var(--sans);color:#eef7fc;max-width:min(96%,950px);margin-top:18px;text-align:center}
+.movie-copy b{margin-right:12px;color:#afe3ff}
+.movie-copy:empty{display:none}
+@media(min-width:1025px){
+ #reflex-live .demo-focus{max-height:clamp(114px,calc(100svh - 740px),225px)}
+ #cortex-live .demo-focus{max-height:clamp(115px,calc(100svh - 732px),220px)}
+ #reflex-live .rf-left{overflow-y:auto}
+ .cx-brief li{font-size:14px}
+ .cx-brief ul{column-gap:12px}
+ .sim .rf-chart{min-height:116px}
+ .sim .rf-meta div{padding:8px}
+ .sim .rf-hist{height:25px}
+}
+@media(min-width:1025px) and (max-height:849px){
+ #reflex-live .demo-focus{max-height:clamp(146px,calc(100svh - 571px),204px)}
+ #cortex-live .demo-focus{max-height:clamp(122px,calc(100svh - 641px),208px)}
+ .demo-copy{padding:10px 15px;min-height:77px}
+ .demo-copy b{font-size:16px}
+ .demo-copy span{font-size:14px}
+ .cx-brief small{display:none}
+ #cortex-live .cx-learn{display:none}
+ .cx-brief b{margin-bottom:4px}
+ .cx-brief li{padding:3px 0}
+ .sim .rf-right .rf-step{padding:9px 10px}
+ .sim .sim-top{padding-block:9px}
+}
+@media(max-width:700px){
+ .sim{--min-demo:12px}
+ #cs-live .cs-demo img{aspect-ratio:16/10}
+ .sim .demo-focus{aspect-ratio:2.8}
+ .sim .demo-focus video{width:178%;transform:translate(-10%,-10.5%)}
+ .demo-copy{padding:12px 14px;min-height:100px}
+ .demo-copy b{font-size:16px;line-height:1.4}
+ .demo-copy span{display:block;font-size:14px}
+ .sim .rf-right{height:auto;max-height:none;min-height:566px;overflow:visible}
+ .sim .cx-chat{height:445px}
+ .sim .msg{font-size:15px}
+ .sim .sim-top{gap:5px;padding:10px;flex-wrap:wrap}
+ .sim .sim-top .ttl{margin-left:0}
+ .sim .sim-top .st{padding:4px 6px}
+ .sim .rf-left,.sim .cx-left,.sim .rf-right,.sim .cx-chat,.bn-win .bn-stage{padding:14px 12px}
+ .sim .rf-chart{min-height:235px}
+ .sim .rf-chart .lg{column-gap:8px}
+ .sim .rf-chart .lg i{width:10px;margin-right:4px}
+ .sim .bn-tabs button{min-width:0}
+ .sim .bn-tabs button b,.sim .bn-tbl th,.sim .bn-tbl td,.sim .bn-tbl .c3{font-size:12px;word-break:keep-all;overflow-wrap:anywhere}
+ .sim .bn-tbl .c3{width:26%}
+ .sim .bn-tbl th:first-child{width:22%}
+ .sim .bn-foot p{font-size:13px}
+ .sim .bn-foot{align-items:stretch;flex-direction:column}
+ .sim .bn-play{align-self:flex-start}
+ .sim .bn-tabs{padding-inline:8px}
+ .sim .bn-win .bn-stage{min-height:380px;overflow:visible}
+ #bnModal{padding-inline:10px}
+ .movie-copy{font-size:15px}
+ .movie-copy b{display:block;margin:0 0 5px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #film-modal .box,#bnModal video{max-height:62svh}
+ .movie-copy{font-size:13px;margin-top:8px}
+}
+@media(min-width:1025px) and (max-height:960px){
+ #rf-steps{gap:6px;padding:10px 12px}
+ .sim #rf-steps .rf-step{padding:8px 10px}
+ .sim #rf-steps .rf-step:not(.on)>div:nth-child(2){display:flex;align-items:center;gap:10px}
+ #rf-steps .rf-step:not(.on) b{margin:0}
+ #rf-steps .rf-step:not(.on) p{font-size:14px}
+ #rf-steps .rf-step:not(.on) .ex{display:none}
+}
+@media(min-width:1025px) and (max-height:810px){
+ .sim #rf-steps .rf-step{padding:5px 9px;grid-template-columns:26px 1fr;align-items:center}
+ .sim #rf-steps .rf-step.on{align-items:start}
+ .sim #rf-steps .n{width:26px;height:26px}
+ #rf-steps .rf-step .ex img{max-height:88px}
+ #rf-steps .rf-step:not(.on) p{font-size:13px}
+}
+@media(max-width:700px){
+ #mining .mv{width:28%}
+ #mining .mv[data-i="0"]{left:18%!important}
+ #mining .mv[data-i="1"]{left:50%!important}
+ #mining .mv[data-i="2"]{left:82%!important}
+ .sim .rf-right{min-height:515px}
+}
 </style>
 </head>
 <body>
@@ -904,7 +1024,7 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
 <section id="top" class="dark">
   <div class="cinema" aria-hidden="true">
     <img class="scene active" src="images_html/v/veteran_v2.jpg" alt="" fetchpriority="high">
-    <video class="scene" src="media/act_hmi.mp4" muted playsinline loop preload="none" poster="media/act_hmi_poster.jpg"></video>
+    <img class="scene milling" src="images_html/v/ind_semi.jpg" alt="" decoding="async" fetchpriority="low">
     <video class="scene" src="media/judge_tablet.mp4" muted playsinline loop preload="none" poster="media/judge_tablet_poster.jpg"></video>
     <video class="scene" src="media/act_valve.mp4" muted playsinline loop preload="none" poster="media/act_valve_poster.jpg"></video>
   </div>
@@ -920,7 +1040,7 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
   </div>
   <div class="wrap hero-foot">
     <a href="#problem" class="scroll-next">아래로 스크롤 <span>↓</span></a>
-    <div class="film-strip"><span id="scene-name">베테랑의 시선</span><button aria-label="전문가 장면" aria-pressed="true"></button><button aria-label="설비 조작 장면" aria-pressed="false"></button><button aria-label="판단 장면" aria-pressed="false"></button><button aria-label="조치 장면" aria-pressed="false"></button><button id="hold" aria-label="자동 전환 멈추기">Ⅱ</button></div>
+    <div class="film-strip"><span id="scene-name">베테랑의 시선</span><button aria-label="전문가 장면" aria-pressed="true"></button><button aria-label="정밀가공 현장 장면" aria-pressed="false"></button><button aria-label="판단 장면" aria-pressed="false"></button><button aria-label="조치 장면" aria-pressed="false"></button><button id="hold" aria-label="자동 전환 멈추기">Ⅱ</button></div>
   </div>
 </section>
 <!-- ===== PROBLEM ===== -->
@@ -1037,7 +1157,7 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
         <div class="rf-left">
           <div class="tabs" id="rf-tabs"><button class="on" data-v="0">설비 이상 대응</button><button data-v="1">신호 판정 시뮬레이션</button><span class="note"></span></div>
           <div class="view on" data-v="0">
-            <div class="vid"><video src="media/reflex_demo.mp4" poster="media/reflex_demo_poster.jpg" muted loop playsinline preload="metadata"></video></div>
+            <div class="vid"><div class="demo-focus"><video src="media/reflex_demo.mp4" poster="media/reflex_demo_poster.jpg" muted loop playsinline preload="metadata"></video></div><div class="demo-copy"><b></b><span></span></div></div>
             <div class="rf-cap">
 <div><small>감지와 확인</small>이탈 신호와 과거 Episode에서 우선 조치를 찾습니다.</div>
 <div><small>판단 근거</small>정상 범위를 벗어난 구간과 알람 이력을 대조합니다.</div>
@@ -1075,7 +1195,7 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
       <div class="sim-top"><span class="d" style="background:#EF4444"></span><span class="d" style="background:#F59E0B"></span><span class="d" style="background:#10B981"></span><span class="ttl">공장관리 · 재구성 예시 · 합성 데이터</span><span class="st" id="cx-st">ONLINE</span></div>
       <div class="cx-body">
         <div class="cx-left">
-          <div class="vid"><video src="media/cortex_demo.mp4" poster="media/cortex_demo_poster.jpg" muted loop playsinline preload="metadata"></video></div>
+          <div class="vid"><div class="demo-focus"><video src="media/cortex_demo.mp4" poster="media/cortex_demo_poster.jpg" muted loop playsinline preload="metadata"></video></div><div class="demo-copy"><b></b><span></span></div></div>
           <div class="cx-brief" id="cx-brief">
             <small>TODAY'S BRIEF · 접속 즉시</small><b>오늘 확인할 생산 위험 3건</b>
             <ul>
@@ -1145,7 +1265,7 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
     </div>
   </div>
 </section>
-<div id="bnModal" role="dialog" aria-modal="true" aria-label="비교 영상" onclick="if(event.target===this)bnClose()"><button onclick="bnClose()" aria-label="닫기">×</button><video id="bnVid" src="media/bench_compare.mp4" poster="media/bench_compare_poster.jpg" controls playsinline preload="none"></video></div>
+<div id="bnModal" role="dialog" aria-modal="true" aria-label="비교 영상" onclick="if(event.target===this)bnClose()"><button onclick="bnClose()" aria-label="닫기">×</button><video id="bnVid" src="media/bench_compare.mp4" poster="media/bench_compare_poster.jpg" controls playsinline preload="none"></video><div class="movie-copy"></div></div>
 <!-- ===== FILM ===== -->
 <section id="film">
   <div class="wrap">
@@ -1260,7 +1380,7 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
     <div class="copy"><span>© 2026 EXPAI Inc. All rights reserved.</span><span class="mono" style="letter-spacing:2px;font-size:10.5px">EXPERTX</span></div>
   </div>
 </footer>
-<div id="film-modal" role="dialog" aria-modal="true" aria-label="영상 보기" onclick="if(event.target===this)closeFilm()"><button class="mx" onclick="closeFilm()" aria-label="닫기">&times;</button><div class="box" id="film-box"></div></div>
+<div id="film-modal" role="dialog" aria-modal="true" aria-label="영상 보기" onclick="if(event.target===this)closeFilm()"><button class="mx" onclick="closeFilm()" aria-label="닫기">&times;</button><div class="box" id="film-box"></div><div class="movie-copy"></div></div>
 <div id="email-modal" role="dialog" aria-modal="true" aria-labelledby="em-kind" onclick="if(event.target===this)closeEmail()">
   <div class="box">
     <button class="mx" onclick="closeEmail()" aria-label="닫기">&times;</button>
@@ -1369,7 +1489,7 @@ const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||e.tar
 $$('.grow .cnt').forEach(el=>co.observe(el))
 function onVisible(el,cb,th=.2){new IntersectionObserver(es=>es.forEach(e=>cb(e.isIntersecting)),{threshold:th}).observe(el)}
 /* demo videos: play only while visible */
-$$('.sim video').forEach(v=>onVisible(v,on=>{if(on&&!reduced)v.play().catch(()=>{});else v.pause()},.3))
+$$('.sim video').forEach(v=>onVisible(v.closest('.demo-focus'),on=>{if(on&&!reduced)v.play().catch(()=>{});else v.pause()},.3))
 /* Hero film strip */
 {
  const shots=$$('.scene'),btns=$$('.film-strip button[aria-pressed]'),hold=$('#hold')
@@ -1385,7 +1505,7 @@ $$('.sim video').forEach(v=>onVisible(v,on=>{if(on&&!reduced)v.play().catch(()=>
        else s.pause()
      }
    })
-   $('#scene-name').textContent=['베테랑의 시선','설비 조작','현장 판단','점검과 조치'][i]
+   $('#scene-name').textContent=['베테랑의 시선','정밀가공 현장','현장 판단','점검과 조치'][i]
    hold.textContent=paused?'▶':'Ⅱ'
    hold.setAttribute('aria-label',paused?'자동 전환 시작':'자동 전환 멈추기')
    if(run)timer=setTimeout(()=>play((i+1)%shots.length),5500)
@@ -1480,7 +1600,7 @@ function miner(cv,opts={}){
       // event marker + T+0 label
       ctx.strokeStyle='rgba(239,68,68,.55)';ctx.lineWidth=1;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(x,yTop-10);ctx.lineTo(x,H-26);ctx.stroke();ctx.setLineDash([])
       ctx.fillStyle='#EF4444';ctx.beginPath();ctx.arc(x,yAt(e.x),5,0,6.3);ctx.fill();ctx.strokeStyle='rgba(239,68,68,.45)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,yAt(e.x),10+4*Math.sin(t*4),0,6.3);ctx.stroke()
-      ctx.font='700 10px Pretendard Variable';ctx.fillStyle='#FCA5A5';ctx.fillText('EVENT',x+8,H-30)
+      ctx.font='700 10px Pretendard Variable';ctx.fillStyle='#FCA5A5';if(x>0&&x<W-52)ctx.fillText('EVENT',x+8,H-30)
       // timeline bar from event through the action moments
       const lastX=x+D[2],reach=Math.min(lastX,W-8)
       if(reach>x){ctx.strokeStyle='rgba(167,139,250,.6)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,H-18);ctx.lineTo(reach,H-18);ctx.stroke()}
@@ -1489,10 +1609,10 @@ function miner(cv,opts={}){
         ctx.strokeStyle='rgba(167,139,250,.55)';ctx.lineWidth=1;ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(mx,(opts.cardBottom||0)+i*10);ctx.lineTo(mx,H-18);ctx.stroke();ctx.setLineDash([])
         ctx.fillStyle='#A78BFA';ctx.beginPath();ctx.arc(mx,my,4,0,6.3);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(mx,my,1.6,0,6.3);ctx.fill()
         ctx.fillStyle='#A78BFA';ctx.beginPath();ctx.arc(mx,H-18,4.5,0,6.3);ctx.fill()
-        ctx.font='700 10px Pretendard Variable, sans-serif';ctx.fillStyle='#DDD6FE';ctx.fillText(ML[i],mx-9,H-4)
+        ctx.font='700 10px Pretendard Variable, sans-serif';ctx.fillStyle='#DDD6FE';if(mx>14&&mx<W-14)ctx.fillText(ML[i],mx-9,H-4)
         if(!e['c'+i]){e['c'+i]=1;opts.onChunk&&opts.onChunk(i,e)}}
       if(!e.st&&lastX<W*.55){e.st=1;eps.unshift({id:e.id,t0:t});if(eps.length>3)eps.pop();opts.onEpisode&&opts.onEpisode(e.id)}
-      if(e.st){ctx.font='700 9.5px Pretendard Variable';ctx.fillStyle='#C4B5FD';ctx.fillText('EP-'+String(e.id).padStart(3,'0'),x+D[2]+12,H-30)}}
+      if(e.st&&lastX>=0&&lastX<W-75){ctx.font='700 9.5px Pretendard Variable';ctx.fillStyle='#C4B5FD';ctx.fillText('EP-'+String(e.id).padStart(3,'0'),x+D[2]+12,H-30)}}
     opts.onFrame&&opts.onFrame(evs,off,W,D)
     while(evs.length&&evs[0].x-off<-260)evs.shift()
     eps.forEach((p,i)=>{if(opts.noStack)return;const k=clamp((t-p.t0)/.5,0,1);const y=44+i*46,w=196,x=W-w-14+(1-k)*30
@@ -1558,8 +1678,8 @@ function miner(cv,opts={}){
       tqEl.textContent=playing?'정상':'이탈'
     }else{seqT+=dt
       while(si<S.length&&seqT>=S[si][0]){const [_,k,fn]=S[si];si++
-        if(k<0){playing=true;badEl.textContent='없음';cycEl.textContent='진행 중';stEl.textContent='복구 완료 · 판정 재개';stEl.classList.remove('alert');stop.classList.remove('on');steps.forEach(s=>s.classList.remove('on'));setTimeout(()=>steps[0].parentNode.scrollTo({top:0,behavior:'smooth'}),1500);anomCyc=cycCur+9+Math.floor(Math.random()*4);setTimeout(()=>{if(playing)stEl.textContent='판정 중 · 정상'},2500);break}
-        steps.forEach((s,j)=>{s.classList.toggle('on',j===k);if(j<k)s.classList.add('done')});steps[k].querySelector('p').innerHTML=fn();const pn=steps[k].parentNode;requestAnimationFrame(()=>pn.scrollTo({top:Math.max(0,steps[k].offsetTop+steps[k].offsetHeight-pn.clientHeight+12),behavior:'smooth'}))}}
+        if(k<0){playing=true;badEl.textContent='없음';cycEl.textContent='진행 중';stEl.textContent='복구 완료 · 판정 재개';stEl.classList.remove('alert');stop.classList.remove('on');steps.forEach(s=>{s.classList.remove('on');const desc=s.querySelector('p');desc.textContent=desc.dataset.idle});setTimeout(()=>steps[0].parentNode.scrollTo({top:0,behavior:'smooth'}),1500);anomCyc=cycCur+9+Math.floor(Math.random()*4);setTimeout(()=>{if(playing)stEl.textContent='판정 중 · 정상'},2500);break}
+        steps.forEach((s,j)=>{s.classList.toggle('on',j===k);if(j<k){s.classList.add('done');const desc=s.querySelector('p');desc.textContent=desc.dataset.idle}});steps[k].querySelector('p').innerHTML=fn();const pn=steps[k].parentNode;requestAnimationFrame(()=>pn.scrollTo({top:Math.max(0,steps[k].offsetTop+steps[k].offsetHeight-pn.clientHeight+12),behavior:'smooth'}))}}
     if(W&&H)draw()
   }
   function draw(){
@@ -1578,8 +1698,9 @@ function miner(cv,opts={}){
       if(px!==null){ctx.strokeStyle=badPt?'#EF4444':'#38BDF8';ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.stroke()}
       px=x;py=y}
     const jx=W*.7;ctx.strokeStyle=playing?'rgba(52,211,153,.8)':'rgba(239,68,68,.9)';ctx.lineWidth=1.5;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(jx,0);ctx.lineTo(jx,H);ctx.stroke();ctx.setLineDash([])
-    ctx.font='700 9.5px Pretendard Variable';ctx.fillStyle=playing?'#6EE7B7':'#FCA5A5';ctx.fillText(playing?'JUDGE':'STOP',jx+6,14)
-    if(!playing){const ax=(anomCyc-cyc)*CYC-off+CYC*.58;ctx.fillStyle='rgba(239,68,68,.12)';ctx.fillRect(ax,0,CYC*.24,H);ctx.font='700 10px Pretendard Variable';ctx.fillStyle='#FCA5A5';ctx.fillText('ANOMALY',ax+4,30)}
+    const labelSize=innerWidth<=700?12:13
+    ctx.font='700 '+labelSize+'px "Pretendard Variable", sans-serif';ctx.fillStyle=playing?'#6EE7B7':'#FCA5A5';ctx.fillText(playing?'JUDGE':'STOP',jx+6,45)
+    if(!playing){const ax=(anomCyc-cyc)*CYC-off+CYC*.58;ctx.fillStyle='rgba(239,68,68,.12)';ctx.fillRect(ax,0,CYC*.24,H);ctx.fillStyle='#FCA5A5';ctx.fillText('이탈 신호',clamp(ax+4,8,W-68),65)}
   }
   requestAnimationFrame(frame)
   function showStep(k){
@@ -1600,7 +1721,18 @@ function miner(cv,opts={}){
   const chat=$('#cx-chat'),bar=$('#cx-bar'),lt=$('#cx-lt'),lv=$('#cx-lv'),k3=$('#cx-k3'),st=$('#cx-st')
   const wait=ms=>new Promise(r=>setTimeout(r,ms))
   let running=false,loopId=0
-  function el(html,cls){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;chat.appendChild(d);requestAnimationFrame(()=>chat.scrollTop=chat.scrollHeight);while(chat.children.length>6)chat.firstChild.remove();return d}
+  // Keep the newest complete turns in the animated transcript.
+  function fitChat(){
+    if(!chat.clientHeight)return
+    while(chat.children.length>1&&chat.scrollHeight>chat.clientHeight+1)chat.firstElementChild.remove()
+  }
+  new ResizeObserver(fitChat).observe(chat)
+  new MutationObserver(fitChat).observe(chat,{childList:true,attributes:true,attributeFilter:['class'],subtree:true})
+  function el(html,cls){
+    const d=document.createElement('div')
+    d.className='msg '+cls;d.innerHTML=html;chat.appendChild(d)
+    return d
+  }
   async function typing(ms){const d=document.createElement('div');d.className='typing';d.innerHTML='<i></i><i></i><i></i>';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;await wait(ms);d.remove()}
   async function user(t){const d=el('','u');for(let i=1;i<=t.length;i++){d.textContent=t.slice(0,i);await wait(26)}await wait(500)}
   async function agent(html,ms=900){const id=loopId;await typing(ms);if(id!==loopId)return document.createElement('div');return el('<span class="who">공장관리 Agent</span>'+html,'a')}
@@ -1675,6 +1807,49 @@ function miner(cv,opts={}){
   addEventListener('keydown',e=>{if(e.key==='Escape')bnClose()})
 }
 /* ===== FILM ===== */
+/* The original recording is anonymized. Keep its public explanation legible at any viewport size. */
+const sceneText={
+ reflex:[
+  [0,'이상 신호 확인','정상 범위를 벗어난 구간을 확인합니다. 설비 정지는 담당자가 결정합니다.'],
+  [9,'과거 Episode 검색','핵심 원인과 우선 조치를 정리하고 알람 이력과 관련 부위를 확인합니다.'],
+  [13,'판단 근거','정상 범위와 이탈 신호를 대조하고 공정 이력을 함께 봅니다.'],
+  [19,'점검과 복구','관련 부위의 소음과 유격을 점검하고 복구 후 시험 운전 결과를 기록합니다.'],
+  [23,'대응 보고서','이상 신호와 조치 내역을 정리해 다음 판단에 활용합니다.']
+ ],
+ cortex:[
+  [0,'오늘의 생산 브리핑','재작업 급증과 계획 미달 위험, 재공이 정체된 구간을 확인합니다.'],
+  [7,'공정별 생산량 비교','생산 작업 이력에서 영업일 기준으로 전월과 금월의 실적을 비교합니다.'],
+  [11,'계산 근거','계산에 쓴 원본 작업 이력과 기간을 담당자가 직접 확인할 수 있습니다.'],
+  [15,'추가 자료 요청','팀별 비교에는 담당 공정과 인원 자료가 필요합니다. 자료가 없으면 추정하지 않습니다.'],
+  [21,'의견 반영과 검증','담당자의 의견에 답변 근거를 첨부하고 같은 오류가 반복되는지 검증합니다.']
+ ],
+ bench:[
+  [0,'동일한 작업 이력','공정 지연, 재작업, 작업 중단을 구분하는 방식을 비교했습니다.'],
+  [11,'온톨로지 기반 비교군','사내에서 질문 후 탐색했습니다. 작은 이상이 큰 패턴에 묻혔고 원본 확인은 어려웠습니다.'],
+  [34,'최상위 AI 언어모델','작업 이력 전체를 외부로 전송했습니다. 같은 질문에도 답이 달라졌고 원본은 일부만 확인했습니다.'],
+  [52,'EXPAI Episode Brain','공장 안에서 정상 범주와 과거 조치를 미리 구성해 질문 전 이상을 알리고 원본을 제시했습니다.'],
+  [77,'비교 범위','자체 구현한 비교군으로 현재 서비스 기능을 비교했습니다. 상용 제품 직접 시험과 연구 개발 알고리즘은 제외했습니다.']
+ ]
+}
+function caption(video,key,target){
+ const cues=sceneText[key]
+ if(!cues){target.replaceChildren();return}
+ const title=document.createElement('b'),copy=document.createElement('span')
+ target.replaceChildren(title,copy)
+ let before
+ const sync=()=>{
+   let line=cues[0]
+   for(const cue of cues)if(cue[0]<=video.currentTime)line=cue
+   if(line===before)return
+   before=line;title.textContent=line[1];copy.textContent=line[2]
+ }
+ sync();video.addEventListener('timeupdate',sync);video.addEventListener('seeked',sync)
+}
+for(const key of ['reflex','cortex']){
+ const demo=document.getElementById(key+'-live')
+ caption($('.vid video',demo),key,$('.demo-copy',demo))
+}
+caption($('#bnVid'),'bench',$('#bnModal .movie-copy'))
 const FILMS=[
  {src:'assets/overview.mp4',tag:'COMPANY FILM',title:'베테랑의 경험을 잇는 ExpertX',dur:'0:31',poster:'media/expai_intro_poster.jpg',chapters:[[0,'ExpertX'],[4,'숙련자의 판단'],[12,'Episode Brain'],[16,'공장기술'],[21,'공장관리'],[26,'정비 상담']]},
  {src:'media/reflex_demo.mp4',tag:'공장기술 AGENT',title:'이상 신호부터 복구 기록까지',dur:'0:27',poster:'media/reflex_demo_poster.jpg',chapters:[[0,'설비 신호'],[9,'이력 검색'],[13,'판단 근거'],[19,'점검과 복구'],[23,'보고서']]},
@@ -1707,9 +1882,12 @@ function selectFilm(k){
 }
 function openFilm(k=0,t=0){
  $('#film-modal')._opener=document.activeElement
- $('#player video')?.pause();$('#film-modal').classList.add('open');$('#film-box').replaceChildren(movie(FILMS[k],t));$('#film-modal button').focus()
+ $('#player video')?.pause();$('#film-modal').classList.add('open');const v=movie(FILMS[k],t)
+ $('#film-box').replaceChildren(v)
+ caption(v,['','reflex','cortex'][k],$('#film-modal .movie-copy'))
+ $('#film-modal button').focus()
 }
-function closeFilm(){$('#film-modal').classList.remove('open');$('#film-box').replaceChildren()}
+function closeFilm(){$('#film-modal').classList.remove('open');$('#film-box').replaceChildren();$('#film-modal .movie-copy').replaceChildren()}
 $('#player').onkeydown=e=>{if(e.target===$('#player')&&['Enter',' '].includes(e.key)){e.preventDefault();playFilm()}}
 onVisible($('#film'),v=>{if(!v)$('#player video')?.pause()})
 {const f=$('#films');FILMS.forEach((m,k)=>{const b=document.createElement('button');if(!k)b.className='cur';b.innerHTML='<span class="th"><img loading="lazy" src="'+m.poster+'" alt=""/><i>'+m.dur+'</i></span><span><small>'+m.tag+'</small><b>'+m.title+'</b></span>';b.onclick=()=>selectFilm(k);f.appendChild(b)})
