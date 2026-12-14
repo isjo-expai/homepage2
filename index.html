@@ -1,141 +1,1221 @@
-<!doctype html>
-<html lang="ko" class="lazy">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>엑스파이 EXPAI | 제조 현장의 판단을 잇는 ExpertX</title>
-<meta name="description" content="베테랑에게 배우고, 현장 경험으로 진화하는 AI 플랫폼 ExpertX. 설비 이상 대응, 생산관리, 정비 상담 과정을 제품 시연으로 확인하세요.">
-<link rel="canonical" href="https://exp-ai.io/">
-<meta property="og:title" content="엑스파이 EXPAI | 제조 현장의 판단을 잇는 ExpertX">
-<meta property="og:description" content="베테랑에게 배우고, 현장 경험으로 진화하는 AI 플랫폼 ExpertX. 설비 이상 대응, 생산관리, 정비 상담 과정을 제품 시연으로 확인하세요.">
-<meta property="og:url" content="https://exp-ai.io/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="EXPAI">
-<meta property="og:image" content="https://exp-ai.io/assets/share.jpg">
-<meta property="og:image:alt" content="ExpertX 설비 이상 분석 화면 재구성 예시">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon_32.png">
-<link rel="apple-touch-icon" href="favicon_circle.png">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/expai-680.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/expai-450.woff2">
-<link rel="stylesheet" href="assets/site.css">
-<script defer src="assets/site.js"></script><script defer src="assets/story.js"></script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EXPAI | 제조 AI Agent 플랫폼 ExpertX</title>
+<meta name="description" content="베테랑에게 배우고, 현장 경험으로 진화하는 제조 AI 플랫폼 ExpertX. 설비 이상 대응부터 생산관리와 정비 상담까지 시연으로 확인하세요.">
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://exp-ai.io/"/>
+<meta property="og:title" content="EXPAI | 제조 AI Agent 플랫폼 ExpertX">
+<meta property="og:description" content="베테랑에게 배우고, 현장 경험으로 진화하는 AI 플랫폼">
+<meta property="og:image" content="https://exp-ai.io/media/expai_intro_poster.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#ffffff"/>
+<link rel="icon" type="image/png" sizes="32x32" href="images_html/favicon_32.png"/>
+<link rel="apple-touch-icon" href="images_html/favicon_circle.png"/>
+<link rel="preload" href="assets/expai-680.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="images_html/v/veteran_v2.jpg" as="image" fetchpriority="high">
+<style>
+:root{
+  --bg:#ffffff;--bg2:#F5F8FC;--ink:#0F172A;--ink2:#334155;--mute:#64748B;--line:#E2E8F0;--line2:#CBD5E1;
+  --sky:#0EA5E9;--sky2:#38BDF8;--deep:#0369A1;--violet:#6366F1;
+  --rf:#EA580C;--rf2:#FDBA74;--cx:#0369A1;--cx2:#7DD3FC;--ok:#059669;
+  --dark:#0B1220;--dark2:#111A2E;
+  --mono:'Pretendard Variable',ui-monospace,monospace;--sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --r:18px;--sh:0 24px 60px -28px rgba(15,23,42,.28),0 0 0 1px rgba(15,23,42,.05);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:hidden}
+body{word-break:keep-all;font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+section{position:relative;padding:80px 0;min-height:100vh;display:flex;align-items:center;z-index:1}
+section>.wrap{width:100%}
+.kick{display:inline-flex;align-items:center;gap:10px;font:600 12px var(--mono);letter-spacing:3px;color:var(--sky);text-transform:uppercase;margin-bottom:16px}
+.kick::before{content:'';width:22px;height:2px;border-radius:2px;background:var(--sky)}
+.kick.rf{color:var(--rf)}.kick.rf::before{background:var(--rf)}
+.kick.cx{color:var(--cx2)}.kick.cx::before{background:var(--cx2)}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.16;font-weight:800}
+h2{font-size:clamp(28px,3.6vw,48px)}
+h2 em,h1 em{font-style:normal;background:linear-gradient(120deg,var(--sky) 0%,var(--deep) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h2 em.rf{background:linear-gradient(120deg,#FDBA74,#F97316);-webkit-background-clip:text;background-clip:text}
+.dark h2 em{background:linear-gradient(120deg,#7DD3FC,#A5B4FC);-webkit-background-clip:text;background-clip:text}
+.lead{font-size:clamp(16px,1.25vw,19px);color:var(--ink2);line-height:1.7;margin-top:18px;max-width:640px}
+.lead b{color:var(--ink);font-weight:700}
+.sec-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:36px}
+.sec-head .lead{margin-top:0;max-width:none;padding-bottom:6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.dark{background:rgba(11,18,32,.9);color:#E2E8F0}
+.dark .kick{color:var(--sky2)}.dark h2{color:#fff}.dark .lead{color:#A5B4C8}.dark .lead b{color:#fff}
+.dark .card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);box-shadow:none}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:12px;font-weight:700;font-size:15px;transition:transform .25s,box-shadow .25s,background .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:var(--ink);color:#fff;box-shadow:0 10px 30px -12px rgba(15,23,42,.6)}
+.btn-p:hover{background:#1E293B}
+.btn-s{background:#fff;color:var(--ink);border:1.5px solid var(--line2)}
+.btn-s:hover{border-color:var(--ink)}
+.btn-sky{background:var(--sky);color:#fff;box-shadow:0 10px 30px -12px rgba(14,165,233,.7)}
+.btn .pl{width:26px;height:26px;border-radius:50%;background:var(--sky);display:flex;align-items:center;justify-content:center;flex:none}
+.btn .pl svg{width:10px;height:10px;margin-left:2px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+/* ===== NAV ===== */
+#nav{position:fixed;top:0;left:0;right:0;z-index:100;height:68px;display:flex;align-items:center;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+#nav.sc{background:rgba(255,255,255,.86);backdrop-filter:blur(18px);border-color:var(--line)}
+#nav .wrap{display:flex;align-items:center;justify-content:space-between;width:100%}
+#nav .logo img{height:30px}
+#nav ul{display:flex;gap:4px;list-style:none;align-items:center}
+#nav ul a{display:block;padding:8px 13px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink2);transition:background .2s,color .2s}
+#nav ul a:hover,#nav ul a.on{color:var(--ink);background:var(--bg2)}
+#nav ul a.cta{background:var(--ink);color:#fff;margin-left:8px;padding:9px 16px}
+#nav ul a.cta:hover{background:#1E293B}
+#nav .burger{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff}
+#nav .burger i{display:block;width:18px;height:2px;background:var(--ink);margin:3px auto;border-radius:2px}
+#mnav{position:fixed;inset:68px 0 auto 0;z-index:99;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px 18px;display:none;flex-direction:column;gap:2px}
+#mnav.open{display:flex}
+#mnav a{padding:12px 10px;font-weight:600;border-radius:10px}
+/* ===== HERO ===== */
+#top{padding:110px 0 60px;overflow:hidden;background:transparent}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,5.3vw,74px);letter-spacing:-.04em;line-height:1.06}
+.hero .lead{max-width:560px}
+.hero .cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+/* ===== PROBLEM ===== */
+#problem{background:rgba(245,248,252,.78);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.prob{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center}
+.prob .img{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3.4;box-shadow:var(--sh)}
+.prob .img img{width:100%;height:100%;object-fit:cover}
+.prob .img::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,23,42,.9),rgba(15,23,42,.05) 55%)}
+.prob .img blockquote{position:absolute;left:28px;right:28px;bottom:26px;color:#fff;font-size:clamp(20px,1.8vw,27px);font-weight:800;line-height:1.35;letter-spacing:-.02em;z-index:2}
+.prob .img blockquote small{display:block;font-size:13.5px;font-weight:500;color:#CBD5E1;margin-top:10px;letter-spacing:0}
+.gaps{display:grid;gap:12px;margin-top:30px}
+.gap{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:18px 20px;align-items:start}
+.gap .n{width:48px;height:48px;border-radius:14px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font:700 13px var(--mono);color:var(--sky)}
+.gap b{display:block;font-size:17px;margin-bottom:4px}
+.gap p{font-size:14px;color:var(--ink2);line-height:1.6}
+.gap.hit{border-color:rgba(14,165,233,.5);background:linear-gradient(135deg,#fff,#F0F9FF)}
+.gap.hit .n{background:var(--sky);color:#fff}
+/* ===== BRAIN ===== */
+#brain{padding:80px 0}
+.brain-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.layers{display:flex;flex-direction:column;gap:12px}
+.layer{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:18px 20px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);transition:border-color .4s,background .4s,transform .4s}
+.layer .ic{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font:700 12px var(--mono);letter-spacing:1px}
+.layer b{display:block;font-size:18px;color:#fff;margin-bottom:4px}
+.layer p{font-size:14px;color:#A5B4C8;line-height:1.6}
+.layer .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.layer .chips span{font:600 11px var(--mono);padding:4px 9px;border-radius:7px;background:rgba(255,255,255,.06);color:#CBD5E1}
+.layer.on{background:rgba(255,255,255,.07);border-color:rgba(56,189,248,.5);transform:translateX(6px)}
+.bstage{position:relative;aspect-ratio:1/0.9;width:100%;overflow:hidden}
+#brain,#mining,#rc,#ami,#problem,#why,#fields,#film{overflow:hidden}
+/* ===== MINING ===== */
+.mine{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center}
+#mining .sec-head{margin-bottom:26px}
+@media(max-height:900px) and (min-width:1025px){#mining .sec-head .lead{display:none}#mining .sec-head{grid-template-columns:1fr;margin-bottom:18px}.mine-vis{aspect-ratio:1/0.5}#mining{padding:70px 0 40px}}
+.pipe{display:grid;gap:8px}
+.pipe .st{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:12px 16px;transition:border-color .4s,box-shadow .4s,transform .4s}
+.pipe .st .n{width:40px;height:40px;border-radius:12px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font:700 12px var(--mono);color:var(--mute);transition:background .4s,color .4s}
+.pipe .st b{display:block;font-size:15px}
+.pipe .st p{font-size:12.5px;color:var(--ink2)}
+.pipe .st i{font:600 11px var(--mono);letter-spacing:1.5px;color:var(--mute);font-style:normal}
+.pipe .st.on{border-color:var(--sky);box-shadow:0 12px 30px -16px rgba(14,165,233,.5);transform:translateX(6px)}
+.pipe .st.on .n{background:var(--sky);color:#fff}
+.mine-vis{position:relative;border-radius:18px;overflow:hidden;background:#0B1220;aspect-ratio:1/0.58;box-shadow:var(--sh)}
+.mine-r{display:flex;flex-direction:column;gap:12px}
+.acts{display:grid;grid-template-columns:230px 1fr;gap:14px;align-items:center}
+.mv{position:absolute;left:0;top:14px;width:136px;border-radius:12px;overflow:hidden;background:#0B1220;border:2px solid rgba(167,139,250,.35);box-shadow:0 14px 30px -12px rgba(0,0,0,.8);opacity:0;transform:translate(-50%,0) scale(.9);transition:opacity .35s,transform .35s,border-color .3s;will-change:left;pointer-events:none}
+.mv video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.mv .al{padding:6px 9px 7px;background:#101a30;color:#fff}
+.mv small{display:block;font:700 9px var(--mono);letter-spacing:1.2px;color:#C4B5FD}
+.mv b{font-size:11px;line-height:1.3}
+.mv.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.mv.on{border-color:#A78BFA;box-shadow:0 0 0 4px rgba(167,139,250,.2),0 14px 30px -12px rgba(0,0,0,.8)}
+.act{position:relative;border-radius:14px;overflow:hidden;background:#0B1220;aspect-ratio:16/11;border:2px solid transparent;transition:border-color .3s,transform .3s,box-shadow .3s}
+.act video{width:100%;height:100%;object-fit:cover;opacity:.75;transition:opacity .3s}
+.act .al{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(0deg,rgba(11,18,32,.95),rgba(11,18,32,0));color:#fff}
+.act small{display:block;font:700 9.5px var(--mono);letter-spacing:1.5px;color:#C4B5FD}
+.act b{font-size:12.5px}
+.act .dot{position:absolute;right:10px;top:10px;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .2s,box-shadow .2s}
+.act.on{border-color:#A78BFA;transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(139,92,246,.7)}
+.act.on video{opacity:1}
+.act.on .dot{background:#A78BFA;box-shadow:0 0 0 5px rgba(167,139,250,.25)}
+.episode-card{border-radius:14px;padding:14px 14px;background:linear-gradient(135deg,#EEF2FF,#fff);border:1.5px solid #C7D2FE;display:flex;flex-direction:column;justify-content:center;gap:4px;opacity:.55;transform:scale(.97);transition:all .4s}
+.episode-card small{font:700 10px var(--mono);letter-spacing:2px;color:var(--violet)}
+.episode-card b{font:800 20px var(--mono);letter-spacing:-.03em}
+.episode-card span{font-size:11.5px;color:var(--ink2);line-height:1.4}
+.episode-card.on{opacity:1;transform:scale(1);border-color:var(--violet);box-shadow:0 16px 36px -18px rgba(99,102,241,.6)}
+.mine-note{font-size:13.5px;color:var(--ink2);line-height:1.6;margin:0}.mine-note b{color:var(--ink)}
+.mine-vis canvas{position:absolute;inset:0;width:100%;height:100%}
+.mine-vis .cap{position:absolute;left:18px;top:16px;font:600 10.5px var(--mono);letter-spacing:1.5px;color:#94A3B8}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px}
+.epi{padding:12px 16px 12px 18px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:2px}
+.epi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px}
+.epi.r::before{background:var(--rf)}.epi.c::before{background:var(--cx)}
+.epi small{display:block;font:600 9.5px var(--mono);letter-spacing:1.5px;margin-bottom:4px}
+.epi.r small{color:var(--rf)}.epi.c small{color:var(--cx)}
+.epi b{font-size:15px;display:block;margin-bottom:2px}
+.epi p{font-size:12px;color:var(--ink2);line-height:1.5}
+.epi .to{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font:700 10.5px var(--mono);letter-spacing:1px;padding:4px 9px;border-radius:7px;align-self:flex-start}
+.epi.r .to{background:#FFF7ED;color:var(--rf)}.epi.c .to{background:#EFF6FF;color:var(--cx)}
+/* ===== AMI ===== */
+#ami{background:rgba(245,248,252,.78);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding-bottom:110px}
+.ami{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.ami-word{font:900 clamp(64px,8vw,120px)/.95 var(--sans);letter-spacing:-.06em;background:linear-gradient(120deg,var(--ink) 0%,var(--sky) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ami-full{font:600 13px var(--mono);letter-spacing:4px;color:var(--mute);margin:8px 0 22px}
+.ami-full u{text-decoration:none;color:var(--ink);border-bottom:2px solid var(--sky)}
+.eq{display:flex;align-items:stretch;gap:10px;margin-top:26px;flex-wrap:wrap}
+.eq .tk{flex:1;min-width:150px;padding:16px 18px}
+.eq .tk small{display:block;font:600 10.5px var(--mono);letter-spacing:1.5px;color:var(--mute);margin-bottom:6px}
+.eq .tk b{font-size:15.5px;line-height:1.35}
+.eq .op{display:flex;align-items:center;font-size:24px;font-weight:300;color:var(--sky)}
+.eq .tk.res{border-color:var(--sky);background:linear-gradient(135deg,#fff,#EFF8FF)}
+.ami-r{position:relative}
+.ami-r .img{border-radius:22px;overflow:hidden;aspect-ratio:4/3;box-shadow:var(--sh)}
+.ami-r .img img{width:100%;height:100%;object-fit:cover}
+.steps{position:absolute;right:-18px;bottom:-40px;width:min(400px,92%);padding:20px 22px;background:#fff}
+.steps h4{font:600 11px var(--mono);letter-spacing:2.5px;color:var(--mute);margin-bottom:12px}
+.steps ol{list-style:none;display:grid;gap:9px}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;font-size:13.5px;color:var(--ink2)}
+.steps li .n{width:28px;height:28px;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;font:700 11px var(--mono);color:var(--sky)}
+.steps li b{color:var(--ink);display:block}
+.steps .pair{display:flex;gap:6px;margin-top:6px}
+.steps .pair i{font:700 10.5px var(--mono);padding:4px 8px;border-radius:7px;font-style:normal}
+/* ===== RC ===== */
+.rc{display:grid;grid-template-columns:1fr 64px 1fr;align-items:stretch;margin-top:8px}
+.rcc{overflow:hidden;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s}
+.rcc:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.rcc .ph{position:relative;aspect-ratio:16/6.4;overflow:hidden;background:#0B1220}
+.rcc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rcc .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,18,32,.9),rgba(11,18,32,0) 55%)}
+.rcc .ph .nm{position:absolute;left:22px;bottom:16px;z-index:2;color:#fff}
+.rcc .ph .nm b{display:block;font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.rcc .ph .nm span{font-size:13px;font-weight:600;color:#CBD5E1}
+.rcc .ph .tg{position:absolute;right:16px;top:14px;z-index:2;font:700 11px var(--mono);letter-spacing:1px;padding:6px 11px;border-radius:8px;color:#fff}
+.rcc .bd{padding:16px 22px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.ana{display:flex;gap:14px;align-items:center;padding:13px 14px;border-radius:14px}
+.ana .ic{flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.ana .ic svg{width:24px;height:24px}
+.ana small{display:block;font:700 10.5px var(--mono);letter-spacing:1.5px;margin-bottom:2px}
+.ana b{font-size:15px}
+.rcc .role{font-size:14.5px;color:var(--ink2);line-height:1.65}
+.rcc .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto}
+.rcc .chips div{padding:9px 11px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
+.rcc .chips small{display:block;font:600 10px var(--mono);color:var(--mute);letter-spacing:1px}
+.rcc .chips b{font-size:12.5px}
+.vs{display:flex;align-items:center;justify-content:center;position:relative}
+.vs::before{content:'';position:absolute;top:8%;bottom:8%;left:50%;width:1px;background:var(--line)}
+.vs span{position:relative;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:800 12px var(--mono)}
+.rcbar{margin-top:14px;text-align:center;padding:13px 20px;border-radius:14px;font-size:clamp(15px,1.3vw,19px);font-weight:800;background:linear-gradient(90deg,#FFF7ED,#fff 50%,#EFF6FF);border:1px solid var(--line)}
+.rcbar .r{color:var(--rf)}.rcbar .c{color:var(--cx)}
+/* ===== LIVE SIMS ===== */
+.sim{padding:76px 0 40px}
+.sim h2{font-size:clamp(24px,2.7vw,38px)}
+.sim .lead{font-size:15px;line-height:1.6}
+.sim .sec-head{margin-bottom:20px}
+.sim-win{border-radius:20px;overflow:hidden;background:#0E1729;border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 100px -40px rgba(0,0,0,.8);height:calc(100vh - 290px);min-height:420px;max-height:820px;display:flex;flex-direction:column}
+.sim-top{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02)}
+.sim-top .d{width:10px;height:10px;border-radius:50%}
+.sim-top .ttl{font:600 11px var(--mono);letter-spacing:2px;color:#94A3B8;margin-left:8px}
+.sim-top .st{margin-left:auto;font:700 10.5px var(--mono);letter-spacing:1.5px;padding:5px 10px;border-radius:7px;background:rgba(16,185,129,.12);color:#6EE7B7;border:1px solid rgba(16,185,129,.3);transition:all .3s;white-space:nowrap}
+.sim-top .st.alert{background:rgba(239,68,68,.14);color:#FCA5A5;border-color:rgba(239,68,68,.4)}
+.tabs{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tabs button{font:600 11px var(--mono);letter-spacing:1px;padding:7px 12px;border-radius:8px;color:#94A3B8;border:1px solid rgba(255,255,255,.1);transition:all .25s}
+.tabs button.on{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)}
+.tabs .note{margin-left:auto;font:500 10.5px var(--mono);color:#64748B}
+.view{display:none}.view.on{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+.vid{position:relative;border-radius:12px;overflow:hidden;background:#F3F6FA;aspect-ratio:1800/790;border:1px solid rgba(255,255,255,.08);flex:none;max-height:min(46vh,420px);width:100%}
+.vid video{max-height:100%}
+.vid video{width:100%;height:100%;object-fit:contain}
+.vid .bdg{position:absolute;left:12px;top:10px;font:700 10px var(--mono);letter-spacing:1.5px;padding:5px 9px;border-radius:7px;background:rgba(11,18,32,.75);color:#fff;border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(6px)}
+.vid .bdg i{color:#EF4444;font-style:normal;margin-right:5px;animation:blink 1.2s infinite}
+/* 공장기술 */
+.rf-body{display:grid;grid-template-columns:1.35fr 1fr;flex:1;min-height:0}
+.rf-left{padding:16px 18px;border-right:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden}
+.rf-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rf-meta div{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.rf-meta small{display:block;font:600 9.5px var(--mono);letter-spacing:1.5px;color:#64748B}
+.rf-meta b{display:block;font:700 16px var(--mono);color:#F1F5F9;margin-top:4px;letter-spacing:-.02em}
+.rf-meta b.warn{color:#FCA5A5}
+.rf-chart{position:relative;flex:1;min-height:250px;border-radius:12px;background:#0B1220;border:1px solid rgba(255,255,255,.07);overflow:hidden}
+.rf-chart canvas{position:absolute;inset:0;width:100%;height:100%}
+.rf-chart .lg{position:absolute;left:12px;top:10px;display:flex;gap:12px;font:600 10px var(--mono);letter-spacing:1px;color:#94A3B8}
+.rf-chart .lg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.rf-chart .stop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .3s}
+.rf-chart .stop.on{opacity:1}
+.rf-chart .stop span{font:700 12px var(--mono);letter-spacing:3px;padding:10px 18px;border-radius:10px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.5);color:#FCA5A5;backdrop-filter:blur(4px)}
+.rf-hist{display:flex;gap:6px;align-items:flex-end;height:38px}
+.rf-hist i{flex:1;background:rgba(16,185,129,.35);border-radius:3px 3px 0 0;height:40%;transition:height .3s}
+.rf-hist i.bad{background:#EF4444;height:100%}
+.rf-cap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:none}
+.rf-cap div{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);font-size:12.5px;color:#CBD5E1;line-height:1.5}
+.rf-cap small{display:block;font:600 9.5px var(--mono);letter-spacing:1.5px;color:#FDBA74;margin-bottom:3px}
+.rf-right{padding:14px 16px;display:flex;flex-direction:column;gap:7px;overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
+.rf-step{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02);opacity:.45;transition:all .4s}
+.rf-step .n{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font:700 11px var(--mono);background:rgba(255,255,255,.06);color:#94A3B8}
+.rf-step b{display:block;font:700 11px var(--mono);letter-spacing:2px;color:#94A3B8;margin-bottom:3px}
+.rf-step p{font-size:13px;color:#CBD5E1;line-height:1.55;min-height:20px}
+.rf-step p em{font-style:normal;color:#FDBA74;font-weight:700}
+.rf-step.on{opacity:1;border-color:rgba(249,115,22,.5);background:rgba(249,115,22,.06)}
+.rf-step.on .n{background:var(--rf);color:#fff}
+.rf-step.on b{color:#FDBA74}
+.rf-step.done{opacity:.85}
+.rf-step.done .n{background:rgba(16,185,129,.2);color:#6EE7B7}
+.rf-step .ex{display:none;margin-top:8px;gap:8px}
+.rf-step.on .ex,.rf-step.done .ex{display:grid}
+.rf-step .ex img{width:100%;max-height:120px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,.1)}
+.rf-step .ex .k{font:600 10px var(--mono);letter-spacing:1px;color:#94A3B8}
+.rf-step ol{margin:6px 0 0 16px;font-size:12.5px;color:#CBD5E1;line-height:1.7}
+.rf-step .rep{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);font-size:12.5px;color:#A7F3D0}
+.rf-step .rep svg{width:16px;height:16px;flex:none}
+/* 공장관리 */
+.cx-body{display:grid;grid-template-columns:1.1fr 1fr;flex:1;min-height:0}
+.cx-left{padding:16px 18px;border-right:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
+.cx-brief{padding:12px 14px;flex:none;border-radius:14px;background:rgba(3,105,161,.16);border:1px solid rgba(56,189,248,.35)}
+.cx-brief small{display:block;font:600 10.5px var(--mono);letter-spacing:2px;color:#7DD3FC;margin-bottom:8px}
+.cx-brief b{display:block;font-size:15px;color:#fff;margin-bottom:8px}
+.cx-brief li{list-style:none;display:flex;gap:10px;align-items:center;font-size:13px;color:#CBD5E1;padding:7px 0;border-top:1px solid rgba(255,255,255,.07)}
+.cx-brief li i{font:700 10px var(--mono);padding:3px 7px;border-radius:6px;font-style:normal;flex:none}
+.cx-brief li i.h{background:rgba(239,68,68,.16);color:#FCA5A5}.cx-brief li i.m{background:rgba(245,158,11,.16);color:#FCD34D}.cx-brief li i.l{background:rgba(56,189,248,.16);color:#7DD3FC}
+.cx-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:none}
+.cx-kpi div{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.cx-kpi small{display:block;font:600 9.5px var(--mono);letter-spacing:1.5px;color:#64748B}
+.cx-kpi b{display:block;font:700 18px var(--mono);color:#F1F5F9;margin-top:4px;letter-spacing:-.02em}
+.cx-learn{margin-top:auto;padding:12px 14px;flex:none;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+.cx-learn small{display:block;font:600 10.5px var(--mono);letter-spacing:2px;color:#94A3B8;margin-bottom:8px}
+.cx-learn .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.cx-learn .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38BDF8,#34D399);transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+.cx-learn .row{display:flex;justify-content:space-between;font:600 11px var(--mono);color:#CBD5E1;margin-top:8px}
+.cx-learn .row b{color:#6EE7B7}
+.cx-chat{padding:16px 16px;display:flex;flex-direction:column;gap:10px;overflow:auto;overflow-x:hidden;min-height:0;justify-content:flex-end;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
+.msg{max-width:92%;min-width:0;padding:11px 14px;overflow-wrap:anywhere;border-radius:14px;font-size:13.5px;line-height:1.6;animation:up .4s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.msg.u{align-self:flex-end;background:var(--sky);color:#fff;border-bottom-right-radius:4px}
+.msg.a{align-self:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#E2E8F0;border-bottom-left-radius:4px}
+.msg.a b{color:#fff}.msg.a em{font-style:normal;color:#7DD3FC;font-weight:700}
+.msg .who{display:block;font:600 9.5px var(--mono);letter-spacing:2px;color:#7DD3FC;margin-bottom:5px}
+.msg .why{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:700 11px var(--mono);letter-spacing:1px;padding:6px 10px;border-radius:8px;background:rgba(56,189,248,.14);color:#7DD3FC;border:1px solid rgba(56,189,248,.35);cursor:pointer}
+.msg table{width:100%;border-collapse:collapse;margin-top:10px;font:500 11.5px var(--mono);display:none;table-layout:fixed}
+.msg.open table{display:table}
+.msg td{padding:5px 8px;border-top:1px solid rgba(255,255,255,.08);color:#CBD5E1;overflow-wrap:anywhere}
+.msg td:last-child{text-align:right;color:#fff}
+.msg .req{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:9px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);font-size:12.5px;color:#FCD34D}
+.msg .ok{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:9px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);font-size:12.5px;color:#A7F3D0}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.05)}
+.typing i{width:6px;height:6px;border-radius:50%;background:#7DD3FC;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+/* ===== FILM ===== */
+.film{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.player{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:var(--sh);cursor:pointer}
+.player img,.player iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.player .play{position:absolute;left:28px;bottom:28px;width:76px;height:76px;border-radius:50%;background:var(--sky);display:flex;align-items:center;justify-content:center;animation:pl 2.4s infinite;transition:transform .3s}
+.player:hover .play{transform:scale(1.06)}
+.player .play svg{width:26px;height:26px;margin-left:5px}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(14,165,233,.5)}70%{box-shadow:0 0 0 18px rgba(14,165,233,0)}100%{box-shadow:0 0 0 0 rgba(14,165,233,0)}}
+.player .dur{position:absolute;right:16px;bottom:16px;font:600 12px var(--mono);color:#fff;background:rgba(0,0,0,.6);padding:5px 10px;border-radius:7px}
+.player.on .play,.player.on .dur,.player.on img{display:none}
+.films{display:flex;flex-direction:column;gap:8px}
+.films button{display:flex;gap:12px;align-items:center;padding:8px;border-radius:14px;text-align:left;border:1px solid var(--line);background:#fff;transition:border-color .25s,background .25s;width:100%}
+.films button:hover{border-color:var(--line2)}
+.films button.cur{border-color:var(--sky);background:#F0F9FF}
+.films .th{position:relative;flex:none;width:104px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0B1220}
+.films .th img{width:100%;height:100%;object-fit:cover}
+.films .th i{position:absolute;right:4px;bottom:4px;font:600 9.5px var(--mono);font-style:normal;color:#fff;background:rgba(0,0,0,.7);padding:1px 5px;border-radius:4px}
+.films small{display:block;font:600 10px var(--mono);letter-spacing:1.5px;color:var(--sky);margin-bottom:3px}
+.films b{display:block;font-size:13.5px;line-height:1.35}
+.chap{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);max-height:272px;overflow:auto}
+.chap h5{font:600 10.5px var(--mono);letter-spacing:2.5px;color:var(--mute);margin:0 8px 6px}
+.chap button{display:flex;gap:12px;align-items:baseline;width:100%;padding:6px 10px;border-radius:8px;font-size:13px;color:var(--ink2);text-align:left}
+.chap button b{font:600 11.5px var(--mono);color:var(--sky);min-width:34px}
+.chap button:hover,.chap button.cur{background:var(--bg2);color:var(--ink)}
+.chap.off{display:none}
+.yt{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--ink2);padding:4px 8px}
+.yt svg{width:20px;height:20px}
+/* ===== FIELDS ===== */
+#fields{background:rgba(245,248,252,.78);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.flds{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fld{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/3.6}
+.fld img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.fld:hover img{transform:scale(1.06)}
+.fld::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,23,42,.92),rgba(15,23,42,.1) 60%)}
+.fld div{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;color:#fff}
+.fld small{font:600 10.5px var(--mono);letter-spacing:2px;color:#7DD3FC}
+.fld b{display:block;font-size:20px;margin:4px 0}
+.fld span{font-size:12.5px;color:#CBD5E1}
+.creds{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.cred{display:flex;gap:14px;align-items:center;padding:16px 18px}
+.cred .ic{flex:none;width:44px;height:44px;border-radius:12px;background:#EFF8FF;display:flex;align-items:center;justify-content:center}
+.cred .ic svg{width:22px;height:22px}
+.cred b{display:block;font-size:15px}.cred span{font-size:12.5px;color:var(--mute)}
+/* ===== WHY ===== */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.dl{display:grid;gap:10px;margin-top:26px}
+.dl>div{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:16px 18px}
+.dl .no{font:800 20px var(--mono);color:var(--sky)}
+.dl b{display:block;font-size:16px;margin-bottom:3px}
+.dl p{font-size:13.5px;color:var(--ink2);line-height:1.55}
+.grow{padding:28px}
+.grow h4{font:600 11px var(--mono);letter-spacing:3px;color:var(--mute)}
+.grow .big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.grow .big div{padding:16px 18px;border-radius:14px;background:#F0F9FF;border:1px solid #BAE6FD}
+.grow .big b{display:block;font:800 clamp(28px,2.8vw,40px)/1 var(--mono);letter-spacing:-.04em}
+.grow .big span{display:block;font-size:12.5px;color:var(--ink2);margin-top:8px;line-height:1.5}
+.loop{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.loop .nd{padding:14px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);text-align:center}
+.loop .nd b{display:block;font-size:14px}.loop .nd span{font-size:11.5px;color:var(--ink2);line-height:1.5}
+.loop .ar{font:600 10.5px var(--mono);color:var(--mute);text-align:center}.loop .ar i{display:block;font-style:normal;color:var(--sky);font-size:18px}
+.lock{display:flex;gap:10px;align-items:center;margin-top:14px;padding:11px 14px;border-radius:12px;background:#ECFDF5;border:1px solid #A7F3D0;font-size:12.5px;color:#065F46}
+.lock svg{flex:none;width:18px;height:18px}
+/* ===== CONTACT ===== */
+#contact{padding:70px 0 0;min-height:auto;display:block}
+.ct{position:relative;border-radius:28px;overflow:hidden;background:var(--dark);color:#fff;padding:52px 48px}
+.ct img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.ct::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(11,18,32,.3),rgba(11,18,32,.95) 70%)}
+.ct .in{position:relative;z-index:2;text-align:center}
+.ct h2{color:#fff}.ct .lead{color:#A5B4C8;margin:16px auto 0;max-width:720px}
+.ct .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;text-align:left}
+.ct .cc{padding:18px 20px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:8px;transition:transform .4s,border-color .3s}
+.ct .cc:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.6)}
+.ct .cc .ic{width:40px;height:40px;border-radius:11px;background:rgba(56,189,248,.14);display:flex;align-items:center;justify-content:center}
+.ct .cc .ic svg{width:22px;height:22px}
+.ct .cc b{font-size:17px;margin-top:4px}.ct .cc span{font-size:13px;color:#A5B4C8;line-height:1.55}
+.ct .cc i{margin-top:auto;padding-top:8px;font:700 11px var(--mono);letter-spacing:2px;color:#7DD3FC;font-style:normal}
+.ct .foot{display:flex;justify-content:center;gap:28px;align-items:center;margin-top:22px;flex-wrap:wrap;font-size:13px;color:#A5B4C8}
+.ct .foot b{color:#fff}
+.ct .foot a.m{font:600 14px var(--mono);color:#7DD3FC;border-bottom:1px solid rgba(125,211,252,.4)}
+footer{padding:28px 0 22px;position:relative;z-index:1}
+.ft{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.ft img{height:26px;margin-bottom:12px}
+.ft p{font-size:13px;color:var(--mute);line-height:1.7}
+.ft h5{font:600 10.5px var(--mono);letter-spacing:3px;color:var(--mute);margin-bottom:10px}
+.ft a{display:block;font-size:13px;color:var(--ink2);padding:2px 0}
+.ft a:hover{color:var(--ink)}
+.copy{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:14px;font-size:12.5px;color:var(--mute)}
+@media(max-height:900px) and (min-width:1025px){.ct{padding:40px 44px}.ct .lead{display:none}.ct .cards{margin-top:22px}.ft{display:none}#contact{padding-top:60px}}
+/* ===== BACKGROUND NEURAL FIELD ===== */
+#top>.wrap{position:relative;z-index:1}
+#sidenav{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:9px}
+#sidenav button{position:relative;width:8px;height:8px;border-radius:50%;background:rgba(15,23,42,.18);transition:transform .3s,background .3s}
+#sidenav button.on{background:var(--sky);transform:scale(1.5);box-shadow:0 0 0 4px rgba(14,165,233,.15)}
+#sidenav button span{position:absolute;right:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font:600 11px var(--mono);letter-spacing:1px;color:var(--ink);background:#fff;border:1px solid var(--line);padding:4px 9px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
+#sidenav button:hover span{opacity:1}
+#sidenav.dk button{background:rgba(255,255,255,.28)}#sidenav.dk button.on{background:#7DD3FC}
+#pbar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--sky),var(--violet));z-index:101;width:0}
+@media(max-height:900px) and (min-width:1025px){.rf-cap,.cx-kpi{display:none}.sim .lead{display:none}.sim .sec-head{grid-template-columns:1fr}}
+@media(max-height:760px) and (min-width:1025px){.cx-learn{display:none}.sim-win{height:calc(100vh - 230px)}}
+/* modals */
+#film-modal,#email-modal{position:fixed;inset:0;z-index:200;background:rgba(3,5,10,.9);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+#film-modal.open,#email-modal.open{display:flex}
+#film-modal .box{position:relative;width:min(1200px,100%,calc(88vh*16/9));aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+#film-modal .box iframe{width:100%;height:100%;border:0;display:block}
+.mx{position:absolute;top:18px;right:22px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:22px;z-index:2}
+#email-modal .box{background:#fff;border-radius:18px;padding:32px;width:min(480px,100%);position:relative;color:var(--ink)}
+#email-modal h3{font-size:20px;margin-bottom:4px}
+#email-modal p{font-size:13px;color:var(--mute);margin-bottom:18px}
+#email-modal label{display:block;font:600 11px var(--mono);letter-spacing:1.5px;color:var(--mute);margin:12px 0 5px}
+#email-modal input,#email-modal textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:14px;outline:none;transition:border-color .2s}
+#email-modal input:focus,#email-modal textarea:focus{border-color:var(--sky)}
+#email-modal .mx{background:var(--bg2);color:var(--ink);top:14px;right:14px;width:36px;height:36px;font-size:18px}
+/* ===== BENCHMARK ===== */
+.bn-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:22px;align-items:stretch}
+.bn-win{height:min(calc(100vh - 300px),650px);min-height:520px}
+#bench .sim-top .ttl{font:700 13px var(--sans);letter-spacing:.2px;color:#CBD5E1}
+.bn-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bn-tabs button{all:unset;cursor:pointer;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);transition:all .3s;position:relative;overflow:hidden}
+.bn-tabs button small{display:block;font:700 11.5px var(--sans);letter-spacing:.2px;color:#64748B}
+.bn-tabs button b{display:block;font-size:13px;color:#94A3B8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bn-tabs button i{position:absolute;left:0;bottom:0;height:2px;width:0;background:currentColor}
+.bn-tabs button.on{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06)}
+.bn-tabs button.on b{color:#fff}
+.bn-tabs button.t1.on{color:#94A3B8}.bn-tabs button.t2.on{color:#FDBA74}.bn-tabs button.t3.on{color:#7DD3FC;border-color:rgba(56,189,248,.55);background:rgba(3,105,161,.18)}
+.bn-tabs button.on small{color:currentColor}
+.bn-stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;padding:16px 18px;overflow:hidden;justify-content:flex-start}
+.bn-note{align-self:center;font:600 12px var(--sans);letter-spacing:.2px;color:#64748B;padding:6px 12px;border-radius:999px;border:1px dashed rgba(255,255,255,.15)}
+.bn-work{padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.18);font:600 12.5px var(--sans);color:#CBD5E1;animation:up .4s ease}
+.bn-work .r{display:flex;justify-content:space-between;gap:10px}
+.bn-work .pb{height:6px;border-radius:3px;background:rgba(255,255,255,.08);margin:8px 0;overflow:hidden}
+.bn-work .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#64748B,#EF4444)}
+.bn-work .rd{color:#FCA5A5;font-weight:700}
+.bn-work .ff{font-size:10px;padding:1px 6px;border-radius:5px;background:rgba(245,158,11,.16);color:#FCD34D;margin-left:6px}
+.bn-file{align-self:flex-end;display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:12.5px;color:#E2E8F0;animation:up .4s ease}
+.bn-file i{font:700 10px var(--mono);font-style:normal;padding:6px 7px;border-radius:6px;background:#059669;color:#fff}
+.bn-warn{padding:9px 12px;border-radius:10px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);font-size:12.5px;font-weight:700;color:#FCA5A5;animation:up .4s ease}
+.bn-al{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-left:4px solid;font-size:13px;color:#E2E8F0;line-height:1.5;animation:up .4s ease}
+.bn-al .tg{display:inline-block;font:700 11px var(--sans);letter-spacing:.2px;padding:2px 7px;border-radius:5px;margin-right:6px;color:#fff}
+.bn-al small{display:block;font:600 11.5px var(--sans);color:#7DD3FC;margin-top:3px}
+.bn-ev{padding:11px 13px;border-radius:12px;background:rgba(3,105,161,.16);border:1px solid rgba(56,189,248,.4);font-size:12.5px;color:#E2E8F0;animation:up .4s ease}
+.bn-ev b{display:block;color:#7DD3FC;font-size:13px;margin-bottom:6px}
+.bn-ev div{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:5px 0;border-top:1px solid rgba(255,255,255,.07)}
+.bn-ev div span:first-child{font:700 11.5px var(--sans);letter-spacing:.2px;color:#94A3B8}
+.bn-verdict{align-self:stretch;text-align:center;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:800;animation:up .4s ease}
+.bn-verdict.bad{background:rgba(239,68,68,.14);color:#FCA5A5;border:1px solid rgba(239,68,68,.45)}
+.bn-verdict.mid{background:rgba(245,158,11,.12);color:#FCD34D;border:1px solid rgba(245,158,11,.4)}
+.bn-verdict.good{background:linear-gradient(90deg,#0369A1,#0EA5E9);color:#fff;box-shadow:0 10px 30px -10px rgba(14,165,233,.7)}
+.bn-side{display:flex;flex-direction:column;gap:12px;min-height:0}
+.bn-tbl{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#0E1729}
+.bn-tbl table{width:100%;border-collapse:collapse;table-layout:fixed}
+.bn-tbl th,.bn-tbl td{padding:9px 10px;font-size:13px;text-align:center;border-top:1px solid rgba(255,255,255,.06);color:#CBD5E1}
+.bn-tbl th{font:700 11.5px var(--sans);letter-spacing:.2px;color:#94A3B8;border-top:0;background:rgba(255,255,255,.03);line-height:1.35}
+.bn-tbl td:first-child,.bn-tbl th:first-child{text-align:left;width:31%;color:#E2E8F0;font-weight:600}
+.bn-tbl .c3{background:rgba(3,105,161,.22);color:#7DD3FC;font-weight:800;font-size:14px}
+.bn-tbl th.c3{background:#0369A1;color:#fff}
+.bn-tbl .x{color:#FCA5A5}.bn-tbl .m{color:#FCD34D}
+.bn-bars{padding:14px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:#0E1729}
+.bn-bars h5{font:700 12px var(--sans);letter-spacing:.3px;color:#94A3B8;margin-bottom:10px}
+.bn-bar{display:grid;grid-template-columns:118px 1fr 64px;gap:10px;align-items:center;margin:7px 0;font-size:12.5px;color:#CBD5E1}
+.bn-bar .tr{height:10px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden}
+.bn-bar .tr i{display:block;height:100%;width:0;border-radius:5px;transition:width 1.6s cubic-bezier(.16,1,.3,1)}
+.bn-bar b{text-align:right;font:700 13px var(--mono)}
+.bn-foot{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bn-foot p{font-size:11.5px;color:#64748B;line-height:1.5;flex:1;min-width:220px}
+.bn-play{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#fff;color:var(--ink);font-weight:700;font-size:13.5px;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+.bn-play svg{width:14px;height:14px}
+#bnModal{position:fixed;inset:0;z-index:200;background:rgba(2,6,23,.86);display:none;align-items:center;justify-content:center;padding:24px}
+#bnModal.on{display:flex}
+#bnModal video{width:min(1200px,100%);max-height:86vh;border-radius:14px;background:#000;box-shadow:0 40px 120px -30px rgba(0,0,0,.9)}
+#bnModal button{all:unset;cursor:pointer;position:absolute;top:18px;right:22px;color:#fff;font-size:30px;line-height:1}
+@media(max-height:900px) and (min-width:1025px){#bench .lead{display:none}#bench .sec-head{grid-template-columns:1fr}.bn-bars{display:none}}
+@media(max-width:1024px){.bn-grid{grid-template-columns:1fr}.bn-win{height:auto;max-height:none;min-height:0}.bn-stage{min-height:460px}}
+@media(max-width:640px){.bn-tabs button b{display:none}.bn-tabs button small{font-size:12px}.bn-tabs button{padding:10px 8px}.bn-tbl th,.bn-tbl td{padding:8px 6px;font-size:11.5px}.bn-tbl .c3{font-size:12.5px}.bn-bar{grid-template-columns:92px 1fr 54px}}
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .hero,.prob,.brain-grid,.mine,.ami,.why,.film{grid-template-columns:1fr}
+  .sec-head{grid-template-columns:1fr;gap:12px}
+  .rc{grid-template-columns:1fr;gap:16px}.vs{display:none}
+  .flds{grid-template-columns:1fr 1fr}
+  .rf-body,.cx-body{grid-template-columns:1fr}.rf-left,.cx-left{border-right:0;border-bottom:1px solid rgba(255,255,255,.08);overflow:visible}
+  .sim-win{height:auto;max-height:none}.rf-right,.cx-chat{overflow:visible}.cx-chat{min-height:440px}.vid{max-height:none}
+  .ft{grid-template-columns:1fr 1fr}
+  .ct .cards{grid-template-columns:1fr}
+  .steps{position:static;width:100%;margin-top:14px}#ami{padding-bottom:84px}
+  .hv .float.a{left:8px}.hv .float.b{right:8px}
+  #nav ul{display:none}#nav .burger{display:block}
+  section{padding:84px 0;min-height:auto;display:block}#top{padding:120px 0 60px}.sim,#brain{padding:84px 0}#sidenav{display:none}
+}
+@media(max-width:640px){
+  .wrap{padding:0 20px}
+  .hero h1{font-size:38px}
+  .hero .proof{gap:20px}.hero .proof b{font-size:24px}
+  .rf-meta,.cx-kpi,.rf-cap{grid-template-columns:1fr 1fr}
+  .acts{grid-template-columns:1fr}.mv{width:112px}.mv b{font-size:10px}
+  .flds{grid-template-columns:1fr}.fld{aspect-ratio:16/10}
+  .creds,.two,.grow .big{grid-template-columns:1fr}
+  .loop{grid-template-columns:1fr}
+  .ct{padding:52px 22px;border-radius:20px}
+  .ft{grid-template-columns:1fr}
+  .film{gap:18px}.chap{max-height:none}
+  .hv .float{display:none}.hv .stage{aspect-ratio:1/0.8}.mv{width:92px}.mv .al{padding:4px 7px 5px}.mv b{font-size:9.5px}.mv small{font-size:8px}
+  .rcc .chips{grid-template-columns:1fr}
+  .gap{grid-template-columns:40px 1fr}.gap .n{width:40px;height:40px}
+  .tabs .note{display:none}
+}
+/* 사진과 영상 */
+@font-face{font-family:'Pretendard Variable';src:url(assets/expai-450.woff2) format('woff2');font-display:swap;font-weight:100 549}
+@font-face{font-family:'Pretendard Variable';src:url(assets/expai-680.woff2) format('woff2');font-display:swap;font-weight:550 950}
+:root{--ink:#102135;--line:#dee5eb;--rule:var(--line);--paper:white;--sky:#087597;--sky2:#94dafa;--mono:var(--sans);--r:14px;--sh:0 18px 44px -26px #11243850}
+html{scroll-padding-top:0}
+.wrap{max-width:1280px;padding-inline:clamp(42px,4vw,68px)}
+#nav,#nav.sc{background:rgba(255,255,255,.98);border-bottom:1px solid #e2e8ed}
+#nav .logo img{height:46px}
+#nav ul a{font-size:15px;padding-inline:clamp(7px,.82vw,14px)}
+#mnav{max-height:calc(100dvh - 68px);overflow:auto}
+h1,h2,h3{letter-spacing:-.043em;line-height:1.22}
+h2 em,.dark h2 em,h1 em,.ami-word{background:none;-webkit-text-fill-color:currentColor;color:#0b7195}
+.dark h2 em,h1 em,.ct h2 em{color:#9adcfa}
+.kick,.dark .kick{font-size:14px;letter-spacing:.1em;font-weight:680}
+.kick:before,.kick.cx:before,.kick.rf:before{background:currentColor}
+.dark{background:#0b1726}
+.dark .lead,.ct .lead,.ct .cc span,.ct .foot{color:#c0cedd}
+.hero .btn{border-radius:9px;padding:16px 25px;font-size:17px}
+#top{background:#091521;min-height:100svh;display:flex;align-items:center;padding:120px 0 92px}
+.cinema{position:absolute;inset:0 0 0 39%;overflow:hidden}
+.cinema:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#091521,rgba(9,21,33,.93) 6%,rgba(9,21,33,.46) 27%,transparent 53%),linear-gradient(0deg,rgba(7,17,29,.9),transparent 30%)}
+.scene{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0;object-position:35% center;transition:opacity 1.12s}
+.scene.active{opacity:1}
+.scene,.prob img,.blab img,.ami-r img,.ph img,.fld img,.mv video,.cs-demo img,.ct .bg{filter:saturate(.66) contrast(.94)}
+.hero{display:block}
+.hero-brand{display:flex;gap:17px;align-items:center;color:#fff;font-weight:680;letter-spacing:-.04em;font-size:24px;margin-bottom:26px}
+.hero-brand span{border-left:1px solid #8392a3;padding-left:17px;letter-spacing:0;color:#d7e0e9;font-size:16px;line-height:1}
+.hero h1{font-size:clamp(46px,4.35vw,67px);letter-spacing:-.052em;line-height:1.19;color:white}
+.hero .lead{margin-top:25px;line-height:1.68;font-size:clamp(17px,1.4vw,21px);color:#d4dce5}
+.hero .btn-p{background:#fff;color:var(--ink)}
+.hero .btn-s{background:transparent;color:#fff;border:1px solid #8693a1}
+.hero .btn:hover{background:#bde9fc;color:var(--ink)}
+#top .hero-foot{position:absolute;left:50%;transform:translateX(-50%);bottom:5%;display:flex;align-items:center;justify-content:space-between}
+.scroll-next,.film-strip{display:flex;align-items:center;gap:12px;color:#e1e8ef;font-size:14px}
+.scroll-next span{font-size:23px;transition:transform .2s}
+.scroll-next:hover span{transform:translateY(4px)}
+.film-strip button{display:grid;place-items:center;min-width:32px;height:40px;color:white;font-size:16px}
+.film-strip button[aria-pressed]:before{content:"";width:37px;height:3px;background:#ffffff61}
+.film-strip button[aria-pressed=true]:before{background:white}
+.film-strip span{margin-right:10px}
+/* 현장과 제품 */
+.survey{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);margin:22px 0 12px}
+.survey div{font-size:13px;line-height:1.45;color:var(--ink2)}
+.survey b{font-size:clamp(24px,2.25vw,38px);display:block;letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums}
+.source{font-size:13px;color:#556678}
+.layer{text-align:left}
+.layer .ic{background:#142b41;color:var(--sky2);font-size:16px}
+.bstage{aspect-ratio:1.4;border-radius:var(--r)}
+.blab{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.blab.on{opacity:1}
+.blab img{width:100%;height:100%;object-fit:cover}
+.blab figcaption{position:absolute;inset:auto 0 0;padding:54px 28px 22px;background:linear-gradient(transparent,#071525db);font-size:19px;font-weight:680;color:#fff}
+.more{display:flex;align-items:center;gap:6px 25px;flex-wrap:wrap;margin-top:16px}
+.more button,.all-news{color:var(--deep);font-size:16px;font-weight:680;text-align:left;padding:7px 0;line-height:1.5}
+.more button:after{content:" ↗";display:inline-block;margin-left:9px}
+.dark .more button,.grow .more button{color:#97defb}
+.more button:hover,.all-news:hover{text-decoration:underline;text-underline-offset:5px}
+.mine-note .more{margin-top:1px}
+.ami-word{font-size:clamp(59px,6.8vw,100px)}
+.ami-sub{font-size:clamp(24px,2vw,32px);margin-top:22px}
+.rcc h3{font-size:25px;display:flex;justify-content:space-between}
+.rcc h3 span{color:var(--deep)}
+.rcc .ph:after{display:none}
+.rcc img{transition:transform .5s}
+.rcc:hover img{transform:scale(1.04)}
+.rcc .role{font-size:16px}
+.rcbar{display:block;background:#f5f8fa}
+.rcbar:hover{color:var(--deep)}
+.sim-win{box-shadow:none}
+.sim .more{margin-top:2px}
+.sim .lead{font-size:16px}
+.rf-step[role]{cursor:pointer}
+.rf-step[role]:hover{border-color:#81c9ee}
+.rf-step .ex img{object-fit:cover}
+.cx-chat button.why{display:inline-block}
+.cx-kpi div b,.rf-meta div b{font-size:18px}
+.cs-demo{display:grid;grid-template-columns:.94fr 1fr;min-height:400px;height:clamp(420px,54vh,620px)}
+.cs-demo img{width:100%;height:100%;object-fit:cover;min-height:0}
+.cs-desk{padding:clamp(24px,3.3vw,46px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.cs-desk>span{color:#afc2d3;font-size:14px}
+#cs-answer{min-height:166px;display:flex;flex-direction:column;align-items:flex-start;gap:18px;line-height:1.65}
+#cs-answer p{align-self:flex-end;padding:11px 18px;background:#165879;border-radius:14px 14px 0 14px}
+#cs-answer b{display:block;color:#9adcfa;margin-bottom:4px}
+#cs-next{align-self:flex-start;border:1px solid #54667a;border-radius:9px;padding:9px 16px}
+#cs-next:hover{background:#223347}
+.bn-tbl th,.bn-tbl td,.bn-tbl .c3{font-size:14px;padding:13px 8px;line-height:1.45}
+.bn-tbl th:first-child{width:23%}
+.bn-foot p{font-size:13px;color:#bcc9d9;line-height:1.6}
+.bn-verdict{font-size:15px;line-height:1.5}
+#player video,#film-box video{width:100%;height:100%;display:block}
+.player .play{left:50%;top:50%;margin:-38px;background:#071524db;border:1px solid #ffffffb5;box-shadow:none;animation:none}
+.fld.power img{width:100%;object-position:left center;transform:scale(1.62);transform-origin:0 13%}
+.fld.power:hover img{transform:scale(1.68)}
+.fld small{font-size:14px;letter-spacing:.02em;color:#c9eefe}
+.fld span{color:white;font-size:15px}
+.fld:after{background:linear-gradient(0deg,#081524f2,#071525ac 27%,transparent 68%)}
+.criteria,.spread{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;flex-wrap:wrap}
+.criteria .more{margin:0}
+.grow .more{justify-content:center}
+.ct img.bg{opacity:.58}
+.ct:after{background:#0715227a}
+.ct .cc{background:#0c1b2ecc}
+/* 기업 정보와 언론 */
+.halves{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%}
+.ledger,.news{border-top:2px solid #27394d}
+.ledger>div{display:grid;grid-template-columns:130px 1fr;padding:24px 0;gap:10px;border-bottom:1px solid var(--line);font-size:19px}
+.ledger dt{color:var(--deep);font-weight:680}
+.ledger p{font-size:16px;color:var(--ink2);margin-top:4px}
+#locations{background:var(--bg2)}
+.addresses{margin-top:30px}
+.addresses>div{padding:14px 0}
+.map{width:100%;height:auto}
+.spread{align-items:flex-end;margin:0 0 40px}.spread .kick{width:100%;margin-bottom:0}
+.news svg,.all-news svg{width:23px;fill:none;stroke:currentColor;stroke-width:1.65;vertical-align:middle}
+.news a{display:grid;grid-template-columns:135px 130px 1fr 27px;gap:18px;align-items:center;padding:33px 0;border-bottom:1px solid var(--line)}
+.news a:hover{background:#f7fafc;color:var(--deep)}
+.news a span,.news time{color:#516275;font-size:16px}
+.news b{font-size:21px;letter-spacing:-.03em}
+.news svg{transform:rotate(-45deg)}
+dialog{max-height:90svh;border-radius:14px;border:1px solid var(--line);margin:auto;color:var(--ink)}
+dialog::backdrop{background:rgba(9,20,33,.72)}
+html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:hidden}
+.appbar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.close{width:40px;height:40px;font-size:26px}
+.sheet{width:min(790px,93vw);max-height:88svh;overflow:hidden}
+.sheet[open]{display:flex;flex-direction:column}
+.sheet .appbar{flex:none;padding:18px 34px;background:var(--paper)}
+.sheet h2{font-size:24px;line-height:1.35;letter-spacing:-.035em;color:var(--ink);text-wrap:pretty}
+.sheet .close{flex:none}
+.reading{overflow-y:auto;overscroll-behavior:contain;padding:4px 34px 12px;outline-offset:-3px}
+.reading>div{padding:22px 0}
+.reading>div+div{border-top:1px solid var(--rule)}
+.reading h3{font-size:19px}
+.reading p{margin-top:9px;line-height:1.78}
+@media(min-width:1025px){
+ section:not(#top):not(#contact){padding-top:95px;padding-bottom:35px}
+ #mining .sec-head,.sim .sec-head,#bench .sec-head{grid-template-columns:1.1fr .9fr}
+ #mining .sec-head .lead,.sim .lead,#bench .lead,.ct .lead{display:block}
+ #mining .sec-head{margin-bottom:22px}
+ #brain .sec-head{margin-bottom:26px}
+ #mining h2{font-size:clamp(34px,3vw,44px)}
+ #mining .st{padding-block:13px}
+ .sim-win:not(.cs-demo){height:clamp(390px,calc(100svh - 290px),680px);min-height:375px}
+ .bn-grid{grid-template-columns:1fr 1.1fr}
+ .bn-stage{min-height:0}
+ .bn-win{align-self:stretch}
+ .rf-right .rf-step,.cx-chat .msg,.bn-stage .msg{font-size:16px}
+ .rf-step p,.cx-brief li,.rf-cap div{font-size:15px}
+ .cx-brief ul{display:flex;flex-wrap:wrap;gap:5px 14px}
+ .cx-left .vid video{max-height:30vh;object-fit:contain}
+ .rf-left .vid video{max-height:36vh;object-fit:contain}
+ #contact{min-height:calc(100svh - 92px);display:flex;align-items:center}
+}
+@media(min-width:1025px) and (max-height:820px){
+ .sec-head{margin-bottom:20px}
+ .sim h2,#mining h2{font-size:32px}
+ .sim .kick,#mining .kick{margin-bottom:7px}
+ .bn-tbl th,.bn-tbl td,.bn-tbl .c3{font-size:13px;padding:7px}
+ .bn-foot p{font-size:12.5px}
+ .survey{margin-top:10px}
+ .sim-win:not(.cs-demo){height:clamp(365px,calc(100svh - 260px),540px)}
+}
+@media(max-width:1024px){
+ html{scroll-padding-top:0}
+ .wrap{padding-inline:5.8vw}
+ .halves{grid-template-columns:1fr;gap:32px}
+ .map{max-width:500px;margin:auto}
+ .cinema{left:30%}
+ .hero h1{font-size:4.95vw}
+ .cs-demo{grid-template-columns:1fr;height:auto}
+ .cs-demo img{max-height:300px;aspect-ratio:16/9}
+ .fld.power img{transform:scale(1.7)}
+ .news a{grid-template-columns:95px 98px 1fr 22px}
+ .cx-chat{height:430px;min-height:0;overflow:auto}
+ .rf-right{max-height:none}
+ .sim .sec-head{gap:14px}
+ .mine,.ami,.prob,.why,.brain-grid{gap:28px}
+ .sim .lead{display:block}
+ .sim .more{margin-top:6px}
+}
+@media(max-width:700px){
+ #nav .logo img{height:39px}
+ #top{align-items:flex-end;padding:0 0 88px;min-height:max(755px,100svh)}
+ .cinema{inset:55px 0 auto;height:51%}
+ .scene{object-position:38% 38%}
+ .cinema:after{background:linear-gradient(0deg,#091521,rgba(9,21,33,.65) 19%,transparent 60%)}
+ .hero h1{font-size:clamp(28px,8.65vw,47px);letter-spacing:-.056em}
+ .hero-brand{font-size:19px;gap:12px;margin-bottom:15px}
+ .hero-brand span{font-size:14px;padding-left:12px}
+ .hero .lead{margin-top:16px;font-size:clamp(13.5px,3.85vw,17px)}
+ .hero .cta{gap:10px;margin-top:23px}
+ .hero .btn{font-size:15px;padding:13px 18px;gap:8px}
+ #top .hero-foot{bottom:20px;justify-content:flex-start}
+ .film-strip{gap:6px}
+ .film-strip span{margin-right:9px}
+ .scroll-next{display:none}
+ .kick,.dark .kick{font-size:13px}
+ h2,.sim h2{font-size:clamp(26px,7.8vw,36px)}
+ .lead,.sim .lead{font-size:16px}
+ #brain .layer{grid-template-columns:34px 1fr;gap:12px;padding:14px 10px}
+ .layer .ic{width:34px;height:34px}
+ .layer b{font-size:16px}
+ .more{gap:5px 15px}
+ .more button,.all-news{font-size:15px}
+ .survey{grid-template-columns:1fr 1fr}
+ .survey div{font-size:15px}
+ .survey b{font-size:30px}
+ .fld.power img,.fld.power:hover img{transform:scale(3.33);transform-origin:0 5%}
+ .fld.power{aspect-ratio:1.3}
+ .fld.power img{object-position:left top}
+ .rcbar{font-size:15px;padding:14px 9px}
+ .rcbar b{display:block}
+ .cs-desk{padding:20px 15px}
+ #cs-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .sim-top{padding:12px;gap:6px}
+ .sim-top .d{display:none}
+ .sim-top .ttl{font-size:12px;letter-spacing:0}
+ .sim-top .st{font-size:11px;letter-spacing:0}
+ .bn-win .bn-stage{min-height:345px}
+ .bn-tbl th,.bn-tbl td,.bn-tbl .c3{font-size:12px;padding:10px 4px;overflow-wrap:anywhere}
+ .bn-tabs button b{display:block;font-size:12px}
+ .bn-tabs button small{letter-spacing:0;font-size:11px}
+ .ledger>div{grid-template-columns:96px 1fr;font-size:16px;padding:15px 0}
+ .ledger p{font-size:15px}
+ .spread{margin-bottom:25px}
+ .news a{grid-template-columns:auto 1fr 22px;gap:8px 16px;padding:22px 0}
+ .news a span,.news time{font-size:15px}
+ .news b{grid-row:2;grid-column:1/3;font-size:17px;word-break:normal}
+ .news svg{grid-column:3;grid-row:1/3}
+ .sheet .appbar{padding:14px 17px;gap:8px}
+ .sheet h2{font-size:19px}
+ .reading{padding:0 21px 8px}
+ .reading h3{font-size:17px}
+ .reading>div{padding:17px 0}
+ .ct .cards{margin-top:22px}
+ .ct .cc{padding:16px}
+ .ct .cc span{font-size:15px}
+ .ct .in h2{font-size:clamp(19px,5.7vw,31px)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .mine-vis canvas{visibility:hidden}
+ .mine-vis .mv{position:relative;inset:auto!important;transform:none;display:block;opacity:1;width:30%}
+ .mine-vis{display:flex;align-items:center;justify-content:space-evenly}
+}
+.grow .more button{color:#095a85}
+#top .hero-brand span,.sim-top .ttl,.sim-top .st,.tabs button,.rf-step b,.rf-cap small,.bn-tabs button small,.mine-vis .cap,.cx-brief small{letter-spacing:.03em}
+.tabs button,.rf-step b,.rf-cap small,.sim-top .ttl,.cx-brief small,.bn-tabs button small{font-size:13px}
+.rf-step{opacity:.85}
+.rf-step.done:not(.on) .ex{display:none}
+.rf-step .ex .k{font-size:12px}
+.rf-step .ex img{object-position:50% 48%}
+.rf-step .n,.rf-meta small,.cx-kpi small,.cx-learn small{font-size:12px;letter-spacing:.03em;color:#b8c9d9}
+.mine-vis .mv{border-color:#5b8298}
+.mine-vis .cap{font-size:12px;top:10px}
+.mine-vis .al small{font-size:11px;letter-spacing:0;color:#a8dbf3}
+.episode-card{opacity:1}
+.rf-right{position:relative}
+#rc .vs span{color:var(--deep)}
+.sim .more button{font-size:15px}
+.sim .vid{background:#182434}
+.sim .vid video{display:block;margin:auto;object-fit:contain}
+#cs-tabs button{font-size:14px}
+.fld.power img{transform:scale(1.64)}
+.sim .bn-verdict{color:#b6cee6}
+.sim .bn-verdict.good{color:#8ce9cf}
+.bn-tabs button:focus-visible{outline:2px solid white}
+.ami-r .img img,.blab.l0 img{object-position:25% center}
+#brain .blab.l0 img{transform:scale(1.19);transform-origin:24% 75%}
+.ami-r .img img{transform:scale(1.16);transform-origin:3% 100%}
+#brain .blab{overflow:hidden}
+.cinema video:nth-child(3){object-position:39% 62%}
+.why .grow .big span{font-size:15px}
+@media(min-width:1025px){
+ .rf-chart{min-height:130px}
+ #reflex-live .vid{max-height:calc(100svh - 476px);display:flex}
+ .rf-right .rf-step{padding:13px}
+ #bench .bn-stage{overflow:auto}
+ .sim .bn-win{min-height:395px;max-height:565px;height:100%}
+ .bn-grid{min-height:min(515px,56vh)}
+ #cortex-live .vid{max-height:calc(100svh - 526px);display:flex}
+ .bn-tbl th:first-child{width:24%}
+ .steps li,.pipe .st p,.dl p,.gap p{font-size:15px}
+}
+@media(min-width:1025px) and (min-height:850px){
+ .rf-cap{display:grid}
+ #reflex-live .vid{max-height:calc(100svh - 607px)}
+ .rf-cap div{font-size:14px}
+}
+@media(max-width:1024px){
+ .news a{min-width:0}
+ .news b{min-width:0;overflow-wrap:anywhere}
+ .rf-right{height:470px;overflow:auto}
+ .rf-step p,.cx-brief li,.rf-cap div{font-size:14px}
+ .cx-chat{height:390px}
+ #mining .mv{width:26%}
+ #mining .mine-vis{aspect-ratio:1.65}
+ .mine-vis .mv b{line-height:1.4;font-size:11px}
+ .mine-vis .mv .al{padding:5px}
+ .bn-tbl .c3{overflow-wrap:anywhere}
+ .fld.power img,.fld.power:hover img{transform:scale(1.65)}
+}
+@media(max-width:700px){
+ .fld.power img,.fld.power:hover img{transform:scale(2.65);transform-origin:0 13%}
+ .fld.power img{object-position:left 20%}
+ .fld.power{aspect-ratio:1.3}
+ .ami-word{font-size:clamp(54px,14vw,76px)}
+ .tabs button,.bn-tabs button small{font-size:12px}
+ .cx-brief li,.rf-cap div{font-size:13px}
+ .sim-top .ttl,.sim-top .st{font-size:11px}
+ .rf-cap{grid-template-columns:1fr}
+ .rf-step .ex img{max-height:90px}
+ .bn-tabs button b{white-space:normal;letter-spacing:-.05em}
+ #bench .bn-tabs button{padding:8px 5px}
+ .bn-tbl th,.bn-tbl td{letter-spacing:-.03em}
+ .mine-vis .cap{font-size:11px}
+ .news a{grid-template-columns:auto minmax(0,1fr) 22px}
+ .news b{grid-column:1/3}
+}
+@media(max-width:375px){
+ .hero .btn{padding:12px 13px;font-size:14px}
+ .hero .cta{gap:8px}
+ .film-strip{gap:3px}
+ .hero .lead br{display:none}
+ .film-strip button[aria-pressed]:before{width:30px}
+ .sim-top .ttl{margin:0}
+ .sim-top .st{white-space:normal}
+ .sim-top{gap:4px}
+ .bn-tbl th,.bn-tbl td,.bn-tbl .c3{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.mine-vis .mv{opacity:1}}
+@media(min-width:1025px) and (max-height:759px){
+  #film .chap{display:grid;grid-template-columns:1fr 1fr}
+  #film .film{align-items:center}
+  #film .sec-head{margin-bottom:14px}
+  #rc .ph{aspect-ratio:16/5.5}
+  #rc .sec-head{margin-bottom:17px}
+  #rc .role{font-size:15px}
+  #mining .st{padding-block:9px}
+  #mining .sec-head{margin-bottom:14px}
+  #mining .mine-vis{max-height:290px}
+}
+@media(max-width:700px){
+  #mining .mine-vis{width:100%;height:264px;aspect-ratio:auto}
+  #mining .mine{grid-template-columns:minmax(0,1fr)}
+  #mining .mv b{display:none}
+  #mining .mv small{font-size:13px;text-align:center}
+  #mining .mv{width:25%}
+  #mining .mv.on{box-shadow:0 0 0 1px #89b2c7}
+}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">본문 바로가기</a>
-<button class="skip" id="normal">일반 스크롤로 보기</button>
-<header><div class="wrap bar">
-<a class="brand" href="#top" aria-label="EXPAI 엑스파이 홈"><img src="images_html/expai_logo_dark.png" width="385" height="180" alt="EXPAI"></a>
-<nav id="menu" aria-label="주요 메뉴">
-<a href="#brain">플랫폼</a><a href="#products">제품 시연</a>
-<a href="#fields">도입 사례</a><a href="#bench">벤치마크</a>
-<a href="#growth">기업 정보</a><a href="press.html">언론 보도</a>
+<div id="pbar"></div><div id="sidenav" role="navigation" aria-label="섹션 바로가기"></div>
+<!-- ===== NAV ===== -->
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="images_html/expai_logo_dark.png" alt="EXPAI"/></a>
+    <ul>
+      <li><a href="#brain">Episode Brain</a></li>
+      <li><a href="#mining">기술</a></li>
+      <li><a href="#rc">제품</a></li>
+      <li><a href="#reflex-live">시연</a></li>
+      <li><a href="#bench">벤치마크</a></li>
+      <li><a href="#film">영상</a></li>
+      <li><a href="#fields">도입 사례</a></li>
+      <li><a href="#growth">회사 소개</a></li>
+      <li><a href="press.html">언론 보도</a></li>
+      <li><a href="#contact" class="cta">문의하기</a></li>
+    </ul>
+    <button class="burger" aria-controls="mnav" aria-expanded="false" aria-label="메뉴" onclick="document.getElementById('mnav').classList.toggle('open')"><i></i><i></i><i></i></button>
+  </div>
 </nav>
-<a class="inquire" href="#contact">도입 문의</a>
-<button id="toggle" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
-</div></header>
-<nav id="rail" aria-label="섹션 이동"></nav>
-<main id="main">
-<section id="top"><div class="wrap">
-<div class="start"><h1>베테랑에게 배우고,<br>현장 경험으로 진화하는 <span>AI 플랫폼</span></h1>
-<a class="primary" href="#products">제품 시연 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
-<div class="preview panel" role="img" aria-label="ExpertX 제품 화면 재구성 예시. 설비 신호가 정상 범위를 벗어난 구간과 과거 조치 기록, 담당자의 검토 상태를 한 화면에서 봅니다.">
-<div class="shelf"><strong>ExpertX</strong><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>현장 현황</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>신호 분석</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11m8 10V3m8 18V7"/></svg>생산 관리</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17H5zM9 3h6v4H9zM9 12h6m-6 4h5"/></svg>정비 이력</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h6"/></svg>작업 보고서</span></div>
-<div class="app">
-<div class="appbar"><b>설비 신호 분석</b><span>공장기술 Agent</span></div>
-<div class="view">
-<div class="chartbox">
-<div class="legend"><strong>설비 신호</strong><span>정상 범위</span></div>
-<div class="lineplot"><svg class="trend" viewBox="0 0 600 152" preserveAspectRatio="none" aria-hidden="true">
-<rect x="0" y="65" width="600" height="48" fill="#eaf2ff"/>
-<g stroke="#d6dce5" stroke-dasharray="3 4"><path d="M0 18H600"/><path d="M0 54H600"/><path d="M0 90H600"/><path d="M0 126H600"/></g>
-<rect x="394" y="6" width="44" height="133" fill="#fcedea"/>
-<polyline points="0,89 4,97 8,86 12,80 16,78 20,83 24,81 28,85 32,83 36,91 40,82 44,85 48,92 52,92 56,87 60,93 64,85 68,85 72,87 76,100 80,100 84,95 88,92 92,85 96,82 100,85 104,83 108,84 112,94 116,86 120,93 124,91 128,100 132,90 136,88 140,105 144,98 148,109 152,105 156,109 160,96 164,98 168,95 172,106 176,95 180,94 184,95 188,86 192,90 196,94 200,86 204,89 208,94 212,87 216,98 220,91 224,90 228,101 232,91 236,102 240,92 244,98 248,104 252,86 256,101 260,98 264,91 268,93 272,86 276,86 280,82 284,82 288,85 292,86 296,78 300,83 304,83 308,77 312,95 316,93 320,90 324,101 328,90 332,98 336,101 340,104 344,90 348,106 352,92 356,93 360,88 364,91 368,96 372,91 376,84 380,99 384,83 388,85 392,91 396,72 400,76 404,72 408,57 412,45 416,27 420,46 424,58 428,71 432,74 436,85 440,83 444,87 448,87 452,84 456,84 460,88 464,94 468,86 472,81 476,75 480,80 484,82 488,92 492,83 496,95 500,95 504,98 508,87 512,84 516,91 520,101 524,89 528,99 532,88 536,88 540,82 544,95 548,92 552,90 556,94 560,78 564,84 568,94 572,88 576,96 580,82 584,95 588,104 592,93 596,102 600,98" stroke="#1958bf" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linejoin="round" fill="none"/>
-<polyline points="396,72 400,76 404,72 408,57 412,45 416,27 420,46 424,58 428,71 432,74 436,85" stroke="#bd3f25" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linejoin="round" fill="none"/>
-<circle cx="416" cy="27" r="4.6" fill="#bd3f25"/></svg>
-<div class="axis"><span>관측 시작</span><span>신호 이탈</span><span>현재</span></div></div>
-<div class="exceptions"><span>경보</span><b>정상 범위 이탈</b><span>관련 부위 점검</span></div>
+<div id="mnav" onclick="this.classList.remove('open')">
+<a href="#brain">Episode Brain</a>
+<a href="#mining">기술</a>
+<a href="#rc">제품</a>
+<a href="#reflex-live">시연</a>
+<a href="#bench">벤치마크</a>
+<a href="#film">영상</a>
+<a href="#fields">도입 사례</a>
+<a href="#growth">회사 소개</a>
+<a href="press.html">언론 보도</a>
+<a href="#contact" class="cta">문의하기</a>
 </div>
-<div class="reason"><b>판단 근거</b>
-<p>설비 신호가 급변했습니다. 과거 조치 기록을 참고해 알람 이력과 관련 부위의 소음·유격을 확인하세요.</p>
-<dl><div><dt>유사 사례</dt><dd>과거 Episode</dd></div><div><dt>근거 자료</dt><dd>이탈 신호 · 알람 이력</dd></div><div><dt>진행 상태</dt><dd>담당자 검토 중</dd></div></dl>
-</div></div></div></div>
-<p class="note">제조 AI Agent 플랫폼 ExpertX &nbsp;·&nbsp; 재구성 예시 · 합성 데이터</p>
-</div></section>
-<section id="problem"><div class="wrap halves">
-<div><h2>기록에 남는 설비 신호,<br>사람에게 남는 판단</h2>
-<p class="lead">공장은 MES, ERP, SCADA, QMS, POP, PLM에 데이터를 쌓습니다. 하지만 베테랑이 어떤 신호를 보고 왜 설비를 멈췄는지는 기록에 남기 어렵습니다. 30년 차 숙련자가 퇴직하면 다음 담당자는 그 판단을 어떻게 이어받을까요?</p></div>
-<div class="survey">
-<div><b>92.4%</b><p>스마트공장 도입기업 중<br>제조 데이터를 수집하는 기업</p></div>
-<div><b>0.1%</b><p>전체 조사기업 중<br>제조 AI를 도입한 기업</p></div>
-<div><b>19.5%</b><p>스마트공장 전담부서·인력 보유</p></div>
-<div><b>6.6%</b><p>스마트공장 교육예산 보유</p></div>
-<p class="note">중소벤처기업부 「2024 스마트제조혁신 실태조사」(2025.04)<br>공장을 보유한 중소·중견 제조기업 대상. 지표별 조사 기준이 다릅니다.</p>
-</div></div></section>
-<section id="brain"><div class="wrap">
-<h2>그때 왜 그렇게 조치했는지까지 기억합니다</h2>
-<p class="lead">Episode Brain은 설비와 공정, 생산 단위(LOT)의 관계에 베테랑의 판단 기준과 표준작업절차(SOP), 과거 조치 경험을 연결합니다. ExpertX는 이 기록을 바탕으로 이상을 먼저 알리고, 담당자에게 대응 방법을 제안합니다.</p>
-<ol class="flow">
-<li><b>감지</b><p>설비 신호가 평소 범위를 벗어나면 담당자에게 알립니다.</p></li>
-<li><b>판단</b><p>과거의 비슷한 사건을 찾아 원인 후보와 근거를 보여줍니다.</p></li>
-<li><b>조치</b><p>담당자가 설비 정지 여부를 결정하고 대응 방안을 승인합니다.</p></li>
-<li><b>학습</b><p>실제 조치와 그 결과를 하나의 경험으로 남겨 다음 판단에 씁니다.</p></li>
-</ol>
-<p class="principle">Episode Mining은 현장 기록에서 경험의 후보를 자동으로 찾는 연구 개발 알고리즘입니다.</p>
-<div class="further"><button class="link" data-detail="memory" aria-haspopup="dialog" aria-controls="memory">Episode Brain의 구조</button><button class="link" data-detail="mining" aria-haspopup="dialog" aria-controls="mining">Episode Mining 연구와 가상 사례</button><button class="link" data-detail="approach" aria-haspopup="dialog" aria-controls="approach">제조 AI 접근 방식 비교</button></div>
-</div></section>
-<section id="products"><div class="wrap">
-<div class="spread"><h2>업무별로 살펴보는 ExpertX</h2>
-<div role="tablist" aria-label="제품 선택"><button role="tab" id="tech" aria-controls="workspace" aria-selected="true">공장기술</button><button role="tab" id="manage" aria-controls="workspace" aria-selected="false" tabindex="-1">공장관리</button><button role="tab" id="cs" aria-controls="workspace" aria-selected="false" tabindex="-1">CS 정비</button></div></div>
-<div id="workspace" class="panel" role="tabpanel" aria-labelledby="tech" tabindex="0">
-<div class="appbar"><b id="product-title">공장기술 Agent</b><button id="auto">일시정지</button></div>
-<div class="view">
-<div class="chartbox"><div class="legend"><strong id="metric">설비 신호</strong><span id="key">정상 범위</span></div>
-<div id="visual"><div class="lineplot"><svg class="trend" viewBox="0 0 600 152" preserveAspectRatio="none" aria-hidden="true">
-<rect x="0" y="65" width="600" height="48" fill="#eaf2ff"/>
-<g stroke="#d6dce5" stroke-dasharray="3 4"><path d="M0 18H600"/><path d="M0 54H600"/><path d="M0 90H600"/><path d="M0 126H600"/></g>
-<rect x="394" y="6" width="44" height="133" fill="#fcedea"/>
-<polyline points="0,89 4,97 8,86 12,80 16,78 20,83 24,81 28,85 32,83 36,91 40,82 44,85 48,92 52,92 56,87 60,93 64,85 68,85 72,87 76,100 80,100 84,95 88,92 92,85 96,82 100,85 104,83 108,84 112,94 116,86 120,93 124,91 128,100 132,90 136,88 140,105 144,98 148,109 152,105 156,109 160,96 164,98 168,95 172,106 176,95 180,94 184,95 188,86 192,90 196,94 200,86 204,89 208,94 212,87 216,98 220,91 224,90 228,101 232,91 236,102 240,92 244,98 248,104 252,86 256,101 260,98 264,91 268,93 272,86 276,86 280,82 284,82 288,85 292,86 296,78 300,83 304,83 308,77 312,95 316,93 320,90 324,101 328,90 332,98 336,101 340,104 344,90 348,106 352,92 356,93 360,88 364,91 368,96 372,91 376,84 380,99 384,83 388,85 392,91 396,72 400,76 404,72 408,57 412,45 416,27 420,46 424,58 428,71 432,74 436,85 440,83 444,87 448,87 452,84 456,84 460,88 464,94 468,86 472,81 476,75 480,80 484,82 488,92 492,83 496,95 500,95 504,98 508,87 512,84 516,91 520,101 524,89 528,99 532,88 536,88 540,82 544,95 548,92 552,90 556,94 560,78 564,84 568,94 572,88 576,96 580,82 584,95 588,104 592,93 596,102 600,98" stroke="#1958bf" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linejoin="round" fill="none"/>
-<polyline points="396,72 400,76 404,72 408,57 412,45 416,27 420,46 424,58 428,71 432,74 436,85" stroke="#bd3f25" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linejoin="round" fill="none"/>
-<circle cx="416" cy="27" r="4.6" fill="#bd3f25"/></svg>
-<div class="axis"><span>관측 시작</span><span>신호 이탈</span><span>현재</span></div></div></div>
-<div id="source" class="source"></div></div>
-<div class="reason"><div id="result" aria-live="polite" aria-atomic="true"><h3></h3><p></p><dl></dl></div><button id="next"></button></div>
-</div>
-<div id="steps" role="group" aria-label="업무 단계 선택"></div>
-</div>
-<div class="under"><p class="note">재구성 예시 · 합성 데이터 &nbsp;·&nbsp; 승인은 시연 화면에서만 적용됩니다.</p><button class="link" data-detail="workflow" aria-haspopup="dialog" aria-controls="workflow">업무 흐름 자세히</button><button class="link" data-film="overview">제품 소개 영상 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
-</div></section>
-<section id="fields"><div class="wrap">
-<h2>제조 현장 네 곳의 구축과 실증</h2>
-<p class="lead">비가동 시간, 작업 공수, 재작업을 기준으로 도입 효과를 검토합니다. 검증한 기능은 다음 공정과 다른 사업장에 적용합니다.</p>
-<ul class="cases"><li><strong>전력기기 제조사 A</strong><span>구축 수행</span><div><b>설비 이상 대응</b><p>이상 신호를 확인하고 원인 후보와 근거를 제시합니다. 담당자의 조치 기록도 정리합니다.</p></div><a href="#products" data-case="tech" aria-label="시연 보기 · 설비 이상 대응">시연 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li><li><strong>정밀가공사 B</strong><span>실증 사례</span><div><b>생산 실적 분석</b><p>생산 실적과 공정 현황을 분석하고 계산 근거를 보여줍니다. 담당자의 의견을 반영합니다.</p></div><a href="#products" data-case="manage" aria-label="시연 보기 · 생산 실적 분석">시연 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li><li><strong>농기계 제조사 C</strong><span>실증 사례</span><div><b>정비 상담과 교육</b><p>정비 이력을 바탕으로 상담과 작업 안내, 담당자 교육을 지원하는 기능을 실증했습니다.</p></div><a href="#products" data-case="cs" aria-label="시연 보기 · 정비 상담과 교육">시연 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li><li><strong>조선사 D</strong><span>실증 사례</span><div><b>공정 지연 관리</b><p>조선 현장에서 공정 지연 징후를 확인하는 공정관리 Agent를 실증했습니다.</p></div><a href="#products" data-case="manage" aria-label="시연 보기 · 공정 지연 관리">시연 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li></ul>
-<div class="further"><button class="link" data-detail="impact" aria-haspopup="dialog" aria-controls="impact">도입 효과를 확인하는 방법</button><button class="link" data-detail="business" aria-haspopup="dialog" aria-controls="business">도입 단계와 계약 방식</button></div>
-</div></section>
-<section id="bench"><div class="wrap">
-<div class="spread"><h2>같은 작업 이력, 세 가지 분석 방식</h2><button data-film="bench" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8z"/></svg> 비교 영상 보기</button></div>
-<p class="lead">공정 지연, 재작업, 작업 중단을 구분할 수 있는지 비교했습니다. EXPAI는 정상 범위와 과거 경험을 미리 정리해 두고, 사람이 묻기 전에 이상을 알렸습니다.</p>
-<table><caption class="sr">동일한 작업 이력에서 구성 방식에 따라 달라진 기능</caption>
-<thead><tr><th scope="col">비교 항목</th><th scope="col">온톨로지<br>기반 비교군</th><th scope="col">최상위 AI<br>언어모델</th><th scope="col">EXPAI<br>Episode Brain</th></tr></thead>
+<!-- ===== HERO ===== -->
+<section id="top" class="dark">
+  <div class="cinema" aria-hidden="true">
+    <img class="scene active" src="images_html/v/veteran_v2.jpg" alt="" fetchpriority="high">
+    <video class="scene" src="media/act_hmi.mp4" muted playsinline loop preload="none" poster="media/act_hmi_poster.jpg"></video>
+    <video class="scene" src="media/judge_tablet.mp4" muted playsinline loop preload="none" poster="media/judge_tablet_poster.jpg"></video>
+    <video class="scene" src="media/act_valve.mp4" muted playsinline loop preload="none" poster="media/act_valve_poster.jpg"></video>
+  </div>
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <div class="hero-brand">ExpertX <span>제조 AI Agent 플랫폼</span></div>
+      <h1>베테랑에게 배우고,<br>현장 경험으로 진화하는<br><em>AI 플랫폼</em></h1>
+      <p class="lead">설비가 멈추기 전, 숙련자는 무엇을 보았을까요?<br>그때의 판단과 조치를 기록해 다음 대응에 활용합니다.</p>
+      <div class="cta"><a class="btn btn-p" href="#reflex-live">제품 시연 보기 <span aria-hidden="true">↗</span></a>
+        <button class="btn btn-s" onclick="openFilm(0)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>소개 영상</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap hero-foot">
+    <a href="#problem" class="scroll-next">아래로 스크롤 <span>↓</span></a>
+    <div class="film-strip"><span id="scene-name">베테랑의 시선</span><button aria-label="전문가 장면" aria-pressed="true"></button><button aria-label="설비 조작 장면" aria-pressed="false"></button><button aria-label="판단 장면" aria-pressed="false"></button><button aria-label="조치 장면" aria-pressed="false"></button><button id="hold" aria-label="자동 전환 멈추기">Ⅱ</button></div>
+  </div>
+</section>
+<!-- ===== PROBLEM ===== -->
+<section id="problem">
+  <div class="wrap prob">
+    <div class="img rv"><img src="images_html/v/veteran_v2.jpg" alt="제어반을 살피는 현장 전문가" loading="lazy"><blockquote>베테랑이 떠나면,<br>공장의 판단력도 함께 떠납니다.</blockquote></div>
+    <div>
+      <div class="kick rv">THE PROBLEM</div>
+      <h2 class="rv">데이터는 남지만,<br><em>판단의 근거</em>는 사라집니다</h2>
+      <div class="gaps">
+        <div class="gap card rv"><div class="n">01</div><div><b>기록은 여러 시스템에 흩어집니다</b><p>MES · ERP · SCADA · QMS · POP · PLM에 실적과 신호가 남습니다.</p></div></div>
+        <div class="gap card rv"><div class="n">02</div><div><b>무엇을 먼저 확인했는지 알기 어렵습니다</b><p>30년 차 숙련자가 떠나면, 같은 알람에도 다른 조치를 택한 이유를 누가 설명할 수 있을까요?</p></div></div>
+      </div>
+      <div class="survey rv"><div><b class="cnt" data-t="92.4" data-s="%">92.4%</b>스마트공장 도입기업 중<br>제조 데이터 수집</div><div><b class="cnt" data-t="0.1" data-s="%">0.1%</b>전체 조사기업 중<br>제조 AI 도입</div><div><b class="cnt" data-t="19.5" data-s="%">19.5%</b>스마트공장 전담<br>부서·인력 보유</div><div><b class="cnt" data-t="6.6" data-s="%">6.6%</b>스마트공장<br>교육예산 보유</div></div>
+      <p class="source rv">중소벤처기업부 「2024 스마트제조혁신 실태조사」 (2025.04)<br>공장을 보유한 중소·중견 제조기업 대상. 지표별 조사 기준이 다릅니다.</p>
+    </div>
+  </div>
+</section>
+<!-- Episode Brain -->
+<section id="brain" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+<div><div class="kick rv">EPISODE BRAIN</div><h2 class="rv">과거의 조치가<br><em>다음 판단의 근거</em>가 됩니다</h2></div>
+<p class="lead rv">Episode Brain은 사건이 발생한 시점부터 조치 결과까지 연결합니다. Agent가 유사한 상황을 찾아 원인과 대응을 제안하면 사람이 확인하고 승인합니다.</p>
+    </div>
+    <div class="brain-grid">
+      <div class="layers rv" id="layers">
+<button class="layer on" aria-pressed="true"><span class="ic">01</span><span><b>지식 · 표준과 업무 기준</b><p>L4 · ERP, SCM, PLM</p></span></button>
+<button class="layer" aria-pressed="false"><span class="ic">02</span><span><b>경험 · 작업 당시의 판단과 조치 결과</b><p>L3 · MES, 생산·품질 이력</p></span></button>
+<button class="layer" aria-pressed="false"><span class="ic">03</span><span><b>기억 · 시간 순서로 남은 설비 신호</b><p>L0–L2 · 센서, PLC, SCADA</p></span></button>
+        <div class="more"><button data-detail="memory">Episode Brain 구조</button><button data-detail="approach">제조 AI 접근 방식 비교</button></div>
+      </div>
+      <div class="bstage rv"><figure class="blab l0 on"><img src="media/judge_tablet_poster.jpg" loading="lazy" alt="작업 기준 확인"><figcaption>작업 기준 확인</figcaption></figure><figure class="blab l1"><img src="media/act_valve_poster.jpg" loading="lazy" alt="설비 조치와 결과 기록"><figcaption>설비 조치와 결과 기록</figcaption></figure><figure class="blab l2"><img src="media/act_hmi_poster.jpg" loading="lazy" alt="이탈 신호 확인"><figcaption>이탈 신호 확인</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+<!-- ===== EPISODE MINING ===== -->
+<section id="mining">
+  <div class="wrap">
+    <div class="sec-head">
+<div><div class="kick rv">EPISODE MINING · 연구 개발 알고리즘</div><h2 class="rv">작업 기록에서<br><em>전문가의 경험</em>을 찾습니다</h2></div>
+<p class="lead rv">Episode Mining은 흩어진 기록에서 판단의 단서를 찾는 연구입니다. 담당자가 근거를 확인하고 승인한 경험을 다음 작업에서 다시 활용합니다.</p>
+    </div>
+    <div class="mine">
+      <div class="pipe rv" id="pipe">
+<div class="st card on"><div class="n">01</div><div><b>작업 기록</b><p>설비 신호와 알람, 생산 실적을 함께 봅니다.</p></div></div>
+<div class="st card"><div class="n">02</div><div><b>사건 확인</b><p>반복된 작업과 평소와 다른 상황을 살핍니다.</p></div></div>
+<div class="st card"><div class="n">03</div><div><b>대응 확인</b><p>그때 담당자가 무엇을 보고 조치했는지 찾습니다.</p></div></div>
+<div class="st card"><div class="n">04</div><div><b>검토와 승인</b><p>현장의 확인을 거친 경험에 근거를 남깁니다.</p></div></div>
+        <div class="two">
+<div class="epi card c"><small>Routine Episode</small><b>반복되는 일상 업무</b><p>정상 범주 안의 판단</p></div>
+<div class="epi card r"><small>Event Episode</small><b>예외 상황의 대응</b><p>정상 범주를 벗어난 순간</p></div>
+        </div>
+      </div>
+      <div class="mine-r rv" style="transition-delay:.1s">
+        <div class="mine-vis"><canvas id="miner2"></canvas><div class="cap">신호와 대응 시점 · 재구성 예시</div>
+          <div class="mv" data-i="0"><video src="media/act_hmi.mp4" poster="media/act_hmi_poster.jpg" muted loop playsinline preload="metadata"></video><div class="al"><small>조작</small><b>HMI 조작 · 설정 변경</b></div></div>
+          <div class="mv" data-i="1"><video src="media/judge_tablet.mp4" poster="media/judge_tablet_poster.jpg" muted loop playsinline preload="metadata"></video><div class="al"><small>판단</small><b>데이터 확인 · 원인 판단</b></div></div>
+          <div class="mv" data-i="2"><video src="media/act_valve.mp4" poster="media/act_valve_poster.jpg" muted loop playsinline preload="metadata"></video><div class="al"><small>조치</small><b>설비 점검 · 조치</b></div></div>
+        </div>
+        <div class="acts">
+<div class="episode-card" id="episode-card"><small>Episode</small><b id="episode-id">EP-001</b><span>조작 → 판단 → 조치</span></div>
+          <div class="mine-note">2026년 12월 특허 출원<div class="more"><button data-detail="mining-info">연구와 가상 사례</button></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== AMI ===== -->
+<section id="ami">
+  <div class="wrap ami">
+    <div>
+<div class="kick rv">RESEARCH &amp; DEVELOPMENT</div>
+      <h2 class="ami-word rv">AMI Core</h2>
+      <h3 class="ami-sub rv">연구와 현장 적용을 잇는 팀</h3>
+      <p class="lead rv">엑스파이의 연구개발 조직은 AMI Core를 연구합니다. 현장 엔지니어는 제조 담당자와 함께 어떤 업무에 적용할지 정하고, 실제 공정에서 효과를 검토합니다.</p>
+      <div class="more rv"><button data-detail="company">연구개발 조직</button><button data-detail="business">도입 단계와 계약 방식</button></div>
+    </div>
+    <div class="ami-r rv" style="transition-delay:.14s">
+<div class="img"><img src="media/judge_tablet_poster.jpg" alt="태블릿으로 공정 데이터를 확인하는 담당자" loading="lazy"></div>
+      <div class="steps card">
+<h4>현장 도입 과정</h4>
+        <ol>
+<li><span class="n">1</span><div><b>진단과 실증</b>유료 진단·실증 또는 과제 연계</div></li>
+<li><span class="n">2</span><div><b>첫 공정 구축</b>현장 설치와 라이선스·구독 계약</div></li>
+<li><span class="n">3</span><div><b>공정 확대</b>검증한 기능을 공정별로 추가 구축</div></li>
+<li><span class="n">4</span><div><b>다사업장 확장</b>다른 사업장에 적용하고 연간 구독 또는 유지관리</div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ExpertX -->
+<section id="rc">
+  <div class="wrap">
+    <div class="sec-head">
+<div><div class="kick rv">EXPERTX</div><h2 class="rv">설비 대응부터 생산관리,<br><em>정비 상담</em>까지</h2></div>
+<p class="lead rv">공장기술 담당자는 이상 신호를, 생산관리 담당자는 작업 이력을 확인합니다. 정비 상담에서는 과거 사례와 매뉴얼을 함께 찾아봅니다.</p>
+    </div>
+    <div class="rc">
+<a class="rcc card rv" href="#reflex-live"><div class="ph"><img src="media/act_valve_poster.jpg" loading="lazy" alt=""></div><div class="bd"><h3>공장기술 Agent <span>↗</span></h3><p class="role">이상 신호를 감지하면 과거 Episode에서 원인 후보와 우선 조치를 찾습니다. 담당자는 근거를 살펴보고 정지와 복구를 결정합니다.</p></div></a><div class="vs"><span>+</span></div><a class="rcc card rv" href="#cortex-live"><div class="ph"><img src="media/act_hmi_poster.jpg" loading="lazy" alt=""></div><div class="bd"><h3>공장관리 Agent <span>↗</span></h3><p class="role">생산 위험을 먼저 알리고 공정별 실적을 원본에서 계산합니다. 필요한 자료가 없을 때는 담당자에게 요청합니다.</p></div></a></div><a class="rcbar rv" href="#cs-live"><b>CS Episode Brain</b>　정비 상담 · 작업 안내 · 교육　↗</a>
+  </div>
+</section>
+<!-- 공장기술 -->
+<section id="reflex-live" class="dark sim">
+  <div class="wrap">
+    <div class="sec-head">
+<div><div class="kick rf rv">EXPERTX / 공장기술 AGENT</div><h2 class="rv">설비가 보내는 신호에서<br><em>조치의 근거</em>를 찾습니다</h2></div>
+<div class="rv"><p class="lead">경보가 울리면 과거에 비슷한 이상이 있었는지 확인합니다. 정지는 담당자가 결정하고, 복구 후 결과를 남깁니다.</p><div class="more"><button data-detail="workflow">업무 흐름 자세히</button><button onclick="openFilm(1)">시연 영상 확대</button></div></div>
+    </div>
+    <div class="sim-win rv" style="transition-delay:.1s">
+      <div class="sim-top"><span class="d" style="background:#EF4444"></span><span class="d" style="background:#F59E0B"></span><span class="d" style="background:#10B981"></span><span class="ttl">공장기술 · 재구성 예시 · 합성 데이터</span><span class="st" id="rf-st">판정 중 · 정상</span></div>
+      <div class="rf-body">
+        <div class="rf-left">
+          <div class="tabs" id="rf-tabs"><button class="on" data-v="0">설비 이상 대응</button><button data-v="1">신호 판정 시뮬레이션</button><span class="note"></span></div>
+          <div class="view on" data-v="0">
+            <div class="vid"><video src="media/reflex_demo.mp4" poster="media/reflex_demo_poster.jpg" muted loop playsinline preload="metadata"></video></div>
+            <div class="rf-cap">
+<div><small>감지와 확인</small>이탈 신호와 과거 Episode에서 우선 조치를 찾습니다.</div>
+<div><small>판단 근거</small>정상 범위를 벗어난 구간과 알람 이력을 대조합니다.</div>
+<div><small>조치 기록</small>점검과 복구 과정을 Word 보고서로 정리합니다.</div>
+            </div>
+          </div>
+          <div class="view" data-v="1">
+            <div class="rf-meta">
+<div><small>신호 분석</small><b id="rf-cyc">진행 중</b></div><div><small>정상 범위</small><b id="rf-tq">정상</b></div>
+<div><small>확인 기준</small><b>과거 이력</b></div><div><small>이상 신호</small><b id="rf-bad" class="warn">없음</b></div>
+            </div>
+            <div class="rf-chart"><canvas id="rf-cv"></canvas><div class="lg"><span><i style="background:#38BDF8"></i>설비 신호</span><span><i style="background:rgba(56,189,248,.35)"></i>정상 범주</span><span><i style="background:#EF4444"></i>이상 신호</span></div><div class="stop" id="rf-stop"><span>■ 재생 정지 · 즉시 분석</span></div></div>
+            <div class="rf-hist" id="rf-hist"></div>
+          </div>
+        </div>
+        <div class="rf-right" id="rf-steps">
+          <div class="rf-step" data-k="0"><div class="n">01</div><div><b>DETECT</b><p data-idle="사이클마다 정상 범주 대비 판정 중…"></p></div></div>
+          <div class="rf-step" data-k="1"><div class="n">02</div><div><b>BRIEF</b><p data-idle="핵심 원인 · 우선 조치"></p></div></div>
+          <div class="rf-step" data-k="2"><div class="n">03</div><div><b>EXPLAIN</b><p data-idle="근거 신호와 이탈 구간"></p><div class="ex"><img src="images_html/v/rf_3d.jpg" alt="3D 재현" loading="lazy"/><span class="k">3D 포인트클라우드 · 동작 재현 예시</span></div></div></div>
+          <div class="rf-step" data-k="3"><div class="n">04</div><div><b>GUIDE</b><p data-idle="원인에 맞는 점검 · 복구 절차 연결"></p><div class="ex"><ol id="rf-guide"></ol></div></div></div>
+          <div class="rf-step" data-k="4"><div class="n">05</div><div><b>REPORT</b><p data-idle="현장 대응 보고서 자동 정리"></p><div class="ex"><div class="rep"><svg viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg><span id="rf-rep"></span></div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 공장관리 -->
+<section id="cortex-live" class="dark sim">
+  <div class="wrap">
+    <div class="sec-head">
+<div><div class="kick cx rv">EXPERTX / 공장관리 AGENT</div><h2 class="rv">오늘의 생산 위험부터<br><em>계산의 근거</em>까지</h2></div>
+<div class="rv"><p class="lead">작업 이력에서 생산량을 계산하고 원본을 함께 보여줍니다. 근거가 부족하면 어떤 자료가 필요한지 알려줍니다.</p><div class="more"><button onclick="openFilm(2)">시연 영상 확대</button></div></div>
+    </div>
+    <div class="sim-win rv" style="transition-delay:.1s">
+      <div class="sim-top"><span class="d" style="background:#EF4444"></span><span class="d" style="background:#F59E0B"></span><span class="d" style="background:#10B981"></span><span class="ttl">공장관리 · 재구성 예시 · 합성 데이터</span><span class="st" id="cx-st">ONLINE</span></div>
+      <div class="cx-body">
+        <div class="cx-left">
+          <div class="vid"><video src="media/cortex_demo.mp4" poster="media/cortex_demo_poster.jpg" muted loop playsinline preload="metadata"></video></div>
+          <div class="cx-brief" id="cx-brief">
+            <small>TODAY'S BRIEF · 접속 즉시</small><b>오늘 확인할 생산 위험 3건</b>
+            <ul>
+<li><i class="h">확인</i>재작업 급증</li>
+<li><i class="m">확인</i>생산 계획 미달</li>
+<li><i class="l">확인</i>재공 정체</li>
+            </ul>
+          </div>
+          <div class="cx-kpi">
+<div><small>비교 항목</small><b>생산량</b></div><div><small>기간</small><b>영업일</b></div><div><small>담당자 의견</small><b id="cx-k3">대기</b></div>
+          </div>
+          <div class="cx-learn"><small>LEARN · 회귀 검증</small><div class="bar"><i id="cx-bar"></i></div><div class="row"><span id="cx-lt">대기 중</span><b id="cx-lv"></b></div></div>
+        </div>
+        <div class="cx-chat" id="cx-chat"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cs-live" class="dark sim">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kick rv">EXPERTX / CS EPISODE BRAIN</div><h2 class="rv">정비 상담에<br><em>이전 수리 경험</em>을 더합니다</h2></div>
+      <div class="rv"><p class="lead">증상을 다시 묻고 정비 이력과 매뉴얼을 대조합니다. 수리 경험은 정비사 교육과 시험, 이수 인증에도 활용합니다.</p><div class="more"><button data-detail="workflow">상담과 교육 자세히</button></div></div>
+    </div>
+    <div class="cs-demo sim-win rv">
+      <img src="images_html/v/ind_agri.jpg" alt="농기계 정비 작업" loading="lazy">
+      <div class="cs-desk"><span>농기계 정비 상담 · 재구성 예시 · 합성 데이터</span>
+        <div class="tabs" id="cs-tabs"><button>증상 확인</button><button>정비 이력</button><button>작업 안내</button><button>교육</button></div>
+        <div id="cs-answer" aria-live="polite"></div><button id="cs-next">다음 단계 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== BENCHMARK ===== -->
+<section id="bench" class="dark sim">
+  <div class="wrap">
+    <div class="sec-head">
+<div><div class="kick cx rv">BENCHMARK</div><h2 class="rv">같은 작업 이력,<br><em>세 가지 분석 방식</em></h2></div>
+<p class="lead rv">동일한 원천 데이터로 공정 지연, 재작업, 작업 중단을 구분할 수 있는지 비교했습니다. EXPAI는 설비·공정·LOT와 표준작업절차(SOP), 과거 조치를 연결해 소형 사내 AI로 먼저 알렸습니다.</p>
+    </div>
+    <div class="bn-grid">
+      <div class="sim-win bn-win rv" style="transition-delay:.1s">
+        <div class="sim-top"><span class="d" style="background:#EF4444"></span><span class="d" style="background:#F59E0B"></span><span class="d" style="background:#10B981"></span><span class="ttl" id="bn-ttl">기능 비교 · 재구성 예시</span><span class="st" id="bn-st">WAITING</span></div>
+        <div class="bn-tabs" id="bn-tabs">
+<button class="t1"><small>온톨로지 기반</small><b>사내 AI</b><i></i></button>
+          <button class="t2"><small>최상위 AI</small><b>외부 언어모델</b><i></i></button>
+          <button class="t3"><small>EXPAI</small><b>Episode Brain</b><i></i></button>
+        </div>
+        <div class="bn-stage" id="bn-stage"></div>
+      </div>
+      <div class="bn-side rv" style="transition-delay:.16s">
+        <div class="bn-tbl"><table>
+<thead><tr><th scope="col">비교 항목</th><th scope="col">온톨로지<br>기반 비교군</th><th scope="col">최상위 AI<br>언어모델</th><th scope="col" class="c3">EXPAI<br>Episode Brain</th></tr></thead>
 <tbody>
-<tr><th scope="row">질문 전 자동 감지</th><td>없음</td><td>없음</td><td>먼저 알림</td></tr>
-<tr><th scope="row">생산 이슈 구분</th><td>큰 패턴에 묻힘</td><td>답이 매번 달라짐</td><td>현장 맥락으로 구분</td></tr>
-<tr><th scope="row">응답 방식</th><td>처음부터 다시 탐색</td><td>전체 데이터 분석</td><td>구성된 맥락으로 바로 응답</td></tr>
-<tr><th scope="row">원본 기록 확인</th><td>없음</td><td>일부</td><td>전부</td></tr>
-<tr><th scope="row">공장 밖 데이터 반출</th><td>없음</td><td>전체 반출</td><td>없음</td></tr>
-</tbody></table>
-<p class="note">온톨로지 비교군은 객체와 관계 중심으로 자체 구현했으며 상용 제품을 직접 시험하지 않았습니다. 언어모델에는 문제별로 질문했고, 분석 범위를 지정하면 결과가 달라질 수 있습니다. EXPAI는 정상 범주와 Episode를 사전 구성한 뒤 응답했습니다. 이번 배포 환경에서 현재 서비스 중인 기능만 비교했으며 연구 개발 알고리즘은 제외했습니다.</p>
-</div></section>
-<section id="growth"><div class="wrap halves"><div><h2>현장 실증과 연구 성과</h2>
+<tr><th scope="row">질문 전 자동 감지</th><td>없음</td><td>없음</td><td class="c3">먼저 알림</td></tr>
+<tr><th scope="row">생산 이슈 구분</th><td>큰 패턴에 묻힘</td><td>답이 매번 달라짐</td><td class="c3">현장 맥락으로 구분</td></tr>
+<tr><th scope="row">응답 방식</th><td>처음부터 다시 탐색</td><td>전체 데이터 분석</td><td class="c3">구성된 맥락으로 바로 응답</td></tr>
+<tr><th scope="row">원본 기록 확인</th><td>없음</td><td>일부</td><td class="c3">전부</td></tr>
+<tr><th scope="row">공장 밖 데이터 반출</th><td>없음</td><td>전체 반출</td><td class="c3">없음</td></tr>
+</tbody>
+        </table></div>
+<div class="bn-foot"><p>온톨로지 비교군은 객체와 관계 중심으로 자체 구현했으며 상용 제품을 직접 시험하지 않았습니다. 언어모델에는 문제별로 질문했고, 분석 범위를 지정하면 결과가 달라질 수 있습니다. EXPAI는 정상 범주와 Episode를 사전 구성한 뒤 응답했습니다. 이번 배포 환경에서 현재 서비스 중인 기능만 비교했으며 연구 개발 알고리즘은 제외했습니다.</p>
+          <button class="bn-play" onclick="bnOpen()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>비교 영상 보기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="bnModal" role="dialog" aria-modal="true" aria-label="비교 영상" onclick="if(event.target===this)bnClose()"><button onclick="bnClose()" aria-label="닫기">×</button><video id="bnVid" src="media/bench_compare.mp4" poster="media/bench_compare_poster.jpg" controls playsinline preload="none"></video></div>
+<!-- ===== FILM ===== -->
+<section id="film">
+  <div class="wrap">
+    <div class="sec-head">
+<div><div class="kick rv">COMPANY FILM</div><h2 class="rv">영상으로 보는 <em>EXPAI</em></h2></div>
+<p class="lead rv">현장에서 쌓인 판단이 다음 작업에 어떻게 쓰이는지, 소개 영상과 두 가지 제품 시연으로 확인하세요.</p>
+    </div>
+    <div class="film">
+      <div class="player rv" id="player" tabindex="0" role="button" aria-label="선택한 영상 재생" onclick="if(!this.classList.contains('on'))playFilm()">
+        <img id="poster" src="media/expai_intro_poster.jpg" alt="EXPAI 소개 영상" loading="lazy"/>
+        <div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></div>
+        <div class="dur" id="fdur">00:31</div>
+      </div>
+      <div class="rv" style="transition-delay:.1s">
+        <div class="films" id="films"></div>
+<div class="chap" id="chap"><h5>장면 선택</h5></div>
+        <a class="yt" href="https://www.youtube.com/channel/UCAP8V1QcDY1DszA2Ba4RI8Q" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#FF0033"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8z"/><path d="M9.8 15.1 15.5 12 9.8 8.9z" fill="#fff"/></svg>YouTube 채널에서 보기</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== FIELDS ===== -->
+<section id="fields">
+  <div class="wrap">
+    <div class="sec-head">
+<div><div class="kick rv">FIELD EXPERIENCE</div><h2 class="rv">네 제조 현장에서<br><em>확인한 과제</em></h2></div>
+<p class="lead rv">전력기기 제조 현장에 설비 이상 대응 기능을 구축했습니다. 정밀가공·농기계·조선 분야에서는 제조 파트너와 공동 실증을 진행했습니다.</p>
+    </div>
+    <div class="flds">
+<div class="fld rv power" style="transition-delay:0s"><img src="images_html/v/ind_power.jpg" alt="" loading="lazy"><div><small>구축 수행</small><b>전력기기 제조사 A</b><span>설비 이상 확인과 조치 지원</span></div></div>
+<div class="fld rv semi" style="transition-delay:0.06s"><img src="images_html/v/ind_semi.jpg" alt="" loading="lazy"><div><small>실증 사례</small><b>정밀가공사 B</b><span>생산 실적과 공정 현황 분석</span></div></div>
+<div class="fld rv agri" style="transition-delay:0.12s"><img src="images_html/v/ind_agri.jpg" alt="" loading="lazy"><div><small>실증 사례</small><b>농기계 제조사 C</b><span>정비 상담과 작업 안내·교육</span></div></div>
+<div class="fld rv ship" style="transition-delay:0.18s"><img src="images_html/v/ind_ship.jpg" alt="" loading="lazy"><div><small>실증 사례</small><b>조선사 D</b><span>공정 지연 징후 확인</span></div></div>
+    </div>
+<div class="criteria rv"><p>비가동 시간, 작업 공수, 재작업을 기준으로 도입 효과를 검토합니다.</p><div class="more"><button data-detail="impact">도입 효과를 확인하는 방법</button></div></div>
+  </div>
+</section>
+<!-- ===== WHY EXPAI ===== -->
+<section id="why">
+  <div class="wrap why">
+    <div>
+<div class="kick rv">WHY EXPAI</div>
+      <h2 class="rv">한 번의 조치를<br><em>다음 공정의 경험</em>으로</h2>
+      <div class="dl">
+      <div class="card rv"><span class="no">01</span><div><b>경험 축적</b><p>담당자가 확인한 조치와 결과를 다음 판단의 근거로 남깁니다.</p></div></div>
+<div class="card rv"><span class="no">02</span><div><b>현장 맥락</b><p>설비와 공정 조건을 대조해 비슷해 보이는 증상을 구분합니다.</p></div></div>
+<div class="card rv"><span class="no">03</span><div><b>사람의 검증</b><p>판단 근거를 원본에서 확인하고 담당자가 실행을 승인합니다.</p></div></div>
+<div class="card rv"><span class="no">04</span><div><b>공장 내부 처리</b><p>원천 데이터를 외부로 보내지 않는 온프레미스 구성이 가능합니다.</p></div></div>
+      </div>
+    </div>
+    <div class="grow card rv" style="transition-delay:.14s">
+<h4>현장 검증과 확장</h4>
+      <div class="big"><div><b class="cnt" data-t="1">1</b><span>전력기기<br>구축 수행</span></div>
+      <div><b class="cnt" data-t="3">3</b><span>정밀가공 · 농기계 · 조선<br>공동 실증 사례</span></div></div>
+      <div class="loop"><div class="nd"><b>첫 공정</b><span>업무 적용과 효과 검증</span></div><div class="ar"><i>→</i></div><div class="nd"><b>다음 공정과 사업장</b><span>검증한 기능 확대</span></div></div>
+      <div class="more"><button data-detail="business">계약과 확장 방식</button></div>
+    </div>
+  </div>
+</section>
+<section id="growth"><div class="rv wrap halves"><div><div class="kick">MILESTONES</div><h2>현장 실증과 연구 성과</h2>
 <p class="lead">엑스파이는 제조 현장의 지식을 ExpertX로 제품화합니다. 고객 데이터를 분석해 공장기술과 공장관리 업무에 맞는 에이전트를 구축하고, 제조 파트너와 함께 적용 범위를 넓힙니다.</p>
-<div class="further"><button class="link" data-detail="roadmap" aria-haspopup="dialog" aria-controls="roadmap">목표 시장과 확장 계획</button></div></div>
+<div class="more"><button class="link" data-detail="roadmap" aria-haspopup="dialog" aria-controls="roadmap">목표 시장과 확장 계획</button></div></div>
 <dl class="ledger">
 <div><dt>특허 출원</dt><dd><b>Episode Mining</b><p>2026년 12월 출원 · 연구 개발 알고리즘</p></dd></div>
 <div><dt>본선 진출</dt><dd><b>2026 K-스타트업 AI 리그</b><p>통합 본선 진출</p></dd></div>
 <div><dt>공동 실증</dt><dd><b>정밀가공 · 농기계 · 조선</b><p>생산 실적 분석, 정비 상담과 교육, 공정 지연 징후 확인</p></dd></div>
 <div><dt>창업 지원</dt><dd><b>공공 혁신 프로그램 보육 · 입주</b></dd></div>
 </dl></div></section>
-<section id="locations"><div class="wrap halves"><div><h2>본사와 지역 거점</h2>
+
+<section id="locations"><div class="rv wrap halves"><div><div class="kick">OFFICES & PARTNERS</div><h2>본사와 지역 거점</h2>
 <dl class="ledger addresses">
 <div><dt>판교 본사</dt><dd>판교 제2테크노밸리<p>연구개발 거점</p></dd></div>
 <div><dt>강남 영업지점</dt><dd>서울 강남구 · 기업 영업</dd></div>
@@ -143,19 +1223,58 @@
 <div><dt>울산 영업지점</dt><dd>울산 · 제조 현장 지원</dd></div>
 <div><dt>연구 협력</dt><dd>전북 전주 · 전북대학교 MOU</dd></div>
 </dl>
-<div class="further"><button class="link" data-detail="company" aria-haspopup="dialog" aria-controls="company">연구개발 조직과 AMI Core</button><button class="link" data-detail="partners" aria-haspopup="dialog" aria-controls="partners">기술 협력사</button></div></div>
+<div class="more"><button class="link" data-detail="company" aria-haspopup="dialog" aria-controls="company">연구개발 조직과 AMI Core</button><button class="link" data-detail="partners" aria-haspopup="dialog" aria-controls="partners">기술 협력사</button></div></div>
 <img class="map" src="assets/locations.svg" width="520" height="480" alt="판교, 강남, 경북, 울산 및 전주 연구 협력 거점의 지역 단위 약도" loading="lazy"></div></section>
-<section id="press"><div class="wrap">
-<div class="spread"><h2>언론 보도</h2><a href="press.html" class="link all-news">기사 전체 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+
+<section id="press"><div class="rv wrap">
+<div class="spread"><div class="kick">PRESS</div><h2>언론 보도</h2><a href="press.html" class="link all-news">기사 전체 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
 <div class="news" id="news" data-limit="3"></div>
 </div></section>
-<section id="contact"><div class="wrap">
-<h2>베테랑의 판단이 떠나지 않고,<br>현장에서 진화합니다</h2>
-<p class="lead">검토 중인 공정과 해결하고 싶은 문제를 알려주세요.<br>현장에서 확보할 수 있는 데이터와 첫 실증 범위를 함께 정합니다.</p>
-<div class="actions"><button class="primary" id="consult">도입 상담 신청 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><a href="mailto:exp-ai@exp-ai.io">exp-ai@exp-ai.io</a></div>
-<p class="mission">검증한 기능을 다음 공정에 적용하고 유상 운영 계약으로 이어가는 것이 목표입니다.</p>
-</div><footer><div class="wrap smallprint"><span>주식회사 엑스파이 &nbsp; · &nbsp; 대표이사 이병석</span><span>© 2026 EXPAI Inc.</span><a href="#top">맨 위로 ↑</a></div></footer></section>
-</main>
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="ct rv">
+<img class="bg" src="media/act_valve_poster.jpg" alt="" loading="lazy">
+      <div class="in">
+        <div class="kick" style="justify-content:center;color:#7DD3FC">START WITH EXPAI</div>
+<h2>베테랑의 판단이 떠나지 않고,<br><em>현장에서 진화합니다</em></h2>
+<p class="lead">설비 이상 대응, 생산관리, 정비 상담 중 먼저 검토할 업무를 알려주세요.</p>
+        <div class="cards">
+          <a class="cc" href="#" onclick="openEmail('적용 가능성 진단');return false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/></svg></span><b>적용 가능성 진단</b><span>설비 신호와 작업 기록을 살펴 적용할 업무를 찾습니다.</span><i>DIAGNOSE →</i></a>
+          <a class="cc" href="#" onclick="openEmail('시연 요청');return false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M10 8l5 2.5-5 2.5z"/></svg></span><b>시연 요청</b><span>관심 있는 공정과 업무에 맞춰 제품을 시연합니다.</span><i>DEMO →</i></a>
+          <a class="cc" href="#" onclick="openEmail('도입 상담');return false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M8 12h8M8 9h5"/></svg></span><b>도입 상담</b><span>실증한 기능을 다음 공정에 적용하고 유상 운영 계약으로 이어가는 것이 목표입니다.</span><i>CONSULT →</i></a>
+        </div>
+        <div class="foot"><span><b>EXPAI (엑스파이)</b></span><a class="m" href="#" onclick="openEmail();return false">exp-ai@exp-ai.io</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="ft">
+<div><img src="images_html/expai_logo_dark.png" alt="EXPAI"><p>제조 AI Agent 플랫폼 ExpertX</p></div>
+      <div><h5>PLATFORM</h5><a href="#brain">Episode Brain</a><a href="#mining">Episode Mining</a><a href="#ami">AMI Core</a></div>
+      <div><h5>EXPERIENCE</h5><a href="#rc">제품과 시연</a><a href="#locations">본사와 지역 거점</a><a href="press.html">언론 보도</a></div>
+      <div><h5>CONTACT</h5><a href="#" onclick="openEmail();return false">exp-ai@exp-ai.io</a><a href="https://www.youtube.com/channel/UCAP8V1QcDY1DszA2Ba4RI8Q" target="_blank" rel="noopener">YouTube 채널</a><a href="https://exp-ai.io">exp-ai.io</a></div>
+    </div>
+    <div class="copy"><span>© 2026 EXPAI Inc. All rights reserved.</span><span class="mono" style="letter-spacing:2px;font-size:10.5px">EXPERTX</span></div>
+  </div>
+</footer>
+<div id="film-modal" role="dialog" aria-modal="true" aria-label="영상 보기" onclick="if(event.target===this)closeFilm()"><button class="mx" onclick="closeFilm()" aria-label="닫기">&times;</button><div class="box" id="film-box"></div></div>
+<div id="email-modal" role="dialog" aria-modal="true" aria-labelledby="em-kind" onclick="if(event.target===this)closeEmail()">
+  <div class="box">
+    <button class="mx" onclick="closeEmail()" aria-label="닫기">&times;</button>
+    <div class="kick">CONTACT EXPAI</div>
+    <h3 id="em-kind">문의하기</h3>
+<p>기본 메일 앱에서 내용을 확인한 뒤 exp-ai@exp-ai.io로 전송하세요.</p>
+    <form onsubmit="sendEmail(event)">
+      <label for="em-name">보내는 분</label><input id="em-name" placeholder="이름 / 회사명" required/>
+      <label for="em-mail">이메일</label><input id="em-mail" type="email" placeholder="your@email.com" required/>
+      <label for="em-body">내용</label><textarea id="em-body" rows="4" placeholder="현장 · 관심 영역 · 일정 등을 적어주세요" required></textarea>
+      <button type="submit" class="btn btn-sky" style="width:100%;justify-content:center;margin-top:18px">메일 앱 열기</button>
+    </form>
+  </div>
+</div>
 <dialog id="memory" class="sheet" aria-labelledby="memory-title">
 <div class="appbar"><h2 id="memory-title">Episode Brain은 무엇을 기억하나요?</h2><button class="close" aria-label="닫기" autofocus>×</button></div>
 <div class="reading" tabindex="0" role="region" aria-labelledby="memory-title">
@@ -164,7 +1283,7 @@
 <div><h3>사건으로 남기는 암묵지 · 연구 개발 알고리즘</h3><p>Episode Brain은 현장 기록과 보고서에서 상황 → 원인 → 조치 → 결과를 시간순으로 연결합니다. 담당자가 기록을 확인하면 언제 어떤 이유로 조치를 바꿨는지, 이후 무엇이 확인됐는지까지 다음 작업에 참고할 수 있습니다.</p></div>
 <div><h3>조건이 다른 사례를 구분하는 예</h3><p>오늘 발생한 불량과 설비·공정·조건이 대부분 일치한 9월의 판단과 조치에서 단서를 찾습니다. 일부만 일치한 10월 사건은 참고 사례로, 증상만 같고 원인은 다른 11월 사건은 별개로 구분합니다.</p></div>
 </div></dialog>
-<dialog id="mining" class="sheet" aria-labelledby="mining-title">
+<dialog id="mining-info" class="sheet" aria-labelledby="mining-title">
 <div class="appbar"><h2 id="mining-title">Episode Mining · 연구 개발 알고리즘</h2><button class="close" aria-label="닫기" autofocus>×</button></div>
 <div class="reading" tabindex="0" role="region" aria-labelledby="mining-title">
 <div><h3>현장 기록에서 판단의 단서를 찾습니다</h3><p>제조 전문가 학습 아키텍처(MERA)는 작업 로그, 센서·알람, 현장 영상, 작업지시서와 조치보고서를 함께 살펴 경험의 후보를 자동으로 찾습니다. 반복되는 정상 작업(Routine)과 예외 상황에서의 판단·조치(Event)를 근거와 함께 Episode Brain에 남기는 연구입니다. 예를 들어 정해진 포장 검사 흐름은 일상 작업이고, 줄무늬를 보고 재검사를 선택한 일은 예외 상황입니다. 2026년 12월 특허를 출원했습니다.</p></div>
@@ -226,8 +1345,431 @@
 <div><h3>제조 솔루션</h3><p>크래비스 · AST · EPPS</p></div>
 <div><h3>협력 분야</h3><p>AI 기술과 운영 지원, AI 비전, 생산 현장의 OT 데이터, ERP·WMS 연계를 위해 외부 기술 파트너와 협력합니다. 전북 전주에서는 전북대학교와 MOU를 맺고 연구에 협력합니다.</p></div>
 </div></dialog>
-<dialog id="viewer" aria-labelledby="movie"><div class="appbar"><h3 id="movie">비교 영상</h3><button class="close" aria-label="닫기">×</button></div>
-<video controls playsinline preload="none" aria-label="시연 영상"></video><div class="chapters"></div></dialog>
-<dialog id="mail" aria-labelledby="mail-title"><div class="appbar"><h3 id="mail-title">도입 상담 신청</h3><button class="close" aria-label="닫기">×</button></div>
-<form><label>회사와 이름<input name="who" autocomplete="name" required></label><label>회신 이메일<input name="email" type="email" autocomplete="email" required></label><label>검토 중인 업무<textarea rows="4" name="question" required></textarea></label><p class="note">기본 메일 앱에서 내용을 확인하고 전송하세요. 수신 주소는 exp-ai@exp-ai.io입니다.</p><button class="primary">메일 앱 열기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></form></dialog>
-</body></html>
+
+<script>
+/* always start at the top (no browser scroll restoration on reload / back) */
+if('scrollRestoration' in history)history.scrollRestoration='manual'
+if(!location.hash){document.documentElement.style.scrollBehavior='auto';scrollTo(0,0);addEventListener('load',()=>{scrollTo(0,0);setTimeout(()=>document.documentElement.style.scrollBehavior='',50)})}
+/* ===== utilities ===== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)]
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+/* nav */
+new MutationObserver(()=>$('.burger').setAttribute('aria-expanded',$('#mnav').classList.contains('open'))).observe($('#mnav'),{attributes:true,attributeFilter:['class']})
+const nav=$('#nav');const navSc=()=>nav.classList.toggle('sc',scrollY>24);addEventListener('scroll',navSc,{passive:true});navSc()
+const navLinks=$$('#nav ul a:not(.cta)')
+$$('section[id]').forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id='#'+s.id;navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===id||(id==='#cortex-live'&&a.getAttribute('href')==='#reflex-live')))}}),{rootMargin:'-40% 0px -55% 0px'}).observe(s))
+/* reveal */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'})
+$$('.rv').forEach(el=>ro.observe(el))
+/* counters */
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||e.target.dataset.done)return;e.target.dataset.done=1
+  const t=+e.target.dataset.t,sfx=e.target.dataset.s||'',t0=performance.now(),d=reduced?1:950
+  const tick=n=>{const k=clamp((n-t0)/d,0,1),v=Math.round(t*(1-Math.pow(1-k,3)));e.target.textContent=v.toLocaleString()+sfx;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.6})
+$$('.grow .cnt').forEach(el=>co.observe(el))
+function onVisible(el,cb,th=.2){new IntersectionObserver(es=>es.forEach(e=>cb(e.isIntersecting)),{threshold:th}).observe(el)}
+/* demo videos: play only while visible */
+$$('.sim video').forEach(v=>onVisible(v,on=>{if(on&&!reduced)v.play().catch(()=>{});else v.pause()},.3))
+/* Hero film strip */
+{
+ const shots=$$('.scene'),btns=$$('.film-strip button[aria-pressed]'),hold=$('#hold')
+ let i=0,visible=false,paused=reduced,timer
+ function play(k){
+   i=k;clearTimeout(timer)
+   const run=visible&&!paused&&!document.hidden&&!$('#film-modal.open')
+   shots.forEach((s,j)=>{
+     s.classList.toggle('active',i===j)
+     btns[j].setAttribute('aria-pressed',i===j)
+     if(s.tagName==='VIDEO'){
+       if(i===j&&run)s.play().catch(()=>{})
+       else s.pause()
+     }
+   })
+   $('#scene-name').textContent=['베테랑의 시선','설비 조작','현장 판단','점검과 조치'][i]
+   hold.textContent=paused?'▶':'Ⅱ'
+   hold.setAttribute('aria-label',paused?'자동 전환 시작':'자동 전환 멈추기')
+   if(run)timer=setTimeout(()=>play((i+1)%shots.length),5500)
+ }
+ btns.forEach((b,k)=>b.onclick=()=>play(k))
+ hold.onclick=()=>{paused=!paused;play(i)}
+ onVisible($('#top'),v=>{visible=v;play(i)})
+ document.addEventListener('visibilitychange',()=>play(i))
+ new MutationObserver(()=>play(i)).observe($('#film-modal'),{attributes:true,attributeFilter:['class']})
+}
+let backTo
+for(const modal of $$('#film-modal,#email-modal,#bnModal')){
+  new MutationObserver(()=>{
+    const open=modal.matches('.open,.on')
+    if(open){
+      backTo=modal._opener
+      for(const e of document.body.children)if(e!==modal&&e.tagName!=='SCRIPT')e.inert=true
+    }else{
+      for(const e of document.body.children)e.inert=false
+      backTo?.focus({preventScroll:true})
+    }
+  }).observe(modal,{attributes:true,attributeFilter:['class']})
+}
+for(const b of $$('[onclick*="openFilm("],[onclick*="bnOpen("],[onclick*="openEmail("]')){
+ b.addEventListener('click',()=>{for(const m of $$('#film-modal,#email-modal,#bnModal'))m._opener=b},true)
+}
+const overlay=()=>$('dialog[open],#film-modal.open,#email-modal.open,#bnModal.on,#mnav.open')
+
+/* ===== PAGE SNAP (wheel = one section) + side nav ===== */
+{
+  const secs=$$('section'),sn=$('#sidenav'),pbar=$('#pbar')
+  const names={top:'처음',problem:'현장의 문제',brain:'Episode Brain',mining:'Episode Mining',ami:'AMI Core',rc:'제품','reflex-live':'공장기술','cortex-live':'공장관리','cs-live':'정비 상담',bench:'벤치마크',film:'영상',fields:'도입 사례',why:'도입 효과',growth:'주요 성과',locations:'거점과 협력',press:'언론 보도',contact:'문의'}
+  secs.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',(i+1)+' '+names[s.id]);b.innerHTML='<span>'+(names[s.id]||s.id)+'</span>';b.onclick=()=>go(i);sn.appendChild(b)})
+  const dots=$$('#sidenav button')
+  let cur=0,lock=false,unlockAt=0
+  const snapOn=()=>!reduced&&!matchMedia('(pointer:coarse)').matches&&innerWidth>1024
+  function sync(){const y=scrollY+innerHeight*.35;let k=0;secs.forEach((s,i)=>{if(s.offsetTop<=y)k=i});cur=k
+    dots.forEach((d,i)=>d.classList.toggle('on',i===k));const dk=secs[k].classList.contains('dark');sn.classList.toggle('dk',dk)
+    pbar.style.width=(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%'}
+  addEventListener('scroll',sync,{passive:true});sync()
+  function go(i){i=clamp(i,0,secs.length-1);lock=true;cur=i;const top=i===secs.length-1?Math.min(document.documentElement.scrollHeight-innerHeight,secs[i].offsetTop):secs[i].offsetTop;scrollTo({top,behavior:reduced?'instant':'smooth'});setTimeout(()=>{lock=false;unlockAt=performance.now()},950)}
+  window.__go=go
+  const legacy={'#products':'rc','#digital-brain':'brain'}
+  if(legacy[location.hash])document.getElementById(legacy[location.hash]).scrollIntoView({behavior:'instant'})
+  addEventListener('wheel',e=>{
+    if(!snapOn()||overlay()||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return
+    if(lock){e.preventDefault();return}
+    const dy=e.deltaY;if(Math.abs(dy)<(performance.now()-unlockAt<400?60:10))return
+    const sc=e.target.closest&&e.target.closest('.rf-right,.cx-chat,.cx-left,.chap,.bn-stage');if(sc&&sc.scrollHeight>sc.clientHeight+2&&((dy>0&&sc.scrollTop+sc.clientHeight<sc.scrollHeight-2)||(dy<0&&sc.scrollTop>2)))return
+    const s=secs[cur],top=s.offsetTop,bot=top+s.offsetHeight,y=scrollY,vh=innerHeight
+    if(dy>0){if(bot-(y+vh)>6)return;if(cur<secs.length-1){e.preventDefault();go(cur+1)}}
+    else{const atTop=cur===secs.length-1?(y-top<=6||document.documentElement.scrollHeight-innerHeight-y<=6):y-top<=6;if(!atTop)return;if(cur>0){e.preventDefault();go(cur-1)}}
+  },{passive:false})
+  addEventListener('keydown',e=>{if(!snapOn()||overlay()||e.defaultPrevented||e.target.closest("button,video,select,[contenteditable]")||['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return
+    const s=secs[cur],top=s.offsetTop,bot=top+s.offsetHeight,y=scrollY,vh=innerHeight
+    if(['ArrowDown','PageDown',' '].includes(e.key)&&bot-(y+vh)<=6){e.preventDefault();go(cur+1)}
+    if(['ArrowUp','PageUp'].includes(e.key)&&y-top<=6){e.preventDefault();go(cur-1)}})
+}
+/* ===== 1. EPISODE MINER canvas ===== */
+function miner(cv,opts={}){
+  const ctx=cv.getContext('2d');let W=0,H=0
+  function rs(){const d=Math.min(devicePixelRatio||1,2);if(!cv.clientWidth||W===cv.clientWidth&&H===cv.clientHeight&&cv.width===Math.floor(W*d))return;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+  rs();addEventListener('resize',rs)
+  const SP=opts.speed||70,STEP=3
+  let t=0,last=0,xGen=0,pts=[],evs=[],eps=[],spike=0,nextEv=8,n=0,running=false
+  const f=x=>{const s=x/60;return .28*Math.sin(s*1.1)+.12*Math.sin(s*3.7+1)+.08*Math.sin(s*7.3)}
+  const labels=opts.labels||['확인','조치','결과']
+  function gen(off){while(xGen<off+W+STEP){pts.push({x:xGen,y:f(xGen)+(Math.random()-.5)*.06+spike});xGen+=STEP;if(spike>0)spike=Math.max(0,spike-.09)}while(pts.length&&pts[0].x<off-20)pts.shift()}
+  function frame(now){
+    requestAnimationFrame(frame);if(!running||!W)return
+    const dt=last?Math.min(.05,(now-last)/1000):0;last=now;t+=dt
+    const off=t*SP
+    if(!n){
+      gen(W*.3-W)
+      spike=1.05
+      evs.push({x:xGen,id:++n,st:0})
+    }
+    gen(off)
+    if(t>nextEv){nextEv=t+(opts.every||4.5)+Math.random()*2.5;spike=1.05;n++;evs.push({x:xGen,id:n,st:0})}
+    const mid=H*(opts.mid||.62),amp=H*(opts.amp||.16),band=.36*amp;ctx.lineWidth=1
+    ctx.clearRect(0,0,W,H)
+    ctx.fillStyle='rgba(56,189,248,.10)';ctx.fillRect(0,mid-band,W,band*2)
+    ctx.strokeStyle='rgba(56,189,248,.35)';ctx.lineWidth=1;ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(0,mid-band);ctx.lineTo(W,mid-band);ctx.moveTo(0,mid+band);ctx.lineTo(W,mid+band);ctx.stroke();ctx.setLineDash([])
+    ctx.font='600 9.5px Pretendard Variable';ctx.fillStyle='rgba(148,163,184,.8)';ctx.fillText('NORMAL BAND',8,mid-band-6)
+    ctx.lineWidth=2;ctx.lineJoin='round'
+    for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];const bad=Math.abs(b.y)>.36
+      ctx.strokeStyle=bad?'#EF4444':'#38BDF8';ctx.beginPath();ctx.moveTo(a.x-off,mid-a.y*amp);ctx.lineTo(b.x-off,mid-b.y*amp);ctx.stroke()}
+    const D=(opts.moments||[40,150,280]).map(d=>d*Math.min(1,W/640)),ML=labels
+    const yAt=gx=>{const i=Math.round((gx-pts[0].x)/STEP);const q=pts[Math.max(0,Math.min(pts.length-1,i))];return q?mid-q.y*amp:mid}
+    for(const e of evs){const x=e.x-off;if(x<-360)continue
+      const yTop=mid-band-16
+      // event marker + T+0 label
+      ctx.strokeStyle='rgba(239,68,68,.55)';ctx.lineWidth=1;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(x,yTop-10);ctx.lineTo(x,H-26);ctx.stroke();ctx.setLineDash([])
+      ctx.fillStyle='#EF4444';ctx.beginPath();ctx.arc(x,yAt(e.x),5,0,6.3);ctx.fill();ctx.strokeStyle='rgba(239,68,68,.45)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,yAt(e.x),10+4*Math.sin(t*4),0,6.3);ctx.stroke()
+      ctx.font='700 10px Pretendard Variable';ctx.fillStyle='#FCA5A5';ctx.fillText('EVENT',x+8,H-30)
+      // timeline bar from event through the action moments
+      const lastX=x+D[2],reach=Math.min(lastX,W-8)
+      if(reach>x){ctx.strokeStyle='rgba(167,139,250,.6)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,H-18);ctx.lineTo(reach,H-18);ctx.stroke()}
+      for(let i=0;i<3;i++){const mx=x+D[i];if(mx>W-4)break
+        const my=yAt(e.x+D[i])
+        ctx.strokeStyle='rgba(167,139,250,.55)';ctx.lineWidth=1;ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(mx,(opts.cardBottom||0)+i*10);ctx.lineTo(mx,H-18);ctx.stroke();ctx.setLineDash([])
+        ctx.fillStyle='#A78BFA';ctx.beginPath();ctx.arc(mx,my,4,0,6.3);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(mx,my,1.6,0,6.3);ctx.fill()
+        ctx.fillStyle='#A78BFA';ctx.beginPath();ctx.arc(mx,H-18,4.5,0,6.3);ctx.fill()
+        ctx.font='700 10px Pretendard Variable, sans-serif';ctx.fillStyle='#DDD6FE';ctx.fillText(ML[i],mx-9,H-4)
+        if(!e['c'+i]){e['c'+i]=1;opts.onChunk&&opts.onChunk(i,e)}}
+      if(!e.st&&lastX<W*.55){e.st=1;eps.unshift({id:e.id,t0:t});if(eps.length>3)eps.pop();opts.onEpisode&&opts.onEpisode(e.id)}
+      if(e.st){ctx.font='700 9.5px Pretendard Variable';ctx.fillStyle='#C4B5FD';ctx.fillText('EP-'+String(e.id).padStart(3,'0'),x+D[2]+12,H-30)}}
+    opts.onFrame&&opts.onFrame(evs,off,W,D)
+    while(evs.length&&evs[0].x-off<-260)evs.shift()
+    eps.forEach((p,i)=>{if(opts.noStack)return;const k=clamp((t-p.t0)/.5,0,1);const y=44+i*46,w=196,x=W-w-14+(1-k)*30
+      ctx.globalAlpha=k*(1-i*.22);ctx.fillStyle='rgba(255,255,255,.96)';ctx.beginPath();ctx.roundRect(x,y,w,38,9);ctx.fill()
+      ctx.fillStyle='#6366F1';ctx.beginPath();ctx.roundRect(x,y,4,38,2);ctx.fill()
+      ctx.font='700 10px Pretendard Variable';ctx.fillStyle='#6366F1';ctx.fillText('EP-'+p.id.toLocaleString(),x+14,y+15)
+      ctx.font='600 11px Pretendard Variable, sans-serif';ctx.fillStyle='#0F172A';ctx.fillText('전문가 행동 · 조작 → 판단 → 조치 저장',x+14,y+30);ctx.globalAlpha=1})
+  }
+  requestAnimationFrame(frame)
+  onVisible(cv,v=>{running=v&&!reduced;if(!v)last=0;else rs()})
+}
+{const mvs=$$('#mining .mv'),ep=$('#episode-card'),epId=$('#episode-id');let tm=0
+  miner($('#miner2'),{speed:26,mid:.76,amp:.14,labels:['조작','판단','조치'],every:13,moments:[10,186,362],noStack:true,cardBottom:126,
+    onChunk:(i,e)=>{const m=mvs[i];m.classList.add('show','on');const v=m.querySelector('video');v.currentTime=0;v.play().catch(()=>{});setTimeout(()=>m.classList.remove('on'),2200)},
+    onEpisode:id=>{epId.textContent='EP-'+String(id).padStart(3,'0');ep.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>ep.classList.remove('on'),3200)},
+    onFrame:(evs,off,W,D)=>{const e=evs[evs.length-1];if(!e){mvs.forEach(m=>m.classList.remove('show'));return}
+      const x=e.x-off;mvs.forEach((m,i)=>{const mx=x+D[i];if(mx>W-4||mx<-90){m.classList.remove('show');return}m.style.left=mx+'px';m.style.top=(33+i*(W<490?0:4))+'px'})}})
+  onVisible($('#mining'),v=>{mvs.forEach(m=>{const vd=m.querySelector('video');if(v&&!reduced)vd.play().catch(()=>{});else vd.pause()})},.2)}
+/* ===== brain layers auto-cycle ===== */
+{const ls=$$('#layers .layer'),gs=['l0','l1','l2'].map(c=>$('.blab.'+c));let i=0,run=false
+  const set=k=>{ls.forEach((l,j)=>{l.classList.toggle('on',j===k);l.setAttribute('aria-pressed',j===k)});gs.forEach((g,j)=>{g.classList.toggle('on',j===k);g.setAttribute('aria-hidden',j!==k)})};set(0)
+  setInterval(()=>{if(!run||reduced||$("#layers:hover,#layers:focus-within"))return;i=(i+1)%3;set(i)},4200)
+  ls.forEach((l,j)=>l.onmouseenter=l.onclick=()=>{i=j;set(j)})
+  onVisible($('#brain'),v=>run=v)}
+/* ===== mining pipeline auto-step ===== */
+{const st=$$('#pipe .st');let i=0,run=false
+  setInterval(()=>{if(!run||reduced)return;i=(i+1)%st.length;st.forEach((s,j)=>s.classList.toggle('on',j===i))},1700)
+  onVisible($('#mining'),v=>run=v)}
+/* ===== 2. 공장기술 ===== */
+{
+  const cv=$('#rf-cv'),ctx=cv.getContext('2d');let W=0,H=0
+  function rs(){const d=Math.min(devicePixelRatio||1,2);if(!cv.clientWidth||W===cv.clientWidth&&H===cv.clientHeight&&cv.width===Math.floor(W*d))return;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+  rs();addEventListener('resize',rs)
+  new ResizeObserver(()=>{rs();if(reduced)draw()}).observe(cv)
+  /* tabs */
+  $$('#rf-tabs button').forEach(b=>b.onclick=()=>{$$('#rf-tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('#reflex-live .view').forEach(v=>v.classList.toggle('on',v.dataset.v===b.dataset.v));rs();const vid=$('#reflex-live video');if(b.dataset.v==='0'&&!reduced)vid.play().catch(()=>{});else vid.pause();if(reduced)draw()})
+  const CYC=150,SP=95
+  let last=0,off=0,playing=true,cyc=1,cycCur=cyc,bad=0,anomCyc=cyc+5,seqT=0,si=0,running=false
+  const stEl=$('#rf-st'),stop=$('#rf-stop'),cycEl=$('#rf-cyc'),tqEl=$('#rf-tq'),badEl=$('#rf-bad'),histEl=$('#rf-hist'),steps=$$('#rf-steps .rf-step')
+  for(let i=0;i<24;i++){const b=document.createElement('i');b.style.height=(30+Math.random()*40)+'%';histEl.appendChild(b)}
+  const GUIDE=['관련 부위의 소음과 유격 확인','조치 후 시험 운전','정상 범위 복귀 확인']
+  function wave(c,ph){
+    const base=.15+.55*Math.exp(-Math.pow((ph-.32)/.09,2))+.35*Math.exp(-Math.pow((ph-.66)/.07,2))-.12*Math.exp(-Math.pow((ph-.5)/.05,2))
+    const noise=Math.sin(ph*97+c*13)*.02
+    const rip=c===anomCyc&&ph>.58&&ph<.8?.42*Math.sin((ph-.58)*90)*Math.exp(-(ph-.58)*6)+.3:0
+    return base+noise+rip}
+  function reset(){steps.forEach(s=>{s.classList.remove('on','done');const p=s.querySelector('p');p.innerHTML=p.dataset.idle});$('#rf-guide').innerHTML='';$('#rf-rep').textContent='';const pn=steps[0].parentNode;pn.scrollTo({top:0,behavior:'smooth'})}
+  reset()
+  const S=[
+    [0.3,0,()=>'<em>정상 범위 이탈</em> · 경보를 확인하고 담당자가 정지를 판단합니다.'],
+    [1.8,1,()=>'<em>과거 Episode 검색</em> · 유사 사례에서 소음과 유격을 먼저 확인했습니다.'],
+    [3.6,2,()=>'알람 시점의 신호와 정상 범위를 비교합니다.'],
+    [6.8,3,()=>{$('#rf-guide').innerHTML=GUIDE.map(g=>'<li>'+g+'</li>').join('');return '담당자 확인 후 점검과 복구'}],
+    [9.2,4,()=>{$('#rf-rep').textContent='현장 대응 보고서.docx · 원인과 조치 내역';return '결과를 기록해 다음 대응에 활용합니다.'}],
+    [12.5,-1,null]]
+  function frame(now){
+    requestAnimationFrame(frame);if(!running)return
+    const dt=last?Math.min(.05,(now-last)/1000):0;last=now
+    if(!W)rs();if(playing){off+=dt*SP
+      const c=cyc+Math.floor((off+W*.7)/CYC)
+      if(c!==cycCur){cycCur=c;cycEl.textContent=c===anomCyc?'정지':'진행 중';const b=histEl.children[c%24];b.classList.toggle('bad',c===anomCyc);b.style.height=c===anomCyc?'100%':(30+Math.random()*40)+'%'
+        if(c>=anomCyc){playing=false;bad++;badEl.textContent='감지';stEl.textContent='경보 · 재생 정지 · 즉시 분석';stEl.classList.add('alert');stop.classList.add('on');seqT=0;si=0;reset()}}
+      tqEl.textContent=playing?'정상':'이탈'
+    }else{seqT+=dt
+      while(si<S.length&&seqT>=S[si][0]){const [_,k,fn]=S[si];si++
+        if(k<0){playing=true;badEl.textContent='없음';cycEl.textContent='진행 중';stEl.textContent='복구 완료 · 판정 재개';stEl.classList.remove('alert');stop.classList.remove('on');steps.forEach(s=>s.classList.remove('on'));setTimeout(()=>steps[0].parentNode.scrollTo({top:0,behavior:'smooth'}),1500);anomCyc=cycCur+9+Math.floor(Math.random()*4);setTimeout(()=>{if(playing)stEl.textContent='판정 중 · 정상'},2500);break}
+        steps.forEach((s,j)=>{s.classList.toggle('on',j===k);if(j<k)s.classList.add('done')});steps[k].querySelector('p').innerHTML=fn();const pn=steps[k].parentNode;requestAnimationFrame(()=>pn.scrollTo({top:Math.max(0,steps[k].offsetTop+steps[k].offsetHeight-pn.clientHeight+12),behavior:'smooth'}))}}
+    if(W&&H)draw()
+  }
+  function draw(){
+    const mid=H*.66,amp=H*.42,band=.35*amp*.9
+    ctx.clearRect(0,0,W,H)
+    ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=1;for(let y=20;y<H;y+=28){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+    const b0=mid-.15*amp-band,b1=mid-.15*amp+band
+    ctx.fillStyle='rgba(56,189,248,.08)';ctx.fillRect(0,b0,W,b1-b0)
+    ctx.strokeStyle='rgba(56,189,248,.3)';ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(0,b0);ctx.lineTo(W,b0);ctx.moveTo(0,b1);ctx.lineTo(W,b1);ctx.stroke();ctx.setLineDash([])
+    const first=Math.floor(off/CYC)
+    for(let c=first;c<=first+Math.ceil(W/CYC)+1;c++){const x=c*CYC-off;ctx.strokeStyle='rgba(255,255,255,.08)';ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+    ctx.lineWidth=2;ctx.lineJoin='round'
+    let px=null,py=null
+    for(let x=0;x<=W;x+=2){const gx=x+off,c=cyc+Math.floor(gx/CYC),ph=(gx%CYC)/CYC,v=wave(c,ph),y=mid-v*amp
+      const badPt=c===anomCyc&&v>.15+.35*.9
+      if(px!==null){ctx.strokeStyle=badPt?'#EF4444':'#38BDF8';ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.stroke()}
+      px=x;py=y}
+    const jx=W*.7;ctx.strokeStyle=playing?'rgba(52,211,153,.8)':'rgba(239,68,68,.9)';ctx.lineWidth=1.5;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(jx,0);ctx.lineTo(jx,H);ctx.stroke();ctx.setLineDash([])
+    ctx.font='700 9.5px Pretendard Variable';ctx.fillStyle=playing?'#6EE7B7':'#FCA5A5';ctx.fillText(playing?'JUDGE':'STOP',jx+6,14)
+    if(!playing){const ax=(anomCyc-cyc)*CYC-off+CYC*.58;ctx.fillStyle='rgba(239,68,68,.12)';ctx.fillRect(ax,0,CYC*.24,H);ctx.font='700 10px Pretendard Variable';ctx.fillStyle='#FCA5A5';ctx.fillText('ANOMALY',ax+4,30)}
+  }
+  requestAnimationFrame(frame)
+  function showStep(k){
+    playing=false;seqT=S[k][0];si=k+1
+    reset();stEl.textContent='담당자 확인';stop.classList.add('on')
+    steps.forEach((s,i)=>{s.classList.toggle('on',i===k);s.classList.toggle('done',i<k)})
+    steps[k].querySelector('p').innerHTML=S[k][2]()
+    if(reduced)draw()
+  }
+  steps.forEach((s,i)=>{
+    s.tabIndex=0;s.setAttribute('role','button');s.onclick=()=>showStep(i)
+    s.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();showStep(i)}}
+  })
+  onVisible($('#reflex-live'),v=>{running=v&&!reduced;if(!v)last=0;else rs()})
+}
+/* ===== 3. 공장관리 ===== */
+{
+  const chat=$('#cx-chat'),bar=$('#cx-bar'),lt=$('#cx-lt'),lv=$('#cx-lv'),k3=$('#cx-k3'),st=$('#cx-st')
+  const wait=ms=>new Promise(r=>setTimeout(r,ms))
+  let running=false,loopId=0
+  function el(html,cls){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;chat.appendChild(d);requestAnimationFrame(()=>chat.scrollTop=chat.scrollHeight);while(chat.children.length>6)chat.firstChild.remove();return d}
+  async function typing(ms){const d=document.createElement('div');d.className='typing';d.innerHTML='<i></i><i></i><i></i>';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;await wait(ms);d.remove()}
+  async function user(t){const d=el('','u');for(let i=1;i<=t.length;i++){d.textContent=t.slice(0,i);await wait(26)}await wait(500)}
+  async function agent(html,ms=900){const id=loopId;await typing(ms);if(id!==loopId)return document.createElement('div');return el('<span class="who">공장관리 Agent</span>'+html,'a')}
+  async function run(id){
+    chat.innerHTML='';bar.style.width='0';lt.textContent='대기 중';lv.textContent='';st.textContent='ONLINE'
+    await wait(600);if(id!==loopId)return
+    k3.textContent='대기'
+    await agent('<b>오늘의 생산 브리핑</b><br>재작업이 늘고 일부 공정에서 재공이 정체됐습니다. 계획 미달 위험을 확인하세요.',550)
+    if(id!==loopId)return
+    await user('지난달과 이번 달의 공정별 생산량을 비교해 줘.')
+    if(id!==loopId)return
+    const m=await agent('영업일 기준으로 원본 이력을 비교했습니다. <br><button class="why">계산 근거 보기</button><table><tr><td>기준</td><td>동일 영업일</td></tr><tr><td>원본</td><td>생산 작업 이력</td></tr><tr><td>항목</td><td>공정별 생산량</td></tr></table>')
+    if(id!==loopId)return;$('button',m).onclick=()=>m.classList.toggle('open')
+    await wait(900);if(id!==loopId)return;m.classList.add('open');await wait(2100);if(id!==loopId)return
+    await user('팀별 생산량도 비교할 수 있어?')
+    if(id!==loopId)return
+    await agent('지금 자료로는 팀별 실적을 추정하기 어렵습니다.<div class="req">팀별 담당 공정과 인원 자료를 추가해 주세요.</div>')
+    await wait(1900);if(id!==loopId)return
+    await user('다음에는 비교 기준도 같이 표시해 줘.')
+    if(id!==loopId)return
+    st.textContent='의견 확인';lt.textContent='담당자의 의견과 근거 첨부';bar.style.width='45%'
+    await agent('의견에 답변 근거를 첨부했습니다. 재학습 후 같은 문제가 반복되는지 검증합니다.')
+    if(id!==loopId)return
+    bar.style.width='100%';lt.textContent='회귀 검증';k3.textContent='반영'
+    st.textContent='ONLINE'
+    await wait(6000);if(id!==loopId)return
+    run(id)
+  }
+  onVisible($('#cortex-live'),v=>{if(reduced){chat.innerHTML='<div class="msg u">팀별 생산량도 비교할 수 있어?</div><div class="msg a">팀별 담당 공정과 인원 자료를 추가해 주세요.</div>';return}if(v&&!running){running=true;run(++loopId)}else if(!v&&running){running=false;loopId++}})
+}
+/* ===== BENCHMARK ===== */
+{
+  const stage=$('#bn-stage'),tabs=$$('#bn-tabs button'),st=$('#bn-st'),ttl=$('#bn-ttl')
+  const wait=ms=>new Promise(r=>setTimeout(r,ms))
+  let running=false,loopId=0,cur=0
+  const add=(html,cls)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;stage.appendChild(d);while(stage.children.length>9)stage.firstChild.remove();return d}
+  const msg=(html,cls)=>add(html,'msg '+cls)
+  async function typing(ms){const d=add('<i></i><i></i><i></i>','typing');await wait(ms);d.remove()}
+  async function user(t,id){const d=msg('','u');for(let i=1;i<=t.length;i++){if(id!==loopId)return;d.textContent=t.slice(0,i);await wait(28)}await wait(450)}
+  function setTab(k){cur=k;tabs.forEach((b,i)=>{b.classList.toggle('on',i===k);const bar=b.querySelector('i');bar.style.transition='none';bar.style.width='0'})}
+  function tabTimer(ms){const bar=tabs[cur].querySelector('i');requestAnimationFrame(()=>{bar.style.transition='width '+ms+'ms linear';bar.style.width='100%'})}
+  const tests=[
+    ['자체 구현한 온톨로지와 사내 AI','작업 이력을 처음부터 다시 탐색했습니다.','작은 이상이 큰 패턴에 묻혀 이슈를 구분하기 어려웠습니다.','원본 기록 확인 불가 · 공장 내 처리'],
+    ['최상위 AI 언어모델','작업 이력 전체를 외부로 보내 문제별로 질문했습니다.','동일한 문제에도 답변이 달라졌습니다. 분석 범위를 지정하면 결과가 달라질 수 있습니다.','원본 일부 확인 · 전체 작업 이력 반출'],
+    ['EXPAI Episode Brain','공정 지연, 재작업, 작업 중단을 감지했습니다.','정상 범주와 과거 Episode를 사전에 구성해 현장 맥락으로 이슈를 구분했습니다.','원본 전부 확인 · 공장 내 처리']
+  ]
+  const SCN=tests.map(([name,action,result,evidence],k)=>async id=>{
+    st.textContent=k===2?'자동 알림':'질문 후 분석'
+    if(!reduced)tabTimer(8500)
+    if(k!==2){
+      if(reduced)msg('생산 이슈가 있나요?','u')
+      else await user('생산 이슈가 있나요?',id)
+    }
+    if(id!==loopId)return
+    if(!reduced)await typing(650)
+    if(id!==loopId)return
+    msg('<span class="who">'+name+'</span>'+action,'a')
+    if(!reduced)await wait(1150)
+    if(id!==loopId)return
+    msg(result,'a')
+    if(!reduced)await wait(1050)
+    if(id!==loopId)return
+    add(evidence,'bn-verdict '+(k===2?'good':''))
+    if(!reduced)await wait(k===2?5650:4700)
+  })
+  async function run(id,k){while(id===loopId){setTab(k);stage.innerHTML='';await SCN[k](id);if(reduced||id!==loopId)return;k=(k+1)%3}}
+  tabs.forEach((b,i)=>b.onclick=()=>{loopId++;running=true;run(loopId,i)})
+  const bars=$$('#bn-bars .tr i')
+  onVisible($('#bench'),v=>{if(v){bars.forEach(b=>b.style.width=b.dataset.w+'%');if(!running){running=true;run(++loopId,0)}}else if(running){running=false;loopId++}})
+  window.bnOpen=()=>{$('#bnModal').classList.add('on');$('#bnModal button').focus();const v=$('#bnVid');v.currentTime=0;v.play().catch(()=>{})}
+  window.bnClose=()=>{$('#bnModal').classList.remove('on');$('#bnVid').pause()}
+  addEventListener('keydown',e=>{if(e.key==='Escape')bnClose()})
+}
+/* ===== FILM ===== */
+const FILMS=[
+ {src:'assets/overview.mp4',tag:'COMPANY FILM',title:'베테랑의 경험을 잇는 ExpertX',dur:'0:31',poster:'media/expai_intro_poster.jpg',chapters:[[0,'ExpertX'],[4,'숙련자의 판단'],[12,'Episode Brain'],[16,'공장기술'],[21,'공장관리'],[26,'정비 상담']]},
+ {src:'media/reflex_demo.mp4',tag:'공장기술 AGENT',title:'이상 신호부터 복구 기록까지',dur:'0:27',poster:'media/reflex_demo_poster.jpg',chapters:[[0,'설비 신호'],[9,'이력 검색'],[13,'판단 근거'],[19,'점검과 복구'],[23,'보고서']]},
+ {src:'media/cortex_demo.mp4',tag:'공장관리 AGENT',title:'생산 위험과 공정별 실적 확인',dur:'0:30',poster:'media/cortex_demo_poster.jpg',chapters:[[0,'생산 브리핑'],[7,'공정별 비교'],[11,'계산 근거'],[15,'자료 요청'],[21,'의견 반영']]}
+]
+let FILM=FILMS[0]
+function movie(f,t=0){
+ const v=document.createElement('video')
+ v.controls=true;v.playsInline=true;v.poster=f.poster;v.src=f.src;v.setAttribute('aria-label',f.title)
+ v.currentTime=t;v.play().catch(()=>{});return v
+}
+function playFilm(t=0){
+ const p=$('#player');p.querySelector('video')?.remove();p.classList.add('on')
+ p.removeAttribute('role');p.tabIndex=-1
+ const v=movie(FILM,t);p.appendChild(v)
+ v.ontimeupdate=()=>$$('#chap button').forEach((b,i,all)=>b.classList.toggle('cur',v.currentTime>=+b.dataset.t&&(!all[i+1]||v.currentTime<+all[i+1].dataset.t)))
+}
+function selectFilm(k){
+ FILM=FILMS[k];const p=$('#player');p.querySelector('video')?.remove()
+ p.classList.remove('on');p.setAttribute('role','button');p.tabIndex=0
+ $('#poster').src=FILM.poster;$('#poster').alt=FILM.title;$('#fdur').textContent=FILM.dur
+ $$('#films button').forEach((b,i)=>b.classList.toggle('cur',i===k))
+ const ch=$('#chap');ch.replaceChildren()
+ FILM.chapters.forEach(([t,n])=>{
+   const b=document.createElement('button');b.dataset.t=t
+   b.innerHTML='<b>0:'+String(t).padStart(2,'0')+'</b><span>'+n+'</span>'
+   b.onclick=()=>{if(innerWidth<=700)openFilm(k,t);else playFilm(t)}
+   ch.appendChild(b)
+ })
+}
+function openFilm(k=0,t=0){
+ $('#film-modal')._opener=document.activeElement
+ $('#player video')?.pause();$('#film-modal').classList.add('open');$('#film-box').replaceChildren(movie(FILMS[k],t));$('#film-modal button').focus()
+}
+function closeFilm(){$('#film-modal').classList.remove('open');$('#film-box').replaceChildren()}
+$('#player').onkeydown=e=>{if(e.target===$('#player')&&['Enter',' '].includes(e.key)){e.preventDefault();playFilm()}}
+onVisible($('#film'),v=>{if(!v)$('#player video')?.pause()})
+{const f=$('#films');FILMS.forEach((m,k)=>{const b=document.createElement('button');if(!k)b.className='cur';b.innerHTML='<span class="th"><img loading="lazy" src="'+m.poster+'" alt=""/><i>'+m.dur+'</i></span><span><small>'+m.tag+'</small><b>'+m.title+'</b></span>';b.onclick=()=>selectFilm(k);f.appendChild(b)})
+ selectFilm(0)
+}
+
+/* ===== EMAIL ===== */
+function openEmail(kind){$('#em-kind').textContent=kind||'문의하기';const b=$('#em-body');if(kind&&!b.value)b.value='['+kind+'] ';$('#email-modal').classList.add('open');setTimeout(()=>$('#em-name').focus(),50)}
+function closeEmail(){$('#email-modal').classList.remove('open')}
+function sendEmail(e){e.preventDefault();const n=$('#em-name').value,m=$('#em-mail').value,b=$('#em-body').value
+  location.href='mailto:exp-ai@exp-ai.io?subject='+encodeURIComponent('[EXPAI 문의] '+n+' ('+m+')')+'&body='+encodeURIComponent('보내는 분: '+n+'\n이메일: '+m+'\n\n'+b);closeEmail()}
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeFilm();closeEmail();$('#mnav').classList.remove('open')}})
+$$('[data-detail]').forEach(b=>{
+ b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls',b.dataset.detail)
+ b.onclick=()=>{const d=document.getElementById(b.dataset.detail);d.showModal();$('.reading',d).scrollTop=0}
+})
+$$('dialog').forEach(d=>{$('.close',d).onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}})
+{
+ const tabs=$$('#cs-tabs button'),next=$('#cs-next')
+ const turns=[
+  ['시동이 걸리지 않아요.','계기판에 경고등이나 오류 코드가 보이나요? 증상을 조금 더 확인하겠습니다.'],
+  ['비슷한 고장이 있었나요?','같은 증상으로 접수된 정비 이력에서 원인과 처리 결과를 확인합니다.'],
+  ['어떤 순서로 확인할까요?','정비 사례와 매뉴얼의 점검 절차를 대조합니다. 근거가 부족한 부분은 추가로 질문합니다.'],
+  ['이 상담을 교육에 쓸 수 있나요?','다국어와 음성으로 설명을 듣고 중단한 지점부터 이어가세요. 시험과 승인 후 교육 이수 인증을 받습니다.']
+ ]
+ let idx=0
+ function show(n){
+   idx=n;tabs.forEach((b,i)=>{b.classList.toggle('on',i===idx);b.setAttribute('aria-pressed',i===idx)})
+   $('#cs-answer').innerHTML='<p>'+turns[n][0]+'</p><div><b>CS Episode Brain</b>'+turns[n][1]+'</div>'
+   next.textContent=n===3?'처음부터 다시 보기 ↺':'다음 단계 →'
+ }
+ tabs.forEach((b,i)=>b.onclick=()=>show(i));next.onclick=()=>show((idx+1)%4);show(0)
+}
+async function news(){
+  const el=$('#news')
+  try{
+    const r=await fetch('content/news.json',{cache:'no-cache'})
+    if(!r.ok)throw Error()
+    const data=(await r.json()).items.filter(i=>i.publish===true&&i.title&&i.outlet&&/^https:\/\//.test(i.url)&&/^\d{4}-\d{2}-\d{2}$/.test(i.date)).sort((a,b)=>b.date.localeCompare(a.date))
+    if($('#count'))$('#count').textContent='전체 '+data.length+'건'
+    el.replaceChildren(...data.slice(0,Number(el.dataset.limit)||data.length).map(i=>{
+      const a=document.createElement('a')
+      a.href=i.url
+      a.target='_blank'
+      a.rel='noopener noreferrer'
+      a.innerHTML='<time></time><span></span><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
+      $('time',a).dateTime=i.date
+      $('time',a).textContent=i.date.replaceAll('-','.')
+      $('span',a).textContent=i.outlet
+      $('b',a).textContent=i.title
+      a.setAttribute('aria-description','원문 보기, 새 창')
+      return a
+    }))
+    if(!data.length)el.textContent='새 소식을 준비하고 있습니다.'
+  }catch{
+    el.innerHTML='언론 보도를 불러오지 못했습니다. <button class="link">다시 시도</button>'
+    $('button',el).onclick=news
+  }
+}
+news()
+</script>
+</body>
+</html>
