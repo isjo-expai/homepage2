@@ -51,9 +51,14 @@
 .em-wave{clip-path:inset(0 calc(100% - var(--em-trace-end)) 0 0) view-box;transition:clip-path .5s ease-out}
 .em-wave path{stroke:#71d1fa;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .em-wave path+path{stroke:#ffb079}
-.em-plot i,.em-unknown{position:absolute;top:0;bottom:0;left:var(--em-point);width:1px;background:#aadff5;transition:left .4s ease}
+.em-plot i{position:absolute;top:0;bottom:0;left:var(--em-point);width:1px;background:#aadff5;transition:left .4s ease}
 .em-plot i:after{content:"";position:absolute;bottom:-5px;left:-5px;width:11px;height:11px;border-radius:50%;background:#94dafa;border:2px solid #142e43}
-.em-unknown{top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;text-align:center;line-height:32px;color:#ffcb96;background:#473328;border:1px solid #f6bb7e;font-weight:680}
+/* The 14:20 result belongs to the fourth time slot, never to the moving cursor. */
+.em-unknown{position:absolute;left:87.5%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;text-align:center;line-height:32px;color:#ffcb96;background:#473328;border:1px solid #f6bb7e;font-weight:680}
+@media(prefers-reduced-motion:no-preference){
+  .em-unknown:not([hidden]){animation:em-result .4s step-end}
+  @keyframes em-result{from{opacity:0}to{opacity:1}}
+}
 .em-times{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #425b71;margin-bottom:19px}
 .em-times button{padding:11px 0 7px;color:#bacbdd;font-size:14px;line-height:1.45}
 .em-times time{display:block;font-size:17px;font-weight:680;font-variant-numeric:tabular-nums}
