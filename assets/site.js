@@ -34,7 +34,7 @@ async function news(){
       $('time',a).textContent=i.date.replaceAll('-','.')
       $('span',a).textContent=i.outlet
       $('b',a).textContent=i.title
-      a.setAttribute('aria-label',i.date.replaceAll('-','.')+' '+i.outlet+' '+i.title+' 원문 보기, 새 창')
+      a.setAttribute('aria-description','원문 보기, 새 창')
       return a
     }))
     if(!data.length)el.textContent='새 소식을 준비하고 있습니다.'
@@ -73,19 +73,18 @@ if(sections.length){
   total.textContent=sections.length
   total.setAttribute('aria-hidden','true')
   rail.append(total)
-  if(innerWidth<=1050&&!location.hash){
+  if(matchMedia('(max-width:1050px)').matches&&!location.hash){
     const nearby=new IntersectionObserver(es=>{
       es.forEach(e=>{
         if(e.isIntersecting){e.target.classList.add('laid-out');nearby.unobserve(e.target)}
       })
     },{rootMargin:'250px'})
     sections.forEach(s=>nearby.observe(s))
-    html.classList.add('lazy')
     document.addEventListener('click',e=>{
       if(e.target.closest('a[href^="#"]'))html.classList.remove('lazy')
     },true)
     addEventListener('hashchange',()=>html.classList.remove('lazy'))
-  }
+  }else html.classList.remove('lazy')
   const desktop=matchMedia('(min-width:1051px) and (pointer:fine)')
   let active=-1,busy=false,lock=0
   function update(){
@@ -101,11 +100,11 @@ if(sections.length){
     all('#menu a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(id==='locations'?'growth':id)||(id==='press'&&!a.hash)))
   }
   function schedule(){if(!busy){busy=true;requestAnimationFrame(update)}}
-  update()
+  schedule()
   addEventListener('scroll',schedule,{passive:true})
   addEventListener('resize',schedule)
   new ResizeObserver(schedule).observe($('#main'))
-  const oldHashes={'reflex-live':'products','cortex-live':'products','cs-live':'products',rc:'products',ami:'products',mining:'brain',why:'brain',film:'bench'}
+  const oldHashes={'reflex-live':'products','cortex-live':'products','cs-live':'products',rc:'products',ami:'locations',mining:'brain',why:'brain',film:'bench'}
   const hash=location.hash.slice(1)
   if(oldHashes[hash])document.getElementById(oldHashes[hash]).scrollIntoView({behavior:'instant'})
   if(!reduce){
@@ -141,9 +140,14 @@ if(sections.length){
       target.scrollIntoView({behavior:'smooth'})
     })
   }
+  all('[data-detail]').forEach(b=>b.onclick=()=>{
+    const dialog=document.getElementById(b.dataset.detail)
+    dialog.showModal()
+    $('.reading',dialog).scrollTop=0
+  })
   const viewer=$('#viewer'),video=$('video',viewer)
   const films={
-    bench:['동일 작업 이력 비교','media/bench_compare.mp4',[[0,'비교 조건'],[12,'P사식 온톨로지'],[35,'최상위 LLM'],[53,'EXPAI'],[78,'비교표']]],
+    bench:['작업 이력 분석 방식 비교','media/bench_compare.mp4',[[0,'비교 조건'],[5,'온톨로지'],[10,'언어모델'],[15,'Episode Brain'],[20,'기능 비교']]],
     overview:['ExpertX 업무별 시연','assets/overview.mp4',[[0,'공장기술'],[6,'공장관리'],[12,'CS 정비']]]
   }
   all('[data-film]').forEach(b=>b.onclick=()=>{

@@ -23,8 +23,8 @@ svg:not(.trend){width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-wi
 header{position:fixed;top:0;width:100%;height:var(--head);background:var(--paper);z-index:10;border-bottom:1px solid var(--rule)}
 .bar,#menu,.start,.spread,.appbar,.under,.actions,.smallprint,.legend,.chapters{display:flex;align-items:center;justify-content:space-between;gap:22px}
 .bar{height:100%}
-.brand{font-size:29px;font-weight:680;letter-spacing:-.066em;line-height:1;color:#101a29}
-.brand span{color:var(--blue)}
+.brand{display:inline-flex;align-items:center}
+.brand img{height:min(54px,calc(var(--head) - 14px));width:auto}
 #menu{gap:clamp(20px,2.5vw,42px);font-size:16px;color:#2a3545}
 #menu a{padding:10px 0}
 #menu a[aria-current],#menu a.active{color:var(--blue)}
@@ -109,15 +109,10 @@ html.snap main>section{scroll-snap-align:start}
 .under{margin-top:18px}
 #visual{min-height:clamp(158px,21vh,210px);display:flex;justify-content:center;flex-direction:column}
 #visual .trend{height:clamp(125px,16vh,190px)}
-.bars{display:grid;gap:11px}
-.bars>div{display:grid;grid-template-columns:65px 1fr 60px;align-items:center;gap:18px;font-size:16px}
-.bars b{text-align:right}
-.bars i{height:16px;background:var(--light)}
-.bars em{display:block;background:#2459b0;height:100%}
 .transcript{display:grid;gap:14px;font-size:16px}
 .transcript dt{color:var(--blue);font-weight:680}
 .transcript dd{margin-top:3px}
-.cases li{display:grid;grid-template-columns:1.2fr .4fr 2.8fr auto;align-items:center;gap:30px;border-bottom:1px solid var(--rule);padding:24px 0}
+.cases li{display:grid;grid-template-columns:1.25fr .58fr 2.95fr auto;align-items:center;gap:30px;border-bottom:1px solid var(--rule);padding:20px 0}
 .cases strong,.ledger b{font-size:19px}
 .cases p{margin-top:4px;font-size:16px}
 .cases a{font-size:16px}
@@ -216,7 +211,6 @@ input,textarea{width:100%;border:1px solid #b0bdcc;background:#fff;display:block
  :root{--head:61px;--unit:42px;font-size:16px}
  .wrap{width:calc(100% - 42px)}
  .bar{gap:12px}
- .brand{font-size:25px}
  .inquire{min-height:36px;font-size:15px;padding:5px 14px}
  #toggle{margin-right:0}
  h1{font-size:clamp(28px,7.85vw,40px);line-height:1.27}
@@ -261,7 +255,6 @@ input,textarea{width:100%;border:1px solid #b0bdcc;background:#fff;display:block
  #visual{min-height:140px}
  #visual .trend{height:110px}
  .transcript{font-size:15px}
- .bars>div{font-size:15px;gap:8px}
  .cases li{grid-template-columns:1fr auto;gap:9px;padding:19px 0}
  .cases li>div{grid-column:1/-1}
  .cases a{justify-content:start;font-size:15px;justify-self:start}
@@ -296,7 +289,6 @@ input,textarea{width:100%;border:1px solid #b0bdcc;background:#fff;display:block
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.snap{scroll-snap-type:none}}
 h1 span{white-space:nowrap}
-.brand{letter-spacing:-.055em;transform:skewX(-8deg)}
 section:focus{outline:none}
 #result{min-height:215px}
 #steps button{font-variant-numeric:tabular-nums}
@@ -305,7 +297,6 @@ section:focus{outline:none}
  #steps button span{display:block;font-weight:450;margin-bottom:3px}
  #steps button{word-break:keep-all}
  #workspace .appbar{flex-wrap:wrap;gap:8px}
- .bars>div{font-size:15px}
  #result{min-height:208px}
  #result p{min-height:73px}
  #contact .lead br{display:none}
@@ -320,4 +311,67 @@ section:focus{outline:none}
 @media(max-width:760px){
  #press .spread{gap:12px}
  .all-news{font-size:16px}
+}
+
+
+/* 공개본의 상세 설명과 업무 예시 */
+.survey>div{padding:clamp(14px,2vh,24px) 0}
+.survey b{flex:none;width:39%;font-size:clamp(39px,3.6vw,58px)}
+.axis span:nth-child(2){margin-left:35%;color:#a33622}
+.volumes{display:flex;justify-content:space-around;gap:10px;font-size:15px;color:var(--sub);text-align:center}
+.volumes>div{flex:1}
+.volumes>div>div{height:clamp(104px,15vh,150px);display:flex;gap:4%;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--rule);margin-bottom:9px}
+.volumes i{display:block;width:27%;background:#c1cee1;border-radius:3px 3px 0 0}
+.volumes i+i{background:var(--blue)}
+#workspace[aria-labelledby=manage] #key:before{background:#c1cee1;border-right:14px solid var(--blue);margin-right:8px}
+#workspace[aria-labelledby=cs] #key:before{display:none}
+.further{display:flex;align-items:center;gap:6px 34px;flex-wrap:wrap;margin-top:25px}
+.further .link,.under .link{min-height:40px}
+[data-detail]:after{content:"+";font-size:1.12em;font-weight:450}
+.sheet{width:min(790px,93vw);max-height:88svh;overflow:hidden}
+.sheet[open]{display:flex;flex-direction:column}
+.sheet .appbar{flex:none;padding:18px 34px;background:var(--paper)}
+.sheet h2{font-size:24px;line-height:1.35;letter-spacing:-.035em;color:var(--ink);text-wrap:pretty}
+.sheet .close{flex:none}
+.reading{overflow-y:auto;overscroll-behavior:contain;padding:4px 34px 12px;outline-offset:-3px}
+.reading>div{padding:22px 0}
+.reading>div+div{border-top:1px solid var(--rule)}
+.reading h3{font-size:19px}
+.reading p{margin-top:9px;line-height:1.78}
+#fields .cases span{white-space:nowrap;color:var(--sub)}
+@media(min-width:1051px) and (max-height:805px){
+ .cases li{padding-block:13px;gap:18px}
+ .further{margin-top:15px}
+ .cases p{font-size:15px}
+ #bench .note{line-height:1.5}
+}
+@media(max-width:1050px){
+ .under{flex-wrap:wrap;justify-content:flex-start;gap:8px 24px}
+ .under p{width:100%}
+}
+@media(max-width:760px){
+ #top{padding-top:calc(var(--head) + 30px);padding-bottom:26px}
+ #top .note{word-break:keep-all;text-wrap:balance}
+ .further{align-items:flex-start;flex-direction:column;gap:2px;margin-top:18px}
+ .under{gap:2px}
+ .axis span:nth-child(2){margin-left:24%}
+ .survey b{font-size:36px}
+ .survey>div{gap:10px}
+ .cases li{padding-block:16px}
+ .sheet .appbar{padding:14px 17px;gap:8px}
+ .sheet h2{font-size:19px}
+ .reading{padding:0 21px 8px}
+ .reading h3{font-size:17px}
+ .reading>div{padding:17px 0}
+ .volumes{font-size:14px}
+ #bench th:first-child{width:22%}
+ #bench th,#bench td{word-break:keep-all;overflow-wrap:anywhere}
+ #bench th,#bench td{padding-inline:3px}
+ #bench th:last-child{width:28%}
+}
+@media(max-width:375px){
+ .axis span:nth-child(2){margin-left:12%}
+ .survey b{font-size:31px}
+ .legend{gap:6px;flex-wrap:wrap}
+ .news b{word-break:normal}
 }

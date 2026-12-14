@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "date": "2026-11-20",
+      "title": "[KB유니콘클럽, 기술을 사업으로⑥]엑스파이, 숙련자 판단을 공장 자산으로…'엑스퍼트X' 개발",
+      "outlet": "전자신문",
+      "url": "https://www.etnews.com/20261119000066",
+      "publish": true
+    },
+    {
       "date": "2026-10-20",
       "title": "조선·반도체로 영역 확장…엑스파이, 제조 AI 에이전트로 시장 공략 가속",
       "outlet": "뉴스웍스",
@@ -8,10 +15,31 @@
       "publish": true
     },
     {
+      "date": "2026-10-01",
+      "title": "엑스파이, LS엠트론과 정비 노하우 AI 지식 네트워크 구축 나서",
+      "outlet": "머니투데이",
+      "url": "https://www.mt.co.kr/industry/2026/10/01/2026093014582942857",
+      "publish": true
+    },
+    {
+      "date": "2026-09-28",
+      "title": "엑스파이, HD현대삼호와 조선 블록 공정관리 AI 에이전트 실증",
+      "outlet": "머니투데이",
+      "url": "https://www.mt.co.kr/industry/2026/09/28/2026092814171939795",
+      "publish": true
+    },
+    {
       "date": "2026-09-22",
       "title": "엑스파이, 'K-스타트업 AI리그' 톱10 선정.. 통합 본선 진출",
       "outlet": "머니투데이",
       "url": "https://www.mt.co.kr/industry/2026/09/22/2026092214422333427",
+      "publish": true
+    },
+    {
+      "date": "2026-08-26",
+      "title": "[박종각의 창업코칭] 엑스파이, 제조 AI 성장 전략 구체화…“현장의 판단·실행 연결한다”",
+      "outlet": "뉴스웍스",
+      "url": "https://www.newsworks.co.kr/news/articleView.html?idxno=851612",
       "publish": true
     },
     {
