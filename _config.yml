@@ -6,7 +6,9 @@ exclude:
   - index_v3_dark.html
   - index_pre3d.html
   - index_pre_renewal_20261214.html
-  - content
+  - content/assets
+  - content/READY.md
+  - content/site-content.md
   - docs
   - images
   - extracted_images

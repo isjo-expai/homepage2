@@ -13,7 +13,7 @@
 | `assets/overview.mp4`, `assets/comparison.mp4` | 자체 제작한 무음 MP4입니다. 공개본 문구와 합성 화면, 위 이미지, 기존 EXPAI `media/act_hmi.mp4`와 `media/act_valve.mp4`의 작업 장면을 사용했습니다. 별도 음악과 음성은 없습니다. |
 | `assets/locations.svg` 및 HTML의 선 아이콘 | 이 사이트에 맞춰 작성한 SVG입니다. 위치는 공개본 14장과 인계된 거점 목록을 참조한 약도입니다. 지점 주소를 특정하는 좌표를 사용하지 않습니다. |
 | `assets/expai-450.woff2`, `assets/expai-680.woff2`, `assets/OFL.txt` | [Pretendard Variable 1.3.9](https://github.com/orioncactus/pretendard/tree/v1.3.9) · 길형진 · SIL Open Font License 1.1. 상업 이용과 수정, 배포가 허용됩니다. 사이트에 필요한 글자를 두 굵기로 추출하고 수정본 이름은 Expai Sans로 변경했습니다. 저작권 및 라이선스 전문을 함께 제공합니다. |
-| `assets/news.json` | 기사 담당자가 제공한 원본에서 공개 승인된 제목과 매체, 날짜, 원문 주소만 추출합니다. 기사 사진이나 본문은 복제하지 않습니다. |
+| `content/news.json` | 인계된 기사 6건 모두 승인됐습니다. 기사 제목, 매체, 날짜, 원문 링크만 표시하며 기사 사진이나 본문은 복제하지 않습니다. |
 
 회사 제공 자료와 기존 홈페이지 자산은 EXPAI가 자사 사이트에서 계속 사용할 권리가 있다는 전제로 사용했습니다. 기존 업종 사진과 짧은 작업 영상의 개별 최초 취득 증빙은 저장소에 포함되어 있지 않습니다. 외부에 별도로 배포할 수 있는 라이선스를 부여하지 않습니다. 신규 외부 의존 자산은 위 OFL 글꼴뿐입니다.
 
@@ -28,6 +28,6 @@ Industrial intelligence, precision and beauty. At RIGHT a single massive modern 
 
 ## 업데이트
 
-- 언론 담당자는 `content/news.json`에서 제목, 매체, 날짜 및 주소를 검토하고 `publish`가 true인 항목을 관리합니다. `node docs/export-news.mjs`로 공개용 `assets/news.json`을 갱신합니다. 서버에서 실행할 작업은 없습니다.
+- 언론 보도는 `content/news.json`의 `items`에 `date`(YYYY-MM-DD), `title`, `outlet`, `url`(HTTPS 원문 주소), `publish`(true)를 추가하면 됩니다. 메인은 최신 3건, `press.html`은 전체 목록을 날짜 내림차순으로 보여 줍니다. 별도 변환이나 빌드가 필요 없습니다. 이 파일 자체가 공개되므로 내부 검토 메모는 넣지 않습니다.
 - 새 글자가 서브셋에 없으면 시스템 한글 글꼴이 표시됩니다. 갱신 도구와 검증 자료는 로컬 `_review/tools/`에 있습니다.
-- `_config.yml`은 GitHub Pages 기본 Jekyll 게시에서 기존 페이지와 이전 미디어, 검토 자료 및 인계 원본을 제외합니다. 정적 배포에 필요한 대상은 `index.html`, `assets/`, 파비콘 두 개, `CNAME`입니다. 저장소 자체의 열람 범위는 Pages 게시 설정과 별개입니다.
+- `_config.yml`은 GitHub Pages 기본 Jekyll 게시에서 기존 페이지, 이전 미디어, 검토 자료, 인계 원본 중 기사 목록 이외의 파일을 제외합니다. 정적 배포에 필요한 대상은 `index.html`, `press.html`, `content/news.json`, `assets/`, 파비콘 두 개, `CNAME`입니다. 저장소 자체의 열람 범위는 Pages 게시 설정과 별개입니다.

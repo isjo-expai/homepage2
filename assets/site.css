@@ -144,6 +144,16 @@ dd{font-size:16px;color:var(--sub)}
 dl div:last-child dt{color:#087970}
 .map{width:100%;max-height:510px}
 .press{grid-template-columns:1fr 3fr;align-items:start}
+.all-news{font-size:16px;margin-top:23px}
+.all-news svg{width:18px}
+.press-cover{background:linear-gradient(90deg,#071629 5%,#061324ad 43%,#07193444),url(signal.webp) center 52%/cover;padding:calc(var(--bar) + clamp(60px,6vw,96px)) 0 clamp(55px,5.5vw,93px)}
+.press-cover h1{font-size:clamp(38px,4.15vw,68px)}
+.archive{padding:clamp(48px,5vw,80px) 0 var(--gap)}
+.archive-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:21px}
+.archive-heading h2{font-size:clamp(21px,1.65vw,26px)}
+.archive-heading>span{font-size:15px;color:var(--sub)}
+#article-count{color:var(--blue);margin-left:5px}
+.press-page #news>a{padding-block:26px;gap:clamp(18px,3vw,54px)}
 #news{border-top:2px solid var(--ink)}
 #news>a{display:grid;grid-template-columns:95px 72px 1fr 24px;gap:26px;align-items:center;padding:30px 8px;border-bottom:1px solid var(--border);transition:color .18s}
 #news>a:hover{color:var(--blue)}
@@ -208,6 +218,7 @@ form input,form textarea{font-size:16px;font-weight:400;padding:10px 14px;border
   .intro-grid{gap:4%;grid-template-columns:1.35fr 1fr}
   .recognition span+span{padding-left:4%}
   .press{grid-template-columns:1fr 4fr;gap:4%}
+  .press-page #news>a{gap:16px}
   #news>a{gap:15px}
   footer .wrap{gap:22px}
   .company{gap:9px}
@@ -227,6 +238,9 @@ form input,form textarea{font-size:16px;font-weight:400;padding:10px 14px;border
   .hero-art img{object-position:62% center}
   h1{font-size:5.6vw}
   .intro-grid,.research,.press{grid-template-columns:1fr;gap:22px}
+  .press>div:first-child{display:grid;grid-template-columns:1fr auto;align-items:center}
+  .press .kicker{grid-column:1/-1}
+  .all-news{margin-top:0}
   .brain{margin-top:40px;padding:45px 5%;grid-template-columns:1.2fr 1fr;gap:1%}
   .brain h3{font-size:32px}
   .principles{font-size:13px}
@@ -312,7 +326,7 @@ form input,form textarea{font-size:16px;font-weight:400;padding:10px 14px;border
   dl{margin-top:22px}
   dl div{padding:15px 0}
   .map{max-height:340px}
-  #news>a{grid-template-columns:84px 1fr 24px;padding:22px 0;gap:9px}
+  #news>a,.press-page #news>a{grid-template-columns:84px 1fr 24px;padding:22px 0;gap:9px}
   #news b{grid-row:2;grid-column:1/3}
   #news svg{grid-column:3;grid-row:1/3}
   #news time,#news span{font-size:14px}
