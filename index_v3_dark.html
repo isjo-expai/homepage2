@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://exp-ai.io/"/>
 <meta property="og:title" content="EXPAI — 공장의 판단을 디지털 브레인으로"/>
 <meta property="og:description" content="제조 AI 에이전트 플랫폼 ExpertX · AMI(Artificial My Intelligence) · Reflex × Cortex"/>
-<meta property="og:image" content="https://exp-ai.io/media/expai_intro_poster.jpg"/>
+<meta property="og:image" content="https://exp-ai.io/assets/share.jpg"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="theme-color" content="#060810"/>
 <link rel="icon" type="image/png" sizes="32x32" href="images_html/favicon_32.png"/>
@@ -730,7 +730,7 @@ addEventListener('DOMContentLoaded',()=>{const o=new URLSearchParams(location.se
     <p class="hero-desc rv" style="transition-delay:.3s">베테랑의 판단을 에피소드로 축적하고, 담당자별 <b>AMI</b>에<br><b class="r">Reflex</b>와 <b class="c">Cortex</b>, 두 에이전트를 배치해 현장을 지킵니다.</p>
     <div class="btn-row rv" style="transition-delay:.4s">
       <a href="#dive" class="btn btn-p">두뇌 속으로 들어가기</a>
-      <a class="btn-film" onclick="openFilm(0);return false" href="#film"><span class="pl"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></span>소개 영상 <small>4:53</small></a>
+      <a class="btn-film" onclick="openFilm(0);return false" href="#film"><span class="pl"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></span>소개 영상 <small>0:42</small></a>
       <a href="#rc" class="btn btn-g">Reflex × Cortex</a>
     </div>
     <div class="hero-stats rv" style="transition-delay:.55s">
@@ -820,21 +820,21 @@ addEventListener('DOMContentLoaded',()=>{const o=new URLSearchParams(location.se
 <div class="inner">
   <div class="film-head">
     <div>
-      <div class="kick rv">COMPANY FILM · 4:53</div>
-      <h2 class="h-xl rv" style="transition-delay:.08s">5분으로 보는 <em>EXPAI</em></h2>
+      <div class="kick rv">COMPANY FILM · 0:42</div>
+      <h2 class="h-xl rv" style="transition-delay:.08s">영상으로 만나는 <em>EXPAI</em></h2>
     </div>
     <p class="lead rv" style="transition-delay:.14s;margin-top:0;max-width:460px">베테랑의 판단이 사라지는 문제부터, 디지털 두뇌와 AMI, 그리고 현장에서 일하는 Reflex · Cortex 에이전트까지.</p>
   </div>
   <div class="player rv" id="film-player" style="transition-delay:.18s" onclick="playFilm()">
-    <img src="media/expai_intro_poster.jpg" alt="EXPAI 소개 영상" loading="lazy" id="film-poster"/>
+    <img src="assets/share.jpg" alt="EXPAI 소개 영상" loading="lazy" id="film-poster"/>
     <div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></div>
-    <div class="dur" id="film-dur">04:53</div>
+    <div class="dur" id="film-dur">00:42</div>
   </div>
   <div class="film-side rv" style="transition-delay:.24s">
     <div class="ch-t">FILMS · YOUTUBE</div>
     <div class="films" id="films"></div>
     <div class="chapters" id="chapters"><div class="ch-t">CHAPTERS</div></div>
-    <a class="yt-link" href="https://www.youtube.com/channel/UCAP8V1QcDY1DszA2Ba4RI8Q" target="_blank" rel="noopener" id="yt-link"><svg viewBox="0 0 24 24" fill="#FF0033"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8z"/><path d="M9.8 15.1 15.5 12 9.8 8.9z" fill="#fff"/></svg>YouTube 채널에서 보기</a>
+    <a class="yt-link" href="index.html#film" target="_blank" rel="noopener" id="yt-link"><svg viewBox="0 0 24 24" fill="#FF0033"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8z"/><path d="M9.8 15.1 15.5 12 9.8 8.9z" fill="#fff"/></svg>브랜드 영상에서 보기</a>
   </div>
 </div>
 </section>
@@ -892,7 +892,7 @@ addEventListener('DOMContentLoaded',()=>{const o=new URLSearchParams(location.se
           <div><small style="color:#FB923C">사람으로 치면</small><b>뜨거운 것에 닿으면 생각보다 먼저 손을 뗀다</b></div>
         </div>
         <p class="rc-role">현장에서 이상이 생기는 <b style="color:#FDBA74">순간 바로 감지</b>하고, 핵심 원인과 우선 조치, 점검 · 복구 절차를 바로 알려줍니다. 분석 결과는 현장 대응 보고서로 자동 정리됩니다.</p>
-        <div class="rc-chips"><div><small>보는 것</small><b>설비 · 로봇 · 알람</b></div><div><small>속도</small><b>이상 발생 즉시</b></div><div><small>결과</small><b>조치 가이드</b></div></div>
+        <div class="rc-chips"><div><small>보는 것</small><b>설비 · 신호 · 알람</b></div><div><small>속도</small><b>이상 발생 즉시</b></div><div><small>결과</small><b>조치 가이드</b></div></div>
       </div>
     </div>
     <div class="rc-vs"><span>VS</span></div>
@@ -915,7 +915,7 @@ addEventListener('DOMContentLoaded',()=>{const o=new URLSearchParams(location.se
     </div>
   </div>
   <div class="rc-bar rv" style="transition-delay:.28s"><span class="r">빠른 반사</span> + <span class="c">깊은 판단</span> — 두 에이전트가 함께 현장을 지킵니다</div>
-  <p class="rc-note">* LIVE DEMO는 실제 구동 화면이며, 고객 데이터는 흐림 처리되었습니다</p>
+  <p class="rc-note">* 공장기술 시연은 재구성 예시 · 합성 데이터이며, 공장관리 시연의 현장 데이터는 흐림 처리했습니다</p>
 </div>
 </section>
 
@@ -1047,7 +1047,7 @@ addEventListener('DOMContentLoaded',()=>{const o=new URLSearchParams(location.se
     <p class="lead rv" style="transition-delay:.14s;margin-top:0;max-width:440px">현장마다 설비도, 데이터도, 판단 방식도 다릅니다. ExpertX는 각 현장의 정상 범주와 관행을 이해하는 방식으로 확장됩니다.</p>
   </div>
   <div class="fld-grid">
-    <div class="fld rv" style="transition-delay:.1s"><img src="images_html/v/ind_power.jpg" alt="" loading="lazy"/><div><small>POWER EQUIPMENT</small><b>전력기기</b><span>로봇 사이클 판정 · 이상 원인 분석</span></div></div>
+    <div class="fld rv" style="transition-delay:.1s"><img src="images_html/v/ind_power.jpg" alt="" loading="lazy"/><div><small>POWER EQUIPMENT</small><b>전력기기</b><span>설비 사이클 판정 · 이상 원인 분석</span></div></div>
     <div class="fld rv" style="transition-delay:.16s"><img src="images_html/v/ind_ship.jpg" alt="" loading="lazy"/><div><small>SHIPBUILDING</small><b>조선</b><span>공정 관리 · 계획 대비 실적 판단</span></div></div>
     <div class="fld rv" style="transition-delay:.22s"><img src="images_html/v/ind_semi.jpg" alt="" loading="lazy"/><div><small>SEMICONDUCTOR PARTS</small><b>반도체 부품</b><span>정밀 가공 생산 위험 · 근거 기반 답변</span></div></div>
     <div class="fld rv" style="transition-delay:.28s"><img src="images_html/v/ind_agri.jpg" alt="" loading="lazy"/><div><small>AGRICULTURAL MACHINERY</small><b>농기계</b><span>A/S 진단 · 유사 사례 기반 조치</span></div></div>
@@ -1108,7 +1108,7 @@ addEventListener('DOMContentLoaded',()=>{const o=new URLSearchParams(location.se
   <div class="ct-foot rv" style="transition-delay:.36s">
     <div class="ct-co"><b>EXPAI (엑스파이)</b><span>대표이사 이병석 · 창업 2026년 1월 7일</span></div>
     <a href="#" onclick="openEmailModal();return false" class="ct-mail">exp-ai@exp-ai.io</a>
-    <a class="yt-link" href="https://www.youtube.com/channel/UCAP8V1QcDY1DszA2Ba4RI8Q" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#FF0033"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8z"/><path d="M9.8 15.1 15.5 12 9.8 8.9z" fill="#fff"/></svg>YouTube</a>
+    <a class="yt-link" href="index.html#film" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#FF0033"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8z"/><path d="M9.8 15.1 15.5 12 9.8 8.9z" fill="#fff"/></svg>YouTube</a>
   </div>
 </div>
 </section>
@@ -1148,7 +1148,7 @@ addEventListener('DOMContentLoaded',()=>{const o=new URLSearchParams(location.se
     <div class="ft-brand"><img src="images_html/expai_logo_large.png" alt="EXPAI"/><p>공장의 판단을 디지털 브레인으로.<br>제조 AI 에이전트 플랫폼 ExpertX</p></div>
     <div><h5>PLATFORM</h5><a href="#dive">Digital Brain</a><a href="#ami">AMI</a><a href="#rc">Reflex × Cortex</a><a href="#stream">Live Demo</a></div>
     <div><h5>COMPANY</h5><a href="#why">Why EXPAI</a><a href="#fields">현장 검증</a><a href="#film">소개 영상</a><a href="#contact">Contact</a></div>
-    <div><h5>CONTACT</h5><a href="#" onclick="openEmailModal();return false">exp-ai@exp-ai.io</a><a href="https://www.youtube.com/channel/UCAP8V1QcDY1DszA2Ba4RI8Q" target="_blank" rel="noopener">YouTube 채널</a><a href="https://exp-ai.io">exp-ai.io</a></div>
+    <div><h5>CONTACT</h5><a href="#" onclick="openEmailModal();return false">exp-ai@exp-ai.io</a><a href="index.html#film" target="_blank" rel="noopener">브랜드 영상</a><a href="https://exp-ai.io">exp-ai.io</a></div>
   </div>
   <p class="ft-copy">&copy; 2026 EXPAI Inc. All rights reserved. <span class="mono">EXPERTX · AMI · REFLEX × CORTEX</span></p>
 </div>
@@ -1169,16 +1169,16 @@ window.addEventListener('scroll',()=>{
 /* ===== COMPANY FILM =====
    FILM_YT: YouTube 영상 ID를 넣으면 유튜브 플레이어로, 비워두면 자체 호스팅 mp4로 재생 */
 const FILMS=[
-  {id:'k3R9LSfCK3s',tag:'COMPANY FILM',title:'EXPAI 소개 영상 — AMI · Reflex × Cortex',dur:'4:53',poster:'media/expai_intro_poster.jpg',chapters:true},
-  {id:'6nwvR5Ltu_o',tag:'CONCEPT FILM',title:'공장의 판단을 Digital Brain으로',dur:'1:16'},
-  {id:'yXDZXKTTtik',tag:'BRAND FILM',title:'함께 배우는 하루 — 나만의 제조 AI 에이전트',dur:'1:16'}]
+  {id:'',tag:'COMPANY FILM',title:'EXPAI 소개 영상 — AMI · Reflex × Cortex',dur:'0:42',poster:'assets/share.jpg',chapters:true},
+  {id:'6nwvR5Ltu_o',tag:'CONCEPT FILM',title:'공장의 판단을 Digital Brain으로',dur:'1:15'},
+  {id:'yXDZXKTTtik',tag:'BRAND FILM',title:'함께 배우는 하루 — 나만의 제조 AI 에이전트',dur:'1:15'}]
 let FILM=FILMS[0],FILM_YT=FILM.id
-const FILM_SRC=''
-const CHAPTERS=[[0,'인트로 — EXPAI'],[11,'베테랑이 떠나면'],[30,'디지털 두뇌'],[49,'에피소드 채굴'],[63,'정상 범주와 두 가지 에피소드'],[81,'AMI — Artificial My Intelligence'],[109,'Reflex와 Cortex, 쉽게 이해하기'],[141,'Reflex Agent 현장 데모'],[169,'Cortex Agent 현장 데모'],[200,'현장 검증과 인정'],[221,'엑스파이만의 차별점'],[246,'성장하는 AMI'],[280,'클로징']]
+const FILM_SRC='assets/overview.mp4'
+const CHAPTERS=[[0,'엑스파이'],[6,'현장의 판단'],[12,'Episode Brain'],[18,'공장기술'],[24,'공장관리'],[30,'CS'],[36,'마무리']]
 function filmEl(t,autoplay){
   if(FILM_YT){const f=document.createElement('iframe');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true
     f.src='https://www.youtube-nocookie.com/embed/'+FILM_YT+'?rel=0&modestbranding=1&playsinline=1&start='+Math.floor(t)+(autoplay?'&autoplay=1':'');return f}
-  const v=document.createElement('video');v.src=FILM_SRC;v.controls=true;v.playsInline=true;v.preload='metadata';v.poster='media/expai_intro_poster.jpg'
+  const v=document.createElement('video');v.src=FILM_SRC;v.controls=true;v.playsInline=true;v.preload='metadata';v.poster='assets/share.jpg'
   v.addEventListener('loadedmetadata',()=>{v.currentTime=t;if(autoplay)v.play().catch(()=>{})},{once:true})
   v.addEventListener('timeupdate',()=>markChapter(v.currentTime));return v
 }
@@ -1464,8 +1464,8 @@ function resize(){const s=canvas.clientWidth;canvas.width=s*dpr;canvas.height=s*
 resize();window.addEventListener('resize',resize);
 
 const RINGS=20,PTS=200,NUM_NODES=220;
-const seed=[];
-for(let i=0;i<NUM_NODES;i++)seed.push({ri:Math.random()*(RINGS-1),pi:Math.random()*PTS,baseSize:0.6+Math.random()*2.8,phase:Math.random()*Math.PI*2,speed:1.5+Math.random()*3,bright:0.3+Math.random()*0.7});
+const particlePhase=[];
+for(let i=0;i<NUM_NODES;i++)particlePhase.push({ri:Math.random()*(RINGS-1),pi:Math.random()*PTS,baseSize:0.6+Math.random()*2.8,phase:Math.random()*Math.PI*2,speed:1.5+Math.random()*3,bright:0.3+Math.random()*0.7});
 
 let stateBoost=0.2,targetBoost=0.2,curMinEnv=0,targetMinEnv=0;
 window.setMeshState=function(s){
@@ -1536,7 +1536,7 @@ function animate(time){
       ctx.strokeStyle=`rgba(170,215,255,${0.5+e*0.3})`;ctx.lineWidth=0.8;ctx.stroke();
     }else{ctx.strokeStyle=`rgba(40,150,220,${0.05+rT*0.12+e*0.1})`;ctx.lineWidth=0.5+rT*0.5;ctx.stroke();}}
 
-  for(let i=0;i<NUM_NODES;i++){const n=seed[i];const pp=lerpPt(n.ri,n.pi,t,e,cx,cy,R);
+  for(let i=0;i<NUM_NODES;i++){const n=particlePhase[i];const pp=lerpPt(n.ri,n.pi,t,e,cx,cy,R);
     const pulse=Math.sin(t*n.speed+n.phase),rT=n.ri/(RINGS-1),isNearCore=n.ri>=RINGS-4;
     const na=(isNearCore?0.5+e*0.4:0.08+rT*0.2+e*0.25)*n.bright*(0.7+pulse*0.3);
     if(na<0.02)continue;const nr=n.baseSize*(isNearCore?0.75+e*0.6+pulse*0.25:0.8+e*0.7+pulse*0.3)*0.7;
@@ -1627,7 +1627,7 @@ else{
 
   /* ---- procedural brain / knowledge-network point sets ---- */
   const pos0=new Float32Array(N*3),pos1=new Float32Array(N*3)
-  const seed=new Float32Array(N),grp=new Float32Array(N)
+  const particlePhase=new Float32Array(N),grp=new Float32Array(N)
   function randDir(){let x,y,z,l;do{x=Math.random()*2-1;y=Math.random()*2-1;z=Math.random()*2-1;l=x*x+y*y+z*z}while(l>1||l<1e-4);l=Math.sqrt(l);return{x:x/l,y:y/l,z:z/l}}
   function brainPoint(){
     const r=Math.random()
@@ -1663,22 +1663,22 @@ else{
     const b=brainPoint();pos0[i*3]=b[0];pos0[i*3+1]=b[1];pos0[i*3+2]=b[2]
     const g=i%3;grp[i]=g
     const k=graphPoint(g);pos1[i*3]=k[0];pos1[i*3+1]=k[1];pos1[i*3+2]=k[2]
-    seed[i]=Math.random()
+    particlePhase[i]=Math.random()
   }
   const geo=new THREE.BufferGeometry()
   geo.setAttribute('position',new THREE.BufferAttribute(pos0,3))
   geo.setAttribute('posB',new THREE.BufferAttribute(pos1,3))
-  geo.setAttribute('seed',new THREE.BufferAttribute(seed,1))
+  geo.setAttribute('particlePhase',new THREE.BufferAttribute(particlePhase,1))
   geo.setAttribute('cGrp',new THREE.BufferAttribute(grp,1))
   const uni={uTime:{value:0},uMix:{value:0},uSize:{value:isMobile?6.0:5.2}}
   const mat=new THREE.ShaderMaterial({
     uniforms:uni,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-    vertexShader:`attribute vec3 posB;attribute float seed;attribute float cGrp;
+    vertexShader:`attribute vec3 posB;attribute float particlePhase;attribute float cGrp;
       uniform float uTime,uMix,uSize;varying float vA;varying float vG;
       void main(){
         vec3 p=mix(position,posB,uMix);
-        float tw=sin(uTime*(0.5+fract(seed*13.7)*1.6)+seed*6.2831);
-        p+=(0.010+0.022*uMix)*vec3(sin(uTime*0.7+seed*17.0),cos(uTime*0.8+seed*23.0),sin(uTime*0.9+seed*29.0));
+        float tw=sin(uTime*(0.5+fract(particlePhase*13.7)*1.6)+particlePhase*6.2831);
+        p+=(0.010+0.022*uMix)*vec3(sin(uTime*0.7+particlePhase*17.0),cos(uTime*0.8+particlePhase*23.0),sin(uTime*0.9+particlePhase*29.0));
         vec4 mv=modelViewMatrix*vec4(p,1.0);
         gl_PointSize=uSize*(0.65+0.45*tw)*(3.2/-mv.z);
         vA=0.28+0.34*(tw*0.5+0.5);vG=cGrp;

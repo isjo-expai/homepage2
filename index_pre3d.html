@@ -616,7 +616,7 @@ section>.inner{width:100%}
         <div style="background:rgba(15,23,42,0.6);border:1px solid rgba(30,41,59,0.5);border-radius:8px;padding:10px">
           <div style="font-size:10px;color:#64748B;margin-bottom:6px;font-family:'JetBrains Mono',monospace">권한 확인</div>
           <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:#10B981"></div><span style="font-size:11px;color:#CBD5E1">설비팀장 (Lv.3)</span><span style="margin-left:auto;font-size:10px;color:#10B981;font-weight:600">승인 가능</span></div>
-          <div style="display:flex;align-items:center;gap:6px"><div style="width:6px;height:6px;border-radius:50%;background:#F59E0B"></div><span style="font-size:11px;color:#CBD5E1">예산 한도</span><span style="margin-left:auto;font-size:10px;color:#F59E0B;font-weight:600">500만원 이내</span></div>
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:6px;height:6px;border-radius:50%;background:#F59E0B"></div><span style="font-size:11px;color:#CBD5E1">예산 한도</span><span style="margin-left:auto;font-size:10px;color:#F59E0B;font-weight:600">지정 예산 이내</span></div>
         </div>
         <div>
           <div style="font-size:10px;color:#64748B;margin-bottom:6px;font-family:'JetBrains Mono',monospace">승인 로그</div>
@@ -1051,8 +1051,8 @@ function resize(){const s=canvas.clientWidth;canvas.width=s*dpr;canvas.height=s*
 resize();window.addEventListener('resize',resize);
 
 const RINGS=20,PTS=200,NUM_NODES=220;
-const seed=[];
-for(let i=0;i<NUM_NODES;i++)seed.push({ri:Math.random()*(RINGS-1),pi:Math.random()*PTS,baseSize:0.6+Math.random()*2.8,phase:Math.random()*Math.PI*2,speed:1.5+Math.random()*3,bright:0.3+Math.random()*0.7});
+const particlePhase=[];
+for(let i=0;i<NUM_NODES;i++)particlePhase.push({ri:Math.random()*(RINGS-1),pi:Math.random()*PTS,baseSize:0.6+Math.random()*2.8,phase:Math.random()*Math.PI*2,speed:1.5+Math.random()*3,bright:0.3+Math.random()*0.7});
 
 let stateBoost=0.2,targetBoost=0.2,curMinEnv=0,targetMinEnv=0;
 window.setMeshState=function(s){
@@ -1119,7 +1119,7 @@ function animate(time){
       ctx.strokeStyle=`rgba(170,215,255,${0.5+e*0.3})`;ctx.lineWidth=0.8;ctx.stroke();
     }else{ctx.strokeStyle=`rgba(40,150,220,${0.05+rT*0.12+e*0.1})`;ctx.lineWidth=0.5+rT*0.5;ctx.stroke();}}
 
-  for(let i=0;i<NUM_NODES;i++){const n=seed[i];const pp=lerpPt(n.ri,n.pi,t,e,cx,cy,R);
+  for(let i=0;i<NUM_NODES;i++){const n=particlePhase[i];const pp=lerpPt(n.ri,n.pi,t,e,cx,cy,R);
     const pulse=Math.sin(t*n.speed+n.phase),rT=n.ri/(RINGS-1),isNearCore=n.ri>=RINGS-4;
     const na=(isNearCore?0.5+e*0.4:0.08+rT*0.2+e*0.25)*n.bright*(0.7+pulse*0.3);
     if(na<0.02)continue;const nr=n.baseSize*(isNearCore?0.75+e*0.6+pulse*0.25:0.8+e*0.7+pulse*0.3)*0.7;

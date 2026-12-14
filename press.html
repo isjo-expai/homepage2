@@ -18,61 +18,40 @@
   <meta property="og:image" content="https://exp-ai.io/assets/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="산업용 로봇과 엑스파이 제조 AI 플랫폼 ExpertX">
+  <meta property="og:image:alt" content="숙련 엔지니어와 엑스파이 제조 AI 플랫폼 ExpertX">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" as="font" href="assets/expai-680.woff2" crossorigin type="font/woff2">
   <link rel="preload" as="font" href="assets/expai-450.woff2" crossorigin type="font/woff2">
   <link rel="preload" as="fetch" href="content/news.json" crossorigin>
   <link rel="preload" as="image" href="assets/signal.webp">
   <link rel="stylesheet" href="assets/site.css">
-  <script defer fetchpriority="low" src="assets/site.js"></script>
+  <script defer src="assets/site.js"></script>
 </head>
-<body class="press-page" id="top">
-  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
-    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-  </svg>
-  <a class="skip" href="#main">본문 바로가기</a>
-  <header id="header">
-    <div class="wrap mast">
-      <a href="./" class="brand" aria-label="엑스파이 홈"><img src="assets/logo.webp" width="250" height="116" alt="EXPAI"></a>
-      <nav id="nav" aria-label="주요 메뉴">
-        <a href="./#platform">플랫폼</a><a href="./#agents">AI 에이전트</a><a href="./#fields">도입 사례</a><a href="./#bench">벤치마크</a><a href="./#locations">회사 소개</a><a href="press.html" aria-current="page">언론 보도</a>
-      </nav>
-      <a class="contact-link" href="./#contact">도입 문의 <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
-      <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기"><span></span><span></span></button>
-    </div>
-  </header>
+<body class="archive">
+<a href="#main" class="skip">본문 바로가기</a>
 
-  <main id="main">
-    <div class="press-cover dark">
-      <div class="wrap">
-        <p class="kicker">Press</p>
-        <h1>언론 보도</h1>
-      </div>
+<nav id="nav" aria-label="주요 메뉴">
+  <div class="wrap">
+    <a class="logo" href="index.html#top" aria-label="엑스파이 홈"><img src="assets/brand.webp" width="130" height="49" alt="EXPAI"></a>
+    <ul id="menu"><li><a href="index.html#brain">Episode Brain</a></li><li><a href="index.html#ami">AMI</a></li><li><a href="index.html#rc">에이전트</a></li><li><a href="index.html#reflex-live">라이브 데모</a></li><li><a href="index.html#bench">벤치마크</a></li><li><a href="index.html#film">영상</a></li><li><a href="index.html#fields">도입 사례</a></li><li><a href="index.html#locations">기업 소개</a></li><li><a href="press.html" aria-current="page">언론 보도</a></li><li><a href="index.html#contact" class="cta">문의하기</a></li></ul>
+    <button class="burger" aria-label="메뉴 열기" aria-controls="menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</nav>
+<main id="main">
+
+<div class="wrap journal"><div class="kick">Press archive</div><h1>언론 보도</h1>
+<p class="lead">엑스파이의 현장 소식과 기술을 다룬 기사입니다. 제목을 선택하면 원문이 새 창에서 열립니다.</p>
+<div class="all"><h2>전체 기사 <em id="article-count"></em></h2><span>최신순</span></div>
+<div id="news"><p>새 소식을 준비하고 있습니다.</p></div></div></main>
+<footer><h2 class="sr">엑스파이 정보</h2>
+  <div class="wrap">
+    <div class="ft">
+      <div><img src="assets/brand.webp" alt="EXPAI" loading="lazy"/><p>베테랑의 판단을 공장의 자산으로.<br>제조 AI 에이전트 플랫폼 ExpertX</p></div>
+      <div><h3>PLATFORM</h3><a href="index.html#brain">Digital Brain</a><a href="index.html#mining">Episode Mining</a><a href="index.html#ami">AMI</a><a href="index.html#rc">Reflex × Cortex</a></div>
+      <div><h3>EXPERIENCE</h3><a href="index.html#reflex-live">Reflex Live Demo</a><a href="index.html#cortex-live">Cortex Live Demo</a><a href="index.html#film">소개 영상</a><a href="index.html#fields">현장 검증</a></div>
+      <div><h3>CONTACT</h3><a href="mailto:exp-ai@exp-ai.io">exp-ai@exp-ai.io</a><a href="index.html#film">브랜드 영상</a><a href="press.html">언론 보도</a><a href="https://exp-ai.io">exp-ai.io</a></div>
     </div>
-    <div class="wrap archive">
-      <div class="archive-heading">
-        <h2>전체 기사 <span id="article-count"></span></h2>
-        <span>최신순</span>
-      </div>
-      <div id="news" aria-live="polite">
-        <p>새 소식을 준비하고 있습니다.</p>
-      </div>
-    </div>
-  </main>
-  <footer class="dark">
-    <div class="wrap">
-      <a class="brand" href="./" aria-label="엑스파이 홈"><img src="assets/logo.webp" width="250" height="116" loading="lazy" alt="EXPAI"></a>
-      <div class="company">
-        <strong>EXPAI (엑스파이)</strong><span>대표이사 이병석</span><span>판교 본사 · 제2판교테크노밸리</span>
-      </div>
-      <div class="social"><a href="mailto:exp-ai@exp-ai.io">exp-ai@exp-ai.io</a>
-        <a href="https://www.youtube.com/channel/UCAP8V1QcDY1DszA2Ba4RI8Q" target="_blank" rel="noopener noreferrer" aria-label="엑스파이 YouTube 채널 (새 창)">YouTube <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
-        <a class="up" href="#top" aria-label="맨 위로"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-      <small>© 2026 EXPAI Inc. All rights reserved.</small>
-    </div>
-  </footer>
-</body>
-</html>
+    <div class="copy"><span>© 2026 EXPAI Inc. All rights reserved.</span><span class="mono" style="letter-spacing:2px;font-size:10.5px">EXPERTX · AMI · REFLEX × CORTEX</span></div>
+  </div>
+</footer>
+</body></html>

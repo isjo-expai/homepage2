@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="motion">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://exp-ai.io/assets/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="산업용 로봇과 엑스파이 제조 AI 플랫폼 ExpertX">
+  <meta property="og:image:alt" content="숙련 엔지니어와 엑스파이 제조 AI 플랫폼 ExpertX">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" as="font" href="assets/expai-680.woff2" crossorigin type="font/woff2">
   <link rel="preload" as="font" href="assets/expai-450.woff2" crossorigin type="font/woff2">
@@ -26,150 +26,428 @@
   <script defer fetchpriority="low" src="assets/site.js"></script>
 </head>
 <body>
-  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
-    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.9a1 1 0 0 1 1.55-.85l12 7.1a1 1 0 0 1 0 1.7l-12 7.1A1 1 0 0 1 6 19.1Z"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
-    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
-  </svg>
-  <a class="skip" href="#main">본문 바로가기</a>
-  <header id="header">
-    <div class="wrap mast">
-      <a href="#top" class="brand" aria-label="엑스파이 홈"><img src="assets/logo.webp" width="250" height="116" alt="EXPAI"></a>
-      <nav id="nav" aria-label="주요 메뉴">
-        <a href="#platform">플랫폼</a><a href="#agents">AI 에이전트</a><a href="#fields">도입 사례</a><a href="#bench">벤치마크</a><a href="#locations">회사 소개</a><a href="press.html">언론 보도</a>
-      </nav>
-      <a class="contact-link" href="#contact">도입 문의 <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
-      <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기"><span></span><span></span></button>
+<a href="#main" class="skip">본문 바로가기</a>
+<button id="normal" class="skip" aria-pressed="false">일반 스크롤로 보기</button><canvas id="bgnet" aria-hidden="true"></canvas><div id="pbar"></div><nav id="sidenav" aria-label="화면별 이동"></nav>
+<nav id="nav" aria-label="주요 메뉴">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="엑스파이 홈"><img src="assets/brand.webp" width="130" height="49" alt="EXPAI"></a>
+    <ul id="menu"><li><a href="#brain">Episode Brain</a></li><li><a href="#ami">AMI</a></li><li><a href="#rc">에이전트</a></li><li><a href="#reflex-live">라이브 데모</a></li><li><a href="#bench">벤치마크</a></li><li><a href="#film">영상</a></li><li><a href="#fields">도입 사례</a></li><li><a href="#locations">기업 소개</a></li><li><a href="press.html" >언론 보도</a></li><li><a href="#contact" class="cta">문의하기</a></li></ul>
+    <button class="burger" aria-label="메뉴 열기" aria-controls="menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</nav>
+<main id="main">
+<!-- ===== HERO ===== -->
+<section id="top">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="wrap hero">
+    <div>
+
+      <div class="tag"><i></i>EXPERTX &nbsp; / &nbsp; 제조 AI Agent 플랫폼</div>
+      <h1>베테랑에게 배우고,<br><em>현장 경험으로 진화하는</em><br>AI 플랫폼</h1>
+      <p class="lead">ExpertX는 베테랑이 무엇을 보고 어떻게 조치했는지 기억합니다. <b>담당자가 묻기 전에 이상을 알리고,</b> 과거의 판단과 원본 기록을 근거로 다음 조치를 제안합니다.</p>
+      <div class="cta">
+        <a class="btn btn-p" href="#reflex-live">라이브 데모 보기 <span aria-hidden="true">↘</span></a>
+        <button class="btn btn-s" data-film="intro"><span class="pl" aria-hidden="true">▶</span>소개 영상 <small>0:42</small></button>
+      </div>
+      <div class="proof">
+        <div><b class="cnt" data-t="10000" data-s="+">10,000+</b><span>검증된 경험 Episode</span></div>
+        <div><b class="cnt" data-t="100" data-s="+">100+</b><span>제조 분석 지식</span></div>
+        <div><b class="cnt" data-t="4">4</b><span>제조 분야 현장 검증</span></div>
+      </div>
     </div>
-  </header>
+    <div class="hv">
+      <div class="stage">
+        <picture><source media="(max-width:1024px)" srcset="assets/expert-sm.webp"><img fetchpriority="high" alt="현장의 기록을 검토하는 가상의 숙련 엔지니어" width="1774" height="887" src="assets/expert.webp"></picture>
+        <video id="experience" data-src="assets/experience.mp4" preload="none" playsinline muted loop aria-hidden="true"></video>
+        <div class="hud"><span class="live">EXPERTX &nbsp; / &nbsp; EPISODE</span></div>
+        <button class="pause" aria-label="배경 영상 일시정지">Ⅱ</button>
+        <div class="cue"><b>01</b><i></i><span>전문가의 판단</span></div>
+      </div>
+      <a class="float a" href="#reflex-live"><span class="ic">↯</span><div><small>REFLEX AGENT</small><b>이상 신호 감지</b></div></a>
+      <a class="float b" href="#cortex-live"><span class="ic">∿</span><div><small>CORTEX AGENT</small><b>판단 근거 확인</b></div></a>
+    </div>
+  </div>
+  <a class="down mono" href="#problem">SCROLL &nbsp; ↓</a>
+</section>
+<!-- ===== PROBLEM ===== -->
+<section id="problem">
+  <div class="wrap prob">
+    <div class="img rv"><img src="assets/mentor.webp" srcset="assets/power-sm.webp 510w, assets/mentor.webp 1250w" sizes="(max-width:640px) 88vw, 520px" alt="숙련 엔지니어가 설명하고 동료가 기록하는 모습" loading="lazy" decoding="async"/><blockquote>“베테랑이 떠나면,<br>공장의 판단력도 함께 떠납니다.”<small>공장에는 이미 데이터와 시스템이 있습니다. 그런데 무엇을 보고 어떻게 판단했는지는 여전히 사람의 머릿속에만 남아 있습니다.</small></blockquote></div>
+    <div>
+      <div class="kick rv">THE PROBLEM</div>
 
-  <main id="main">
-    <section id="top" class="hero dark" aria-label="ExpertX 소개" aria-roledescription="슬라이드">
-      <picture class="hero-art">
-        <source media="(max-width: 760px)" srcset="assets/factory-sm.webp">
-        <img fetchpriority="high" width="1774" height="887" alt="" src="assets/factory.webp">
-      </picture>
-      <div class="wrap hero-inner">
-        <div class="hero-copy" aria-live="polite" aria-atomic="true">
-          <div class="hero-label"><i aria-hidden="true"></i><b>ExpertX</b> <span>제조 AI Agent 플랫폼</span></div>
-          <h1>베테랑에게 배우고,<br><em>현장 경험으로 진화하는</em><br>AI 플랫폼</h1>
-          <p>엑스파이는 베테랑의 판단과 조치 경험을 기록해<br>제조 현장에서 다시 활용할 수 있도록 합니다.</p>
+      <h2 class="rv">기록에 남지 않는<br><em>베테랑의 판단</em></h2>
+      <p class="lead rv">설비는 멈춘 시각을 기록합니다. 당시 무엇을 보고 어떻게 대응했는지 알 수 없다면 다음 교대조는 원인을 다시 찾아야 합니다.</p>
+      <div class="gaps">
+        <div class="gap card rv"><div class="n">01</div><div><b>제조데이터 수집 <em>92.4%</em></b><p>스마트공장 도입기업은 이미 설비 신호와 작업 이력을 모으고 있습니다.</p></div></div>
+        <div class="gap card rv"><div class="n">02</div><div><b>제조 AI 도입 <em>0.1%</em></b><p>전체 조사기업 기준입니다. 현장을 설명하고 답을 검증하는 일은 여전히 담당자의 몫입니다.</p></div></div>
+        <div class="gap hit card rv"><div class="n">→</div><div><b>판단을 공장의 자산으로</b><p>EXPAI는 베테랑에게 배우고 현장에서 진화하는 AI를 만들고 있습니다.</p></div></div>
+      </div>
+      <p class="source">중소벤처기업부 「2024 스마트제조혁신 실태조사」(2025.04)<br>공장 보유 중소·중견 제조기업 대상. 두 수치의 조사 모집단은 서로 다릅니다.</p>
+    </div>
+  </div>
+</section>
+<!-- ===== DIGITAL BRAIN ===== -->
+<section id="brain" class="dark">
+  <div class="wrap">
+<div class="sec-head"><div><div class="kick rv">Digital Brain &nbsp; / &nbsp; Episode Brain</div><h2 class="rv">지난번에는 왜<br><em>그 조치를 선택했을까요?</em></h2></div><p class="lead rv">지식 그래프가 개념의 관계를 보여준다면, Episode Brain은 <b>그날의 상황과 원인, 조치와 결과</b>를 하나의 사건으로 기억합니다. 현장 담당자는 과거의 결정과 그 근거를 함께 확인합니다.</p></div>
+    <div class="brain-grid">
+      <div class="layers rv" id="layers">
+        <div class="layer on"><div class="ic" style="background:rgba(56,189,248,.16);color:#7DD3FC">01</div><div><b>지식 — Knowledge</b><p>SOP · 작업표준 · 설비 매뉴얼 · 품질 기준. 서류함에 잠자던 명시지가 질문 한 번에 근거로 돌아옵니다.</p><div class="chips"><span>SOP</span><span>작업표준</span><span>설비 매뉴얼</span><span>품질 기준</span></div></div></div>
+        <div class="layer"><div class="ic" style="background:rgba(139,92,246,.18);color:#C4B5FD">02</div><div><b>경험 — Experience</b><p>고장 → 원인 → 조치 → 결과. 전문가의 행동이 에피소드로 구조화되어 "예전에 어떻게 판단했는지"를 몇 초 만에 불러옵니다.</p><div class="chips"><span>조치 이력</span><span>유사 사례</span><span>판단 근거</span><span>에피소드</span></div></div></div>
+        <div class="layer"><div class="ic" style="background:rgba(16,185,129,.16);color:#6EE7B7">03</div><div><b>기억 — Memory</b><p>센서 · MES · 영상의 시계열 흐름을 이벤트 패턴으로 각인하고, 같은 징후가 다시 나타나면 사람보다 먼저 알아챕니다.</p><div class="chips"><span>이상 패턴</span><span>정상 범주</span><span>이벤트 네트워크</span><span>사전 경고</span></div></div></div>
+      </div>
+      <div class="bstage rv" style="transition-delay:.1s"><canvas id="brain-dark"></canvas>
+        <div class="blab l0" style="left:2%;top:14%"><i style="background:#38BDF8"></i>지식 · KNOWLEDGE</div>
+        <div class="blab l1" style="left:2%;top:47%"><i style="background:#A78BFA"></i>경험 · EXPERIENCE</div>
+        <div class="blab l2" style="left:2%;top:80%"><i style="background:#34D399"></i>기억 · MEMORY</div>
+        <div class="blab ag" id="bd-rf"><i style="background:#F97316"></i>REFLEX AGENT</div>
+        <div class="blab ag" id="bd-cx"><i style="background:#38BDF8"></i>CORTEX AGENT</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EPISODE MINING ===== -->
+<section id="mining">
+  <div class="wrap">
+<div class="sec-head"><div><div class="kick rv">Core technology &nbsp; / &nbsp; Episode Mining</div><h2 class="rv">기록에서 찾은 경험을<br><em>사람이 검증합니다</em></h2></div><p class="lead rv"><b class="research">연구 개발 알고리즘</b> &nbsp; 2026년 12월 특허 출원<br>작업 기록에서 전문가의 판단이 담긴 사례 후보를 찾습니다. 근거와 결과를 담당자가 검토하고 승인한 판단만 다시 씁니다.</p></div>
+    <div class="mine">
+      <div class="pipe rv" id="pipe">
+        <div class="st card on"><div class="n">01</div><div><b>원시 제조 데이터</b><p>설비 신호 · MES 실적 · 알람 · 작업 기록</p></div><i>RAW</i></div>
+        <div class="st card"><div class="n">02</div><div><b>이벤트 정의</b><p>정상 범주를 벗어난 순간 — 그리고 그때 전문가가 움직인 순간</p></div><i>EVENT</i></div>
+        <div class="st card"><div class="n">03</div><div><b>전문가의 행동</b><p>조작 → 판단 → 조치, 그때의 행동과 결과를 함께 남깁니다</p></div><i>ACTION</i></div>
+        <div class="st card"><div class="n">04</div><div><b>에피소드</b><p>다시 꺼내 쓰는 판단의 경험 — 처음부터 풀지 않습니다</p></div><i>EPISODE</i></div>
+        <div class="two">
+          <div class="epi card c"><small>ROUTINE EPISODE</small><b>루틴 에피소드</b><p>정상 범주 안의 반복 판단</p><span class="to">→ CORTEX</span></div>
+          <div class="epi card r"><small>EVENT EPISODE</small><b>이벤트 에피소드</b><p>범주를 벗어난 순간의 대응</p><span class="to">→ REFLEX</span></div>
         </div>
-        <div class="hero-actions">
-          <a class="button primary" id="explore" href="#agents"><span>라이브 데모 보기</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <button class="button outline" data-film="overview"><svg aria-hidden="true"><use href="#play"/></svg>소개 영상</button>
+      </div>
+      <div class="mine-r rv" style="transition-delay:.1s">
+        <div class="mine-vis"><canvas id="miner2"></canvas><div class="cap">재구성 예시 · 합성 데이터 &nbsp; / &nbsp; 전문가의 행동 시점</div>
+          <div class="mv" data-i="0"><video data-src="media/act_hmi.mp4" data-poster="assets/operator.webp" muted loop playsinline preload="none"></video><div class="al"><small>T+0.4s · 조작</small><b>HMI 조작 · 설정 변경</b></div></div>
+          <div class="mv" data-i="1"><video data-src="media/judge_tablet.mp4" data-poster="media/judge_tablet_poster.jpg" muted loop playsinline preload="none"></video><div class="al"><small>T+2.1s · 판단</small><b>데이터 확인 · 원인 판단</b></div></div>
+          <div class="mv" data-i="2"><video data-src="media/act_valve.mp4" data-poster="media/act_valve_poster.jpg" muted loop playsinline preload="none"></video><div class="al"><small>T+4.8s · 조치</small><b>설비 조치 · 부품 교체</b></div></div>
         </div>
-        <div class="hero-foot">
-          <div class="slider-controls">
-            <button aria-label="이전 슬라이드" data-shift="-1"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg></button>
-            <button aria-label="다음 슬라이드" data-shift="1"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-            <div class="progress" aria-hidden="true"><b>01</b><i></i>03</div>
+        <div class="acts">
+          <div class="ep-card" id="ep-card"><small>EPISODE</small><b id="ep-id">#1,284</b><span>이벤트 T+0 → 조작 → 판단 → 조치 · 결과 저장</span></div>
+          <p class="mine-note">이벤트가 발생한 순간을 기준으로, 그때 <b>전문가가 무엇을 조작하고, 어떻게 판단하고, 어떤 조치를 했는지</b>가 시간축 위에 기록되어 하나의 에피소드로 묶입니다.</p>
+        </div>
+      </div>
+    </div>
+</section>
+
+<!-- ===== AMI ===== -->
+<section id="ami">
+  <div class="wrap ami">
+    <div>
+      <div class="kick rv">ONE PERSON, ONE INTELLIGENCE</div>
+      <div class="ami-word rv" style="transition-delay:.04s">AMI</div>
+      <div class="ami-full rv" style="transition-delay:.08s"><u>A</u>RTIFICIAL <u>M</u>Y <u>I</u>NTELLIGENCE</div>
+      <h2 class="rv" style="transition-delay:.12s;font-size:clamp(24px,2.6vw,36px)">내 업무를 이해하는 <em>AI 동료</em></h2>
+      <p class="lead rv" style="transition-delay:.16s">EXPAI는 현장의 경험을 한 사람 한 사람의 지능으로 만듭니다. 같은 공장, 같은 데이터라도 담당자마다 보는 것과 판단하는 방식이 다르기 때문입니다.</p>
+      <div class="eq rv" style="transition-delay:.22s">
+        <div class="tk card"><small>EXPERTX</small><b>제조 전문성</b></div><div class="op">+</div>
+        <div class="tk card"><small>MY CONTEXT</small><b>담당자의 역할 · 루틴 · 판단 방식</b></div><div class="op">=</div>
+        <div class="tk card res"><small>AMI</small><b>나만의 AI 동료</b></div>
+      </div>
+    </div>
+    <div class="ami-r rv" style="transition-delay:.14s">
+      <div class="img"><img src="images_html/v/ami_hero.jpg" alt="AMI" loading="lazy"/></div>
+      <div class="steps card">
+        <h3>HOW AMI IS BUILT</h3>
+        <ol>
+          <li><span class="n">1</span><div><b>프로젝트 시작</b>현장의 데이터와 시스템, 담당자별 업무를 정의</div></li>
+          <li><span class="n">2</span><div><b>ExpertX가 고객 데이터를 이해</b>구조 · 정상 범주 · 현장 관행을 학습</div></li>
+          <li><span class="n">3</span><div><b>담당자별 AMI 자동 구성</b><div class="pair"><i style="background:#FFF7ED;color:var(--rf)">REFLEX</i><i style="background:#EFF6FF;color:var(--cx)">CORTEX</i></div></div></li>
+          <li><span class="n" style="color:var(--ok)">4</span><div><b>쓸수록 성장</b>담당자의 의견과 조치 결과로 매일 학습</div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REFLEX × CORTEX ===== -->
+<section id="rc">
+  <div class="wrap">
+<div class="sec-head"><div><div class="kick rv">Two agents, one brain</div><h2 class="rv">담당자에 따라 달라지는<br><em>ExpertX의 역할</em></h2></div><p class="lead rv">설비 이상을 감지하는 <b>공장기술 Agent</b>와 생산계획을 점검하는 <b>공장관리 Agent</b>가 같은 경험을 활용합니다. CS 담당자는 검증된 정비 사례로 상담과 교육을 이어갑니다.</p></div>
+    <div class="rc">
+      <div class="rcc card rv">
+        <div class="ph"><img src="assets/valve.webp" alt="Reflex" loading="lazy"/><div class="tg" style="background:var(--rf)">초 단위 · 즉시</div><div class="nm"><b>Reflex</b> 공장기술 Agent<span>반사 신경처럼 — 즉시 감지하고 대응</span></div></div>
+        <div class="bd">
+          <div class="ana" style="background:#FFF7ED"><div class="ic" style="background:var(--rf)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><div><small style="color:var(--rf)">사람으로 치면</small><b>뜨거운 것에 닿으면 생각보다 먼저 손을 뗀다</b></div></div>
+          <p class="role">현장에서 이상이 생기는 <b style="color:var(--rf)">순간 바로 감지</b>하고, 핵심 원인과 우선 조치, 점검 · 복구 절차를 바로 알려줍니다. 분석 결과는 현장 대응 보고서로 자동 정리됩니다.</p>
+          <div class="chips"><div><small>보는 것</small><b>설비 · 신호 · 알람</b></div><div><small>속도</small><b>이상 발생 즉시</b></div><div><small>결과</small><b>조치 가이드 · 보고서</b></div></div>
+        </div>
+      </div>
+      <div class="vs"><span>VS</span></div>
+      <div class="rcc card rv" style="transition-delay:.1s">
+        <div class="ph"><img src="images_html/v/rc_cortex.jpg" alt="Cortex" loading="lazy"/><div class="tg" style="background:var(--cx)">시간 · 일 단위 · 숙고</div><div class="nm"><b>Cortex</b> 공장관리 Agent<span>대뇌 피질처럼 — 종합하고 판단</span></div></div>
+        <div class="bd">
+          <div class="ana" style="background:#EFF6FF"><div class="ic" style="background:var(--cx)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V3z"/><path d="M15 3a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V3z"/></svg></div><div><small style="color:var(--cx)">사람으로 치면</small><b>여러 정보를 종합해 계획을 세운다</b></div></div>
+          <p class="role">생산 데이터를 분석해 <b style="color:var(--cx)">무엇을 먼저 해야 할지</b> 판단을 돕습니다. 원본 데이터에서 계산한 값으로만 답하고, 데이터가 없으면 추정하지 않고 먼저 요청합니다.</p>
+          <div class="chips"><div><small>보는 것</small><b>계획 · 재공 · 품질</b></div><div><small>속도</small><b>매일 · 매주 분석</b></div><div><small>결과</small><b>판단 · 근거 · 보고서</b></div></div>
+        </div>
+      </div>
+    </div>
+
+      <div class="rcbar rv"><a class="r" href="#reflex-live">공장기술 시연 ↘</a>　·　<a class="c" href="#cortex-live">공장관리 시연 ↘</a>　·　<a href="#cs-live">CS 정비 상담 ↘</a></div>
+    </div>
+</section>
+<section id="reflex-live" class="dark sim lab" data-demo="0">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick rv">LIVE DEMO &nbsp; / &nbsp; Reflex · 공장기술 Agent</div><h2 class="rv">경보가 울리면<br><em>어디부터 확인할까요?</em></h2></div><p class="lead rv">신호가 평소 범위를 벗어나는 순간, 비슷한 정비 이력과 원인 후보를 찾습니다. <b>설비를 멈출지, 어떤 점검을 할지</b>는 현장 담당자가 결정합니다.</p></div>
+
+    <div class="modes"><b>재구성 예시 · 합성 데이터</b>
+      <button class="autoplay">Ⅱ &nbsp; 일시정지</button>
+      <button class="alternate">사이클 판정과 보고서 ↗</button>
+    </div>
+    <div class="console rv">
+      <div class="console-bar"><span class="lamps" aria-hidden="true"></span><strong>ExpertX &nbsp; / &nbsp; Reflex · 공장기술 Agent</strong><span class="live-status">감지 중</span></div>
+      <div class="console-body">
+        <div class="plot">
+          <div class="plot-label"><b></b><span>정상 범위</span></div>
+          <canvas role="img"></canvas>
+          <div class="plot-key"><span>이전 기록</span><b>신호 변화</b><span>현재</span></div>
+          <div class="trace"></div>
+        </div>
+        <div class="result"><p class="eyebrow"></p><h3></h3><p class="detail"></p><div class="evidence"></div><button class="sign">담당자 승인</button></div>
+      </div>
+      <div class="steps-live" role="group" aria-label="Reflex · 공장기술 Agent 단계 선택">
+        <button>이상 감지</button><button>Episode 검색</button><button>근거 확인</button><button>담당자 승인</button>
+      </div>
+    </div>
+    <div class="original-demo" hidden>    <div class="sim-win rv" style="transition-delay:.1s">
+      <div class="sim-top"><span class="d" style="background:#EF4444"></span><span class="d" style="background:#F59E0B"></span><span class="d" style="background:#10B981"></span><span class="ttl">REFLEX AGENT · 조립 설비 · 조립 셀</span><span class="st" id="rf-st">판정 중 · 정상</span></div>
+      <div class="rf-body">
+        <div class="rf-left">
+          <div class="tabs" id="rf-tabs"><button class="on" data-v="0">점검 화면</button><button data-v="1">신호 판정 시뮬레이션</button><span class="note">고객 데이터 흐림 처리 · 샘플 수치</span></div>
+          <div class="view on" data-v="0">
+            <div class="vid"><video data-src="media/reflex_demo.mp4" data-poster="media/reflex_demo_poster.jpg" muted loop playsinline preload="none"></video><span class="bdg"><i>●</i>SIGNAL MONITOR · 점검 예시</span></div>
+            <div class="rf-cap">
+              <div><small>DETECT → BRIEF</small>경보 발생 시 재생을 멈추고 핵심 원인 · 우선 조치를 즉시 제시</div>
+              <div><small>EXPLAIN</small>이상 순간의 설비 신호를 재현해 정상 범위를 벗어난 신호를 근거로 표시</div>
+              <div><small>GUIDE → REPORT</small>원인에 맞는 점검 · 복구 절차 연결, 현장 대응 보고서 자동 정리</div>
+            </div>
           </div>
-          <a class="scroll" href="#platform" aria-label="Scroll down · 플랫폼으로 내려가기">SCROLL DOWN <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <section id="platform" class="wrap section defer-layout">
-      <div class="intro-grid">
-        <div>
-          <p class="kicker">The challenge</p>
-          <h2>베테랑이 떠나면,<br>공장의 판단력도 함께 떠납니다</h2>
-        </div>
-        <div class="lead">
-          <p>공장에는 설비 신호와 작업 이력이 쌓입니다. 하지만 숙련자가 무엇을 보고, 왜 그 조치를 선택했는지는 기록에 남기 어렵습니다.</p>
-          <p><strong>EXPAI는 베테랑에게 배우고 현장에서 진화하는 AI를 만들고 있습니다.</strong></p>
-        </div>
-      </div>
-      <div class="brain dark" id="brain">
-        <div>
-          <p class="kicker">ExpertX Platform</p>
-          <h3>Episode Brain</h3>
-          <p>비슷한 불량이 발생했을 때, 지난번엔 어떻게 해결했을까요? ExpertX는 현장의 기록과 베테랑의 판단 기준, 조치 결과를 연결해 다음 작업에 필요한 근거를 보여줍니다.</p>
-          <ul class="principles"><li>경험 축적</li><li>현장 맥락</li><li>사람의 승인</li><li>온프레미스</li></ul>
-        </div>
-        <img src="assets/brain.webp" srcset="assets/brain-sm.webp 680w, assets/brain.webp 1050w" sizes="(max-width: 760px) 74vw, 36vw" width="1050" height="685" alt="생산 라인과 연결된 디지털 두뇌 일러스트" loading="lazy">
-      </div>
-      <div class="research">
-        <div><h3>Episode Mining</h3><span>연구 개발 알고리즘</span></div>
-        <p>현장 기록에서 숙련자의 판단이 담긴 사례를 자동으로 찾는 기술을 연구합니다. 판단을 다시 활용하기 전에 담당자가 근거를 확인하고 승인합니다.</p>
-      </div>
-    </section>
-
-    <section class="light section defer-layout" id="agents">
-      <div class="wrap">
-        <p class="kicker">AI Agents</p>
-        <h2>현장 담당자 곁에서 일하는 AI 동료</h2>
-        <div class="tabs" role="tablist" aria-label="담당 업무별 시연">
-          <button id="tab-tech" role="tab" aria-controls="demo" aria-selected="true">공장기술 Agent</button>
-          <button id="tab-management" role="tab" aria-controls="demo" aria-selected="false" tabindex="-1">공장관리 Agent</button>
-          <button id="tab-service" role="tab" aria-controls="demo" aria-selected="false" tabindex="-1">CS Episode Brain</button>
-        </div>
-        <div id="demo" role="tabpanel" aria-labelledby="tab-tech" tabindex="0">
-          <div class="demo-info">
-            <h3>설비 이상 신호부터<br>현장 조치 판단까지</h3>
-            <p>정상 범위를 벗어난 신호를 찾고 과거 조치 이력을 바탕으로 원인 후보와 점검 순서를 제시합니다. 설비를 멈출지는 담당자가 결정합니다.</p>
-            <button class="text-link" id="try-demo">시연 시작 <svg aria-hidden="true"><use href="#play"/></svg></button>
+          <div class="view" data-v="1">
+            <div class="rf-meta">
+              <div><small>CYCLE</small><b id="rf-cyc">#1,271</b></div>
+              <div><small>TORQUE_R_6</small><b id="rf-tq">0.42</b></div>
+              <div><small>NORMAL BAND</small><b>±0.35</b></div>
+              <div><small>이상 사이클</small><b id="rf-bad" class="warn">0</b></div>
+            </div>
+            <div class="rf-chart"><canvas id="rf-cv"></canvas><div class="lg"><span><i style="background:#38BDF8"></i>TORQUE_R_6</span><span><i style="background:rgba(56,189,248,.35)"></i>정상 범주</span><span><i style="background:#EF4444"></i>이상 신호</span></div><div class="stop" id="rf-stop"><span>■ 재생 정지 · 즉시 분석</span></div></div>
+            <div class="rf-hist" id="rf-hist"></div>
           </div>
-          <figure>
-            <button class="screen" aria-label="공장기술 Agent 예시 화면 확대">
-              <img loading="lazy" alt="설비 신호 그래프와 이상 경보, AI 브리핑, 조치 기록" src="assets/tech.webp" srcset="assets/tech-sm.webp 840w, assets/tech.webp 1920w" sizes="(max-width: 760px) 88vw, 54vw" width="1920" height="990">
-              <svg aria-hidden="true"><use href="#expand"/></svg>
-            </button>
-            <figcaption>재구성 예시 · 합성 데이터</figcaption>
-          </figure>
+        </div>
+        <div class="rf-right" id="rf-steps">
+          <div class="rf-step" data-k="0"><div class="n">01</div><div><b>DETECT</b><p data-idle="사이클마다 정상 범주 대비 판정 중…"></p></div></div>
+          <div class="rf-step" data-k="1"><div class="n">02</div><div><b>BRIEF</b><p data-idle="핵심 원인 · 우선 조치"></p></div></div>
+          <div class="rf-step" data-k="2"><div class="n">03</div><div><b>EXPLAIN</b><p data-idle="이상 순간의 설비의 신호 변화 · 근거 신호"></p><div class="ex"><img src="images_html/v/rf_3d.jpg" alt="설비 신호 변화" loading="lazy"/><span class="k">SIGNAL REPLAY · 설비 신호 · 정상 범위 이탈 구간 강조</span></div></div></div>
+          <div class="rf-step" data-k="3"><div class="n">04</div><div><b>GUIDE</b><p data-idle="원인에 맞는 점검 · 복구 절차 연결"></p><div class="ex"><ol id="rf-guide"></ol></div></div></div>
+          <div class="rf-step" data-k="4"><div class="n">05</div><div><b>REPORT</b><p data-idle="현장 대응 보고서 자동 정리"></p><div class="ex"><div class="rep"><svg viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg><span id="rf-rep"></span></div></div></div></div>
         </div>
       </div>
-    </section>
+    </div>
+</div>
+  </div>
+</section>
+<section id="cortex-live" class="dark sim lab" data-demo="1">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick rv">LIVE DEMO &nbsp; / &nbsp; Cortex · 공장관리 Agent</div><h2 class="rv">오늘의 생산 위험을<br><em>근거와 함께 봅니다</em></h2></div><p class="lead rv">계획과 실적을 비교해 지연 위험을 먼저 알립니다. 계산에 쓴 기록을 열어 보고, 자료가 부족하면 <b>추가 자료 필요</b>로 표시합니다. 담당자의 의견은 검증을 거쳐 반영됩니다.</p></div>
 
-    <section id="fields" class="wrap section defer-layout">
-      <p class="kicker">Field cases</p>
-      <div class="intro-grid">
-        <h2>제조 현장에서 검증한 ExpertX</h2>
-        <p class="lead">비가동 시간, 작업 공수, 재작업을 기준으로 도입 효과를 살펴봅니다. 검증한 기능은 다른 공정과 사업장으로 넓혀갑니다.</p>
-      </div>
-      <div class="cases">
-        <article><img alt="" loading="lazy" src="assets/power.webp" srcset="assets/power-sm.webp 380w, assets/power.webp 640w" sizes="(max-width: 374px) 88vw, (max-width: 980px) 42vw, 21vw" width="640" height="440"><div><small>구축 수행</small><h3>전력기기 제조사 A</h3><p>설비 이상 신호의 원인과 근거를 제시하고 담당자의 조치 기록을 정리합니다.</p></div></article>
-        <article><img alt="" loading="lazy" src="assets/machining.webp" srcset="assets/machining-sm.webp 380w, assets/machining.webp 640w" sizes="(max-width: 374px) 88vw, (max-width: 980px) 42vw, 21vw" width="640" height="440"><div><small>실증 사례</small><h3>정밀가공사 B</h3><p>공정별 생산 실적과 재공 현황을 분석하고 계산 근거를 제공합니다.</p></div></article>
-        <article><img alt="" loading="lazy" src="assets/agri.webp" srcset="assets/agri-sm.webp 380w, assets/agri.webp 640w" sizes="(max-width: 374px) 88vw, (max-width: 980px) 42vw, 21vw" width="640" height="440"><div><small>실증 사례</small><h3>농기계 제조사 C</h3><p>정비 이력에서 고장 원인을 좁히고 작업 안내와 교육을 지원합니다.</p></div></article>
-        <article><img alt="" loading="lazy" src="assets/ship.webp" srcset="assets/ship-sm.webp 380w, assets/ship.webp 640w" sizes="(max-width: 374px) 88vw, (max-width: 980px) 42vw, 21vw" width="640" height="440"><div><small>실증 사례</small><h3>조선사 D</h3><p>공정관리 Agent가 작업 이력에서 지연 징후를 찾아 담당자에게 알립니다.</p></div></article>
-      </div>
-      <div class="recognition"><span>2026 K-스타트업 AI 리그 <b>통합본선 진출</b></span><span>공공 혁신 프로그램 보육</span><span>제조 분야 공동 실증</span></div>
-    </section>
-
-    <section id="bench" class="dark section defer-layout">
-      <div class="wrap">
-        <p class="kicker">Benchmark</p>
-        <div class="bench-heading">
-          <h2>같은 작업 이력에서<br>어떤 문제를 발견할까요?</h2>
-          <button class="button outline" data-film="comparison"><svg aria-hidden="true"><use href="#play"/></svg>비교 영상</button>
+    <div class="modes"><b>재구성 예시 · 합성 데이터</b>
+      <button class="autoplay">Ⅱ &nbsp; 일시정지</button>
+      <button class="alternate">생산 브리핑과 대화 ↗</button>
+    </div>
+    <div class="console rv">
+      <div class="console-bar"><span class="lamps" aria-hidden="true"></span><strong>ExpertX &nbsp; / &nbsp; Cortex · 공장관리 Agent</strong><span class="live-status">감지 중</span></div>
+      <div class="console-body">
+        <div class="plot">
+          <div class="plot-label"><b></b><span>정상 범위</span></div>
+          <canvas role="img"></canvas>
+          <div class="plot-key"><span>이전 기록</span><b>신호 변화</b><span>현재</span></div>
+          <div class="trace"></div>
         </div>
-        <p class="lead">공정 지연, 재작업, 작업 중단을 같은 원천 데이터로 비교했습니다. EXPAI는 현장 맥락을 미리 구성한 상태에서 응답했습니다.</p>
-        <table>
-          <caption class="sr">이번 시험에서 구성 방식별로 확인한 기능 비교</caption>
-          <thead><tr><th scope="col">비교 항목</th><th scope="col">① 온톨로지 기반 비교군</th><th scope="col">② 최상위 AI 언어모델</th><th scope="col">EXPAI Episode Brain</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">질문 전 알림</th><td>없음</td><td>없음</td><td>먼저 알림</td></tr>
-            <tr><th scope="row">현장 문제 구분</th><td>큰 패턴에 묻힘</td><td>답이 매번 달라짐</td><td>현장 맥락으로 구분</td></tr>
-            <tr><th scope="row">응답 방식</th><td>처음부터 다시 탐색</td><td>전체 데이터 분석</td><td>구성된 맥락으로 바로 응답</td></tr>
-            <tr><th scope="row">원본 근거 제시</th><td>없음</td><td>일부</td><td>전부</td></tr>
-            <tr><th scope="row">데이터 반출</th><td>반출 없음</td><td>전체 반출</td><td>반출 없음</td></tr>
-          </tbody>
-        </table>
-        <div class="notes">
-          <p>① 글로벌 온톨로지 플랫폼사의 객체·관계 중심 온톨로지 개념을 자체 구현한 조건입니다. 상용 제품을 직접 시험하지 않았습니다.</p>
-          <p>② 글로벌 최상위 LLM에 문제별로 따로 질문한 조건이며, 분석 범위를 지정하면 결과가 달라질 수 있습니다.</p>
-          <p>현재 서비스 중인 데이터 기반 기능 기준이며, 연구 개발 알고리즘은 포함되지 않습니다.</p>
+        <div class="result"><p class="eyebrow"></p><h3></h3><p class="detail"></p><div class="evidence"></div><button class="sign">담당자 승인</button></div>
+      </div>
+      <div class="steps-live" role="group" aria-label="Cortex · 공장관리 Agent 단계 선택">
+        <button>이상 감지</button><button>Episode 검색</button><button>근거 확인</button><button>담당자 승인</button>
+      </div>
+    </div>
+    <div class="original-demo" hidden>    <div class="sim-win rv" style="transition-delay:.1s">
+      <div class="sim-top"><span class="d" style="background:#EF4444"></span><span class="d" style="background:#F59E0B"></span><span class="d" style="background:#10B981"></span><span class="ttl">CORTEX AGENT · 생산관리 담당 AMI · 정밀 가공 셀</span><span class="st" id="cx-st">ONLINE</span></div>
+      <div class="cx-body">
+        <div class="cx-left">
+          <div class="vid"><video data-src="media/cortex_demo.mp4" data-poster="media/cortex_demo_poster.jpg" muted loop playsinline preload="none"></video><span class="bdg"><i>●</i>관리 화면 · 데이터 흐림 처리</span></div>
+          <div class="cx-brief" id="cx-brief">
+            <small>TODAY'S BRIEF · 접속 즉시</small><b>오늘 확인할 생산 위험 3건</b>
+            <ul>
+              <li><i class="h">HIGH</i>제품 R-102 납기 D-2 · 달성률 76%</li>
+              <li><i class="m">MED</i>라인 B 재공 +42% (계획 대비)</li>
+              <li><i class="l">LOW</i>CNC-07 사이클타임 편차 상승</li>
+            </ul>
+          </div>
+          <div class="cx-kpi">
+            <div><small>계획 달성률</small><b>76.1%</b></div>
+            <div><small>재공 (WIP)</small><b>+42%</b></div>
+            <div><small>학습된 의견</small><b id="cx-k3">217</b></div>
+          </div>
+          <div class="cx-learn"><small>LEARN · 회귀 검증</small><div class="bar"><i id="cx-bar"></i></div><div class="row"><span id="cx-lt">대기 중</span><b id="cx-lv"></b></div></div>
+        </div>
+        <div class="cx-chat" id="cx-chat"></div>
+      </div>
+    </div>
+</div>
+  </div>
+</section>
+<section id="cs-live" class="dark sim lab" data-demo="2">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick rv">LIVE DEMO &nbsp; / &nbsp; CS Episode Brain</div><h2 class="rv">증상 한 줄로 시작하는<br><em>정비 상담과 교육</em></h2></div><p class="lead rv">이전 정비에서 어떤 증상을 확인하고 어떤 조치를 했는지 살펴봅니다. 담당자는 검증된 작업 가이드를 상담에 쓰고, 결과를 다음 교육에 남깁니다.</p></div>
+
+    <div class="modes"><b>재구성 예시 · 합성 데이터</b>
+      <button class="autoplay">Ⅱ &nbsp; 일시정지</button>
+
+    </div>
+    <div class="console rv">
+      <div class="console-bar"><span class="lamps" aria-hidden="true"></span><strong>ExpertX &nbsp; / &nbsp; CS Episode Brain</strong><span class="live-status">감지 중</span></div>
+      <div class="console-body">
+        <div class="plot">
+          <div class="plot-label"><b></b><span>정상 범위</span></div>
+          <canvas role="img"></canvas>
+          <div class="plot-key"><span>이전 기록</span><b>신호 변화</b><span>현재</span></div>
+          <div class="trace"></div>
+        </div>
+        <div class="result"><p class="eyebrow"></p><h3></h3><p class="detail"></p><div class="evidence"></div><button class="sign">담당자 승인</button></div>
+      </div>
+      <div class="steps-live" role="group" aria-label="CS Episode Brain 단계 선택">
+        <button>이상 감지</button><button>Episode 검색</button><button>근거 확인</button><button>담당자 승인</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ===== FIELDS ===== -->
+<section id="fields">
+  <div class="wrap">
+<div class="sec-head"><div><div class="kick rv">Validated in the field</div><h2 class="rv">네 곳의 제조 현장에서<br><em>무엇을 검증했을까요?</em></h2></div><p class="lead rv">도입 효과는 <b>비가동 시간, 작업 공수, 재작업</b>의 변화를 기준으로 살펴봅니다. 한 공정에서 검증한 기능을 다른 공정과 사업장으로 넓힙니다.</p></div>
+    <div class="flds">
+<div class="fld rv"><img src="assets/power.webp" srcset="assets/power-sm.webp 380w, assets/power.webp 640w" sizes="(max-width:1024px) 47vw, 25vw" loading="lazy" alt=""><div><small>구축 수행</small><b>전력기기 제조사 A</b><span>이상 신호 확인 · 원인과 조치 기록</span></div></div>
+<div class="fld rv"><img src="assets/machining.webp" srcset="assets/machining-sm.webp 380w, assets/machining.webp 640w" sizes="(max-width:1024px) 47vw, 25vw" loading="lazy" alt=""><div><small>실증 사례</small><b>정밀가공사 B</b><span>생산 실적 · 계산 근거 확인</span></div></div>
+<div class="fld rv"><img src="assets/agri.webp" srcset="assets/agri-sm.webp 380w, assets/agri.webp 640w" sizes="(max-width:1024px) 47vw, 25vw" loading="lazy" alt=""><div><small>실증 사례</small><b>농기계 제조사 C</b><span>정비 상담 · 작업 안내 · 교육</span></div></div>
+<div class="fld rv"><img src="assets/ship.webp" srcset="assets/ship-sm.webp 380w, assets/ship.webp 640w" sizes="(max-width:1024px) 47vw, 25vw" loading="lazy" alt=""><div><small>실증 사례</small><b>조선사 D</b><span>공정 지연 징후 확인 · 공정관리</span></div></div>
+    </div>
+    <div class="creds">
+      <div class="cred card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><div><b>공공 혁신 프로그램 보육 · 입주</b><span>대기업 현장과의 실증 협력으로 기술을 검증하고 있습니다</span></div></div>
+      <div class="cred card rv" style="transition-delay:.06s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div><div><b>2026 K-스타트업 AI 리그 통합본선 진출</b><span>제조 AI 에이전트 기술력을 인정받았습니다</span></div></div>
+    </div>
+  </div>
+</section>
+<!-- ===== BENCHMARK ===== -->
+<section id="bench" class="dark sim">
+  <div class="wrap">
+<div class="sec-head"><div><div class="kick rv">Benchmark · 실측 비교</div><h2 class="rv">같은 작업 이력에서<br><em>어떤 차이가 났을까요?</em></h2></div><p class="lead rv">제조 현장 MES 작업 이력 <b>10일치 60,189행</b>의 이슈 3건을 비교했습니다. EXPAI는 판단 기준과 현장 맥락을 미리 구성해 담당자가 묻기 전에 알렸습니다.</p></div>
+    <div class="bn-grid">
+      <div class="sim-win bn-win rv" style="transition-delay:.1s">
+        <div class="sim-top"><span class="d" style="background:#EF4444"></span><span class="d" style="background:#F59E0B"></span><span class="d" style="background:#10B981"></span><span class="ttl" id="bn-ttl">SERVICE SIMULATION · 실측 결과 재현</span><span class="st" id="bn-st">WAITING</span><button id="bn-pause">일시정지</button></div>
+        <div class="bn-tabs" id="bn-tabs">
+          <button class="t1"><small>① P사식 온톨로지</small><b>+ 온프레미스 LLM</b><i></i></button>
+          <button class="t2"><small>② A사 최상위 LLM</small><b>+ 온톨로지 (외부 API)</b><i></i></button>
+          <button class="t3"><small>③ EXPAI</small><b>Digital Brain</b><i></i></button>
+        </div>
+        <div class="bn-stage" id="bn-stage" tabindex="0" role="region" aria-label="비교 방식별 진행 과정"></div>
+      </div>
+      <div class="bn-side rv" style="transition-delay:.16s">
+        <div class="bn-tbl"><table><caption class="sr">세 가지 방식별 이슈 감지와 응답 시간 실측 비교</caption>
+          <tr><th>같은 항목</th><th>① P사식<br>온톨로지</th><th>② 최상위 LLM<br>+ 온톨로지</th><th class="c3">③ EXPAI<br>Digital Brain</th></tr>
+          <tr><td>질문 없이 먼저 감지</td><td class="x">✕</td><td class="x">✕</td><td class="c3">✓ 자동 보고</td></tr>
+          <tr><td>핵심 이슈 1순위 지목</td><td class="x">0%</td><td class="m">22%</td><td class="c3">100%</td></tr>
+          <tr><td>질문 1건 응답</td><td class="x">81분</td><td class="m">9~14분</td><td class="c3">16초</td></tr>
+          <tr><td>질문 1건 입력 토큰</td><td class="x">652만</td><td class="m">약 34만</td><td class="c3">1.2만</td></tr>
+          <tr><td>근거(원본 행) 되짚기</td><td class="x">✕</td><td class="m">△ 3/9</td><td class="c3">✓ 3/3</td></tr>
+          <tr><td>공장 밖 데이터 반출</td><td>0</td><td class="x">작업이력 전체</td><td class="c3">0</td></tr>
+        </table></div>
+        <div class="bn-bars" id="bn-bars">
+          <h3>질문 1건 응답 시간</h3>
+          <div class="bn-bar"><span>① P사식 온톨로지</span><div class="tr"><i data-w="100" style="background:#EF4444"></i></div><b style="color:#FCA5A5">81분</b></div>
+          <div class="bn-bar"><span>② 최상위 LLM</span><div class="tr"><i data-w="15" style="background:#F59E0B"></i></div><b style="color:#FCD34D">~12분</b></div>
+          <div class="bn-bar"><span>③ Digital Brain</span><div class="tr"><i data-w="1.2" style="background:#38BDF8;min-width:6px"></i></div><b style="color:#7DD3FC">16초</b></div>
+        </div>
+        <div class="bn-foot">
+          <p>2026-10 실측(운영 서버와 격리 · 식별 정보 익명화). P사식 = 글로벌 데이터 플랫폼 P사의 객체·관계 온톨로지 개념을 재현한 조건(특정 제품 시험 아님). A사 최상위 LLM = 글로벌 AI 기업 A사의 플래그십 모델. 질문 조건과 분석 범위에 따라 결과는 달라집니다. 연구 개발 알고리즘은 비교에서 제외했습니다.</p>
+          <button class="bn-play" data-film="benchmark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>1분 30초 영상으로 보기</button>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
+<!-- ===== FILM ===== -->
+<section id="film">
+  <div class="wrap">
+<div class="sec-head"><div><div class="kick rv">Company Film</div><h2 class="rv">영상으로 만나는 <em>EXPAI</em></h2></div><p class="lead rv">베테랑의 경험이 현장의 다음 판단으로 이어지는 과정을 살펴보세요. 회사 소개와 비교 영상을 원하는 장면부터 재생할 수 있습니다.</p></div>
 
-    <section id="locations" class="section light defer-layout">
-      <div class="wrap locations">
+    <div class="film">
+      <button type="button" class="player rv" data-film="intro" aria-label="엑스파이 소개 영상 재생 00:42">
+        <img src="assets/share.jpg" alt="" loading="lazy">
+        <span class="play" aria-hidden="true">▶</span><span class="dur">00:42</span>
+      </button>
+      <div class="film-links rv">
+        <button data-film="intro"><small>COMPANY FILM　00:42</small>ExpertX와 현장 담당자의 하루 <span>▶</span></button>
+        <button data-film="benchmark"><small>BENCHMARK　01:30</small>세 가지 구성 방식의 실측 비교 <span>▶</span></button>
+        <button data-film="concept"><small>PLATFORM　00:30</small>현장 맥락을 활용하는 방법 <span>▶</span></button>
+        <a href="https://www.youtube.com/watch?v=yXDZXKTTtik" target="_blank" rel="noopener noreferrer"><small>YOUTUBE　01:15</small>함께 배우는 하루 <span>↗</span></a>
+        <a href="https://www.youtube.com/watch?v=6nwvR5Ltu_o" target="_blank" rel="noopener noreferrer"><small>YOUTUBE　01:15</small>공장의 판단을 Digital Brain으로 <span>↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== WHY EXPAI ===== -->
+<section id="why">
+  <div class="wrap why">
+    <div>
+      <div class="kick rv">WHY ONLY EXPAI</div>
+      <h2 class="rv" style="transition-delay:.06s">쓸수록 똑똑해지는,<br><em>현장의 전문가</em>를 만듭니다</h2>
+      <div class="dl">
+        <div class="card rv" style="transition-delay:.1s"><span class="no">01</span><div><b>판단의 경험을 축적</b><p>전문가의 행동을 에피소드로 채굴해, 한 번 푼 문제는 다시 처음부터 풀지 않습니다.</p></div></div>
+        <div class="card rv" style="transition-delay:.16s"><span class="no">02</span><div><b>정상 범주와 현장 관행을 이해</b><p>평소 작업과 다른 신호를 과거 조치 기록과 함께 검토합니다.</p></div></div>
+        <div class="card rv" style="transition-delay:.22s"><span class="no">03</span><div><b>근거와 함께 제시, 실행은 사람이 승인</b><p>모든 판단은 계산 근거와 함께 제시되고, 최종 실행은 담당자가 결정합니다.</p></div></div>
+        <div class="card rv" style="transition-delay:.28s"><span class="no">04</span><div><b>데이터는 공장 안에, 지능은 계속 성장</b><p>공장 안에 설치해 원천 데이터를 외부로 보내지 않습니다.</p></div></div>
+      </div>
+    </div>
+    <div class="grow card rv" style="transition-delay:.14s">
+      <h3>GROWING INTELLIGENCE · EXPAI의 AMI</h3>
+      <div class="big">
+        <div><b class="cnt" data-t="10000" data-s="+">10,000+</b><span>검증된 경험 Episode<br>ExpertX에 축적</span></div>
+        <div><b class="cnt" data-t="100" data-s="+">100+</b><span>제조 분석 지식<br>규칙 · 레시피 · 문법</span></div>
+      </div>
+      <div class="loop">
+        <div class="nd"><b>ExpertX</b><span>EXPAI 개발자들의 AMI<br>제조 분석 지식이 계속 성장</span></div>
+        <div class="ar"><i>⇄</i>검증된<br>방법론만</div>
+        <div class="nd"><b>공장 안의 에이전트</b><span>담당자의 의견과 조치 결과로<br>매일 학습하며 성장</span></div>
+      </div>
+      <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>고객의 원천 데이터는 공장 안에 남고, 프로젝트가 끝나면 검증된 방법론만 추상화되어 ExpertX를 키웁니다.</div>
+    </div>
+  </div>
+</section>
+<section id="growth"><div class="wrap"><div class="sec-head"><div><div class="kick rv">Recognition &nbsp; / &nbsp; Deployment</div><h2 class="rv">한 공정의 검증에서<br><em>다음 사업장까지</em></h2></div><p class="lead rv">MES와 SCADA를 갖춘 중견·대기업의 복잡한 공정에서 시작합니다. 공장장과 현장 담당자가 효과를 확인할 기준부터 정합니다.</p></div>
+
+  <div class="achievements rv">
+    <article><small>2026 · AI LEAGUE</small><h3>통합본선 진출</h3><p>2026 K-스타트업 AI 리그</p></article>
+    <article><small>2026.12 · IP</small><h3>특허 출원</h3><p>Episode Mining · 연구 개발 알고리즘</p></article>
+    <article><small>FIELD VALIDATION</small><h3>제조 분야 공동 실증</h3><p>공공 혁신 프로그램 보육 · 입주</p></article>
+  </div>
+  <ol class="scale-up">
+    <li class="rv"><b>진단과 실증</b>데이터 점검과 시제품으로 현장의 평가 기준을 검증합니다.</li>
+    <li class="rv"><b>첫 공정 도입</b>공장 내부에 설치하고 담당 업무에 맞춰 Agent를 구성합니다.</li>
+    <li class="rv"><b>추가 공정 적용</b>효과를 확인한 기능을 다음 공정에서 활용합니다.</li>
+    <li class="rv"><b>다사업장 확장</b>다른 사업장에 적용하고 구독이나 유지관리로 운영합니다.</li>
+  </ol>
+</div></section>
+<section id="locations" >
+      <div class="wrap locations rv">
         <div>
-          <p class="kicker">Locations</p>
+          <p class="kick">Locations</p>
           <h2>현장 가까이에서 일합니다</h2>
           <p class="lead">판교 본사와 지역 영업지점, 연구 협력 거점이 제조 현장을 잇습니다.</p>
           <dl>
@@ -184,56 +462,64 @@
       </div>
     </section>
 
-    <section class="wrap section press defer-layout" id="press">
-      <div>
-        <p class="kicker">Press</p>
-        <h2>언론 보도</h2>
-        <a class="text-link all-news" href="press.html">전체 보기 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-      <div id="news" data-limit="3" aria-live="polite">
-        <p>새 소식을 준비하고 있습니다.</p>
-      </div>
-    </section>
-    <section id="contact" class="dark section defer-layout">
-      <img src="assets/line.webp" loading="lazy" width="1520" height="855" alt="">
-      <div class="wrap">
-        <p class="kicker">Contact us</p>
-        <h2>베테랑의 판단이 떠나지 않고,<br>현장에서 진화합니다</h2>
-        <div class="inquiries">
-          <button data-inquiry="적용 가능성 진단">적용 가능성 진단<svg aria-hidden="true"><use href="#diagonal"/></svg></button>
-          <button data-inquiry="시연 요청">시연 요청<svg aria-hidden="true"><use href="#diagonal"/></svg></button>
-          <button data-inquiry="도입 상담">도입 상담<svg aria-hidden="true"><use href="#diagonal"/></svg></button>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="dark defer-layout">
-    <div class="wrap">
-      <a class="brand" href="#top" aria-label="엑스파이 홈"><img src="assets/logo.webp" width="250" height="116" loading="lazy" alt="EXPAI"></a>
-      <div class="company">
-        <strong>EXPAI (엑스파이)</strong><span>대표이사 이병석</span><span>판교 본사 · 제2판교테크노밸리</span>
-      </div>
-      <div class="social"><a href="mailto:exp-ai@exp-ai.io">exp-ai@exp-ai.io</a>
-        <a href="https://www.youtube.com/channel/UCAP8V1QcDY1DszA2Ba4RI8Q" target="_blank" rel="noopener noreferrer" aria-label="엑스파이 YouTube 채널 (새 창)">YouTube <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
-        <a class="up" href="#top" aria-label="맨 위로"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-      <small>© 2026 EXPAI Inc. All rights reserved.</small>
+
+<section id="press">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick rv">Press</div><h2 class="rv">언론이 전하는 <em>엑스파이</em></h2></div>
+      <div class="all"><p>제조 현장의 실증과 기술 개발 소식을 기사로 만나보세요.</p><a href="press.html" class="btn btn-s all-news">전체 보기 ↗</a></div>
     </div>
-  </footer>
-  <dialog id="viewer" aria-labelledby="viewer-title">
-    <div class="bar"><h2 id="viewer-title">EXPAI 소개 영상</h2><button data-close aria-label="닫기"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
-    <div class="viewer-body"></div>
-  </dialog>
-  <dialog id="inquiry" aria-labelledby="inquiry-title">
-    <div class="bar"><h2 id="inquiry-title">도입 상담</h2><button data-close aria-label="닫기"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
-    <form>
-      <p id="subject-help"></p>
-      <label>보내는 분<input name="from" required autocomplete="name" maxlength="70" placeholder="회사명과 성함"></label>
-      <label>회신 이메일<input name="email" required type="email" autocomplete="email" maxlength="140" placeholder="name@company.com"></label>
-      <label>문의 내용<textarea name="message" required rows="4" maxlength="750" placeholder="관심 있는 공정이나 업무를 알려주세요."></textarea></label>
-      <p>기본 메일 앱에서 내용을 확인한 후 전송해 주세요.<br>직접 문의 <a href="mailto:exp-ai@exp-ai.io">exp-ai@exp-ai.io</a></p>
-      <button type="submit" class="button primary">메일 앱에서 작성 <svg aria-hidden="true"><use href="#diagonal"/></svg></button>
+    <div id="news" data-limit="3" class="rv"><p>새 소식을 준비하고 있습니다.</p></div>
+  </div>
+</section>
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="ct rv">
+      <img class="bg" src="assets/mentor.webp" srcset="assets/power-sm.webp 510w, assets/mentor.webp 1250w" sizes="(max-width:640px) 88vw, 520px" alt="" loading="lazy"/>
+      <div class="in">
+        <div class="kick" style="justify-content:center;color:#7DD3FC">START WITH EXPAI</div>
+<h2>베테랑의 판단이 떠나지 않고,<br><em>현장에서 진화합니다</em></h2>
+<p class="lead">설비 신호와 작업 이력을 함께 살펴보고, 우리 공장에서 먼저 검증할 업무를 정합니다.</p>
+        <div class="cards">
+          <a class="cc" href="#contact" onclick="openEmail('적용 가능성 진단');return false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/></svg></span><b>적용 가능성 진단</b><span>현장의 설비 · MES · 알람 데이터로 Reflex · Cortex 적용 범위를 진단합니다</span><i>DIAGNOSE →</i></a>
+          <a class="cc" href="#contact" onclick="openEmail('시연 요청');return false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M10 8l5 2.5-5 2.5z"/></svg></span><b>시연 요청</b><span>점검 화면으로 Reflex의 즉시 대응과 Cortex의 근거 기반 답변을 확인하세요</span><i>DEMO →</i></a>
+          <a class="cc" href="#contact" onclick="openEmail('도입 상담');return false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M8 12h8M8 9h5"/></svg></span><b>도입 상담</b><span>담당자별 AMI 구성부터 현장 운영까지, 프로젝트 단계별로 함께 설계합니다</span><i>CONSULT →</i></a>
+        </div>
+        <div class="foot"><span><b>EXPAI (엑스파이)</b> · 대표이사 이병석</span><a class="m" href="#contact" onclick="openEmail();return false">exp-ai@exp-ai.io</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><h2 class="sr">엑스파이 정보</h2>
+  <div class="wrap">
+    <div class="ft">
+      <div><img src="assets/brand.webp" alt="EXPAI" loading="lazy"/><p>베테랑의 판단을 공장의 자산으로.<br>제조 AI 에이전트 플랫폼 ExpertX</p></div>
+      <div><h3>PLATFORM</h3><a href="#brain">Digital Brain</a><a href="#mining">Episode Mining</a><a href="#ami">AMI</a><a href="#rc">Reflex × Cortex</a></div>
+      <div><h3>EXPERIENCE</h3><a href="#reflex-live">Reflex Live Demo</a><a href="#cortex-live">Cortex Live Demo</a><a href="#film">소개 영상</a><a href="#fields">현장 검증</a></div>
+      <div><h3>CONTACT</h3><a href="mailto:exp-ai@exp-ai.io">exp-ai@exp-ai.io</a><a href="#film">브랜드 영상</a><a href="press.html">언론 보도</a><a href="https://exp-ai.io">exp-ai.io</a></div>
+    </div>
+    <div class="copy"><span>© 2026 EXPAI Inc. All rights reserved.</span><span class="mono" style="letter-spacing:2px;font-size:10.5px">EXPERTX · AMI · REFLEX × CORTEX</span></div>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-labelledby="film-name">
+  <div class="filmbar"><div><small>EXPAI &nbsp; / &nbsp; FILM</small><h2 id="film-name">소개 영상</h2></div><button class="close" aria-label="영상 닫기">×</button></div>
+  <video controls playsinline preload="none" aria-label="선택한 영상"></video>
+  <div class="chapters"></div>
+</dialog>
+<dialog id="mail" aria-labelledby="em-kind">
+  <div class="box">
+    <button class="close" onclick="closeEmail()" aria-label="닫기">&times;</button>
+    <div class="kick">CONTACT EXPAI</div>
+    <h3 id="em-kind">문의하기</h3>
+    <p>기본 메일 앱에서 exp-ai@exp-ai.io로 보낼 내용을 확인하세요.</p>
+    <form onsubmit="sendEmail(event)">
+      <label for="em-name">보내는 분</label><input id="em-name" placeholder="이름 / 회사명" required/>
+      <label for="em-mail">이메일</label><input id="em-mail" type="email" placeholder="your@email.com" required/>
+      <label for="em-body">내용</label><textarea id="em-body" rows="4" placeholder="현장 · 관심 영역 · 일정 등을 적어주세요" required></textarea>
+      <button type="submit" class="btn btn-sky" style="width:100%;justify-content:center;margin-top:18px">메일 보내기</button>
     </form>
-  </dialog>
-</body>
-</html>
+  </div>
+</dialog>
+</body></html>
