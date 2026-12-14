@@ -146,6 +146,7 @@ dl div:last-child dt{color:#087970}
 .press{grid-template-columns:1fr 3fr;align-items:start}
 .all-news{font-size:16px;margin-top:23px}
 .all-news svg{width:18px}
+.press-page main{min-height:100vh;min-height:100svh}
 .press-cover{background:linear-gradient(90deg,#071629 5%,#061324ad 43%,#07193444),url(signal.webp) center 52%/cover;padding:calc(var(--bar) + clamp(60px,6vw,96px)) 0 clamp(55px,5.5vw,93px)}
 .press-cover h1{font-size:clamp(38px,4.15vw,68px)}
 .archive{padding:clamp(48px,5vw,80px) 0 var(--gap)}
