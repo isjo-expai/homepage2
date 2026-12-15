@@ -150,7 +150,7 @@
       const ctx=field.getContext('2d',{alpha:true})
       let width,height,paths=[],time=0,prev=0,run=false,raf=0
       const hold=one('#hold')
-      // Three fine tracks frame the copy without obscuring the subject.
+      // The short tracks stay to the left of the portrait. Keep the two mobile tracks light.
       function layout(){
         const d=Math.min(devicePixelRatio,compact.matches?1:1.4)
         width=field.clientWidth
@@ -160,36 +160,67 @@
         ctx.setTransform(d,0,0,d,0,0)
         const tracks=compact.matches?
           [[.39,.42,.4,.41,.38,.35,.34,.38,.37],[.43,.45,.43,.42,.43,.46,.44,.41,.38]]:
-          [[.82,.85,.84,.81,.78,.66,.7,.68,.58,.64,.61,.56],
-           [.88,.83,.8,.81,.73,.72,.7,.6,.64,.64,.69,.67],
-           [.21,.18,.2,.17,.21,.23]]
-        paths=tracks.map((line,k)=>line.map((y,i)=>({x:width*(k===2?.43:1)*i/(line.length-1),y:height*y,phase:i*.68+k})))
+          [[.82,.85,.84,.81,.81,.74,.67,.7,.68,.62,.67,.62,.56],
+           [.89,.85,.8,.82,.8,.8,.73,.7,.74,.67,.67,.72,.66],
+           [.21,.18,.2,.17,.19,.16,.21,.23],
+           [.31,.37,.53,.58,.54,.59,.56,.53,.50]]
+        const origin=field.getBoundingClientRect()
+        const buttons=one('.hero .cta .btn-s').getBoundingClientRect()
+        const safeBottom=buttons.bottom-origin.top+22
+        const safeRight=buttons.right-origin.left+16
+        paths=tracks.map((line,k)=>{
+          const end=k===2 ? .42 : k===3 ? .44 : 1
+          const nodes=line.map((y,i)=>{
+            const x=width*end*i/(line.length-1)
+            const belowButtons=!compact.matches&&k<2&&x<=safeRight+width/(line.length-1)
+            return {x,y:belowButtons?Math.max(height*y,safeBottom+k*13):height*y,phase:i*.68+k}
+          })
+          const ink=ctx.createLinearGradient(0,0,width*end,0)
+          const stops=compact.matches?[[0,.38],[1,.36]]:
+            k===3?[[0,.47],[.14,.36],[.24,.07],[.77,.07],[1,.39]]:
+            k===2?[[0,.42],[.83,.49],[1,.24]]:
+            [[0,.49],[.35,.45],[.5,.31],[.64,.13],[.77,.33],[1,.51]]
+          for(const [offset,opacity] of stops)ink.addColorStop(offset,'rgba(116,202,248,'+opacity+')')
+          return {nodes,ink,phase:[.75,10.6,2.1,.2][k]}
+        })
         paint()
       }
       function paint(){
         ctx.clearRect(0,0,width,height)
-        for(const [k,points] of paths.entries()){
+        const small=compact.matches
+        for(const [k,{nodes:points,ink,phase}] of paths.entries()){
+          const pulse=(time*.73+phase)%(points.length-1)
           ctx.beginPath()
           for(const [i,p] of points.entries()){
-            p.ey=p.y+Math.sin(time*.72+p.phase)*(compact.matches?3:8)
+            p.ey=p.y+Math.sin(time*.72+p.phase)*(small?3:8)
             if(i)ctx.lineTo(p.x,p.ey)
             else ctx.moveTo(p.x,p.ey)
           }
-          ctx.strokeStyle=k===2?'rgba(132,204,246,.14)':'rgba(132,204,246,.22)'
-          ctx.lineWidth=.95
+          ctx.strokeStyle=ink
+          ctx.lineWidth=small?1:1.2
           ctx.stroke()
           for(let j=1;j<points.length;j++){
             const a=points[j-1],b=points[j]
+            // Attenuate highlights over the copy and the body of the jacket.
+            const quiet=k===3&&j>=2&&j<8
+            ctx.globalAlpha=quiet ? .15 : !small&&k<2&&j>=7&&j<=9 ? .42 : 1
             ctx.beginPath()
-            ctx.arc(b.x,b.ey,j%3===0?2.2:1.5,0,Math.PI*2)
-            ctx.fillStyle='rgba(163,226,255,.54)'
+            ctx.arc(b.x,b.ey,small?1.9:j%3===0?3:2.25,0,Math.PI*2)
+            ctx.fillStyle='rgba(154,224,255,.82)'
             ctx.fill()
-            const t=(time*.65+k*1.8)%(points.length-1)-j+1
+            const t=pulse-j+1
             if(t>=0&&t<1){
-              ctx.beginPath();ctx.arc(a.x+t*(b.x-a.x),a.ey+t*(b.ey-a.ey),2.6,0,Math.PI*2)
-              ctx.fillStyle='#aeecff';ctx.fill()
+              const x=a.x+t*(b.x-a.x),y=a.ey+t*(b.ey-a.ey)
+              if(!small){
+                if(k===3&&x>width*.08&&x<width*.39)ctx.globalAlpha=.14
+                ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2)
+                ctx.fillStyle='rgba(93,202,255,.23)';ctx.fill()
+              }
+              ctx.beginPath();ctx.arc(x,y,small?3:3.6,0,Math.PI*2)
+              ctx.fillStyle='#d2f7ff';ctx.fill()
             }
           }
+          ctx.globalAlpha=1
         }
       }
       function loop(now){
@@ -209,6 +240,9 @@
       watch((_,active)=>{run=active;sync()}).observe(field)
       listen(document,'visibilitychange',sync)
       listen(window,'resize',layout)
+      const resize=new ResizeObserver(layout)
+      resize.observe(one('.hero .cta'))
+      disposers.push(()=>resize.disconnect())
       layout()
       disposers.push(()=>{mutation.disconnect();cancelAnimationFrame(raf);ctx.clearRect(0,0,width,height)})
     }
