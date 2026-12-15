@@ -987,6 +987,8 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
 }
 </style>
 <link rel="stylesheet" href="assets/mining.css">
+<link rel="stylesheet" href="assets/field.css">
+<link rel="stylesheet" href="assets/motion.css">
 </head>
 <body>
 <div id="pbar"></div><div id="sidenav" role="navigation" aria-label="섹션 바로가기"></div>
@@ -995,11 +997,11 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
   <div class="wrap">
     <a class="logo" href="#top"><img src="images_html/expai_logo_dark.png" alt="EXPAI"/></a>
     <ul>
+      <li><a href="#bench">벤치마크</a></li>
       <li><a href="#brain">Episode Brain</a></li>
       <li><a href="#mining">Episode Mining</a></li>
       <li><a href="#rc">제품</a></li>
       <li><a href="#reflex-live">시연</a></li>
-      <li><a href="#bench">벤치마크</a></li>
       <li><a href="#film">영상</a></li>
       <li><a href="#fields">도입 사례</a></li>
       <li><a href="#growth">회사 소개</a></li>
@@ -1010,11 +1012,11 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
   </div>
 </nav>
 <div id="mnav" onclick="this.classList.remove('open')">
+<a href="#bench">벤치마크</a>
 <a href="#brain">Episode Brain</a>
 <a href="#mining">Episode Mining</a>
 <a href="#rc">제품</a>
 <a href="#reflex-live">시연</a>
-<a href="#bench">벤치마크</a>
 <a href="#film">영상</a>
 <a href="#fields">도입 사례</a>
 <a href="#growth">회사 소개</a>
@@ -1029,6 +1031,7 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
     <video class="scene" src="media/judge_tablet.mp4" muted playsinline loop preload="none" poster="media/judge_tablet_poster.jpg"></video>
     <video class="scene" src="media/act_valve.mp4" muted playsinline loop preload="none" poster="media/act_valve_poster.jpg"></video>
   </div>
+  <canvas id="flow-field" aria-hidden="true"></canvas>
   <div class="wrap hero">
     <div class="hero-copy">
       <div class="hero-brand">ExpertX <span>제조 AI Agent 플랫폼</span></div>
@@ -1060,30 +1063,157 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
     </div>
   </div>
 </section>
-<!-- Episode Brain -->
-<section id="brain" class="dark">
+<!-- ===== 같은 작업 이력에서 생산 이슈 구분 ===== -->
+<section id="bench" class="ir-page" aria-labelledby="ir-compare">
   <div class="wrap">
-    <div class="sec-head">
-<div><div class="kick rv">EPISODE BRAIN</div><h2 class="rv">과거의 조치가<br><em>다음 판단의 근거</em>가 됩니다</h2></div>
-<p class="lead rv">Episode Brain은 사건이 발생한 시점부터 조치 결과까지 연결합니다. Agent가 유사한 상황을 찾아 원인과 대응을 제안하면 사람이 확인하고 승인합니다.</p>
+    <div class="ir-title"><div class="kick">BENCHMARK</div>
+      <h2 id="ir-compare">같은 기록에서 <em>생산 이슈를</em> 구분할 수 있을까요?</h2>
+      <p>같은 작업 이력으로 공정 지연, 재작업, 작업 중단을 구분할 수 있는지 비교했습니다.</p>
     </div>
-    <div class="brain-grid">
-      <div class="layers rv" id="layers">
-<button class="layer on" aria-pressed="true"><span class="ic">01</span><span><b>지식 · 표준과 업무 기준</b><p>L4 · ERP, SCM, PLM</p></span></button>
-<button class="layer" aria-pressed="false"><span class="ic">02</span><span><b>경험 · 작업 당시의 판단과 조치 결과</b><p>L3 · MES, 생산·품질 이력</p></span></button>
-<button class="layer" aria-pressed="false"><span class="ic">03</span><span><b>기억 · 시간 순서로 남은 설비 신호</b><p>L0–L2 · 센서, PLC, SCADA</p></span></button>
-        <div class="more"><button data-detail="memory">Episode Brain 구조</button><button data-detail="approach">제조 AI 접근 방식 비교</button></div>
+    <div class="ir-benchmark">
+      <div class="ir-test" data-rise>
+        <div class="ir-query"><b>현장 작업 이력</b><span>생산 이슈가 있나요?</span></div>
+        <div id="bn-tabs" aria-label="구성별 응답 보기" role="group">
+          <button type="button" aria-pressed="false"><b>온톨로지 비교군</b><span>객체와 관계를 자체 구현한 사내 AI</span><span>질문이 오면 처음부터 탐색</span><strong>찾기 어려움</strong><small>작은 이상이 큰 패턴에 묻힘</small></button>
+          <button type="button" aria-pressed="false"><b>외부 언어모델</b><span>작업 이력 전체를 외부로 보내 분석</span><span>문제별로 질문해 응답 확인</span><strong>응답 불안정</strong><small>같은 질문에도 답이 달라짐</small></button>
+          <button type="button" aria-pressed="true"><b>EXPAI Episode Brain</b><span>현장 맥락을 미리 구성한 소형 사내 AI</span><span>질문 전에 이상 감지</span><strong>세 이슈 구분</strong><small>지연 · 반복 · 중단 이력 확인</small></button>
+        </div>
+        <div id="bn-stage" role="status"><span class="bn-verdict">EXPAI는 질문 전에 이상을 알리고 근거 기록을 제시했습니다.</span></div>
       </div>
-      <div class="bstage rv"><figure class="blab l0 on"><img src="media/judge_tablet_poster.jpg" loading="lazy" alt="작업 기준 확인"><figcaption>작업 기준 확인</figcaption></figure><figure class="blab l1"><img src="media/act_valve_poster.jpg" loading="lazy" alt="설비 조치와 결과 기록"><figcaption>설비 조치와 결과 기록</figcaption></figure><figure class="blab l2"><img src="media/act_hmi_poster.jpg" loading="lazy" alt="이탈 신호 확인"><figcaption>이탈 신호 확인</figcaption></figure></div>
+      <table class="ir-table" data-rise aria-label="구성 방식에 따른 기능 다섯 가지 비교">
+        <thead><tr><th scope="col">비교 항목</th><th scope="col">자체 구현<br>사내 AI</th><th scope="col">외부<br>언어모델</th><th scope="col">EXPAI<br>Episode Brain</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">질문 전 감지</th><td>없음</td><td>없음</td><td>먼저 알림</td></tr>
+          <tr><th scope="row">이슈 구분</th><td>큰 패턴에 묻힘</td><td>답이 매번 달라짐</td><td>현장 맥락으로 구분</td></tr>
+          <tr><th scope="row">응답 방식</th><td>처음부터 재탐색</td><td>전체 이력 분석</td><td>구성된 맥락으로 바로 응답</td></tr>
+          <tr><th scope="row">원본 확인</th><td>없음</td><td>일부</td><td>전부</td></tr>
+          <tr><th scope="row">외부 반출</th><td>없음</td><td>전체 반출</td><td>없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ir-formula" data-rise><b>설비 · 공정 · LOT 관계</b><span>＋</span><b>판단 기준 · SOP</b><span>＋</span><b>과거 조치 경험</b><span>→</span><strong>Agent가 활용할 현장 맥락</strong></div>
+    <div class="ir-scope"><p>동일한 원천 데이터로 현재 서비스 중인 기능을 비교했습니다. 온톨로지 비교군은 자체 구현했으며 상용 제품을 직접 시험하지 않았습니다. 언어모델은 분석 범위를 지정하면 결과가 달라질 수 있습니다. EXPAI는 정상 범주와 Episode를 사전 구성했습니다. 연구 개발 알고리즘은 제외했습니다.</p>
+      <button class="bn-play" onclick="bnOpen()"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>비교 영상 보기</button>
     </div>
   </div>
 </section>
+
+<!-- ===== 현장 데이터와 Episode Brain ===== -->
+<section id="brain" class="ir-page" aria-labelledby="ir-brain">
+  <div class="wrap">
+    <div class="ir-title">
+      <div class="kick">Episode Brain</div>
+      <h2 id="ir-brain">베테랑의 판단에 <em>현장 경험이 쌓입니다</em></h2>
+      <p>ISA-95 계층별 데이터를 연결해 현장의 기록과 조치 경험, 숙련자의 판단 기준을 함께 봅니다.</p>
+    </div>
+    <div class="ir-orbit">
+      <div class="ir-layers" id="layers" role="group" aria-label="ISA-95 계층별 역할">
+        <button type="button" aria-pressed="false" data-rise>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="26" rx="3"/><path d="M16 40H32M24 34V40M14 27V22M23 27V17M32 27V13"/></svg>
+          <span><small>L4 · 비즈니스</small><b>지식</b><span>ERP · SCM · PLM</span></span>
+        </button>
+        <button type="button" aria-pressed="true" data-rise>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8H32V36H10ZM16 14H26M16 20H26M16 26H22M37 15V41H17"/></svg>
+          <span><small>L3 · 제조운영</small><b>경험</b><span>MES · 생산 및 품질 이력</span></span>
+        </button>
+        <button type="button" aria-pressed="false" data-rise>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24H12L17 13L23 36L29 8L34 24H44M6 41H42"/></svg>
+          <span><small>L0–L2 · 현장제어</small><b>기록과 기억</b><span>센서 · PLC · 설비 신호</span></span>
+        </button>
+      </div>
+      <div class="ir-center">
+        <svg class="ir-lines" viewBox="0 0 400 360" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 60H22C68 60 32 180 92 180H110M0 180H110M0 300H22C68 300 32 180 92 180H110M290 180H328Q357 180 357 148V61Q357 30 389 30H399M385 21L398 30L385 39"/>
+        </svg>
+        <div class="ir-core" data-rise>
+          <svg viewBox="0 0 74 64" aria-hidden="true">
+            <path d="M4 41L37 57L70 41M4 30L37 46L70 30"/><path d="M4 19L37 3L70 19L37 35Z"/>
+          </svg>
+          <h3>Episode Brain</h3>
+          <p role="status">숙련자의 조치와 그 결과를 함께 남깁니다.</p>
+        </div>
+      </div>
+      <div class="ir-chain">
+        <h3>AI Agent와 담당자의 판단</h3>
+        <ol>
+          <li data-rise><b>이상 감지</b><span>이상과 위험 징후를 먼저 알립니다.</span></li>
+          <li data-rise><b>원인 판단</b><span>비슷한 과거 경험에서 원인 후보를 찾습니다.</span></li>
+          <li data-rise><b>담당자 승인과 조치</b><span>Agent가 대응을 제안하고 사람이 승인합니다.</span></li>
+          <li data-rise><b>결과 축적</b><span>조치와 후속 결과를 Episode Brain에 남깁니다.</span></li>
+        </ol>
+      </div>
+      <svg class="ir-return ir-lines" viewBox="0 0 1000 54" preserveAspectRatio="none" aria-hidden="true"><path d="M830 0V30H500V5M490 15L500 4L510 15"/></svg>
+    </div>
+    <div class="ir-finish" data-rise><b>기록과 경험이 쌓일수록 다음 판단의 근거가 늘어납니다.</b><a href="#experience">경험을 기억하는 방법 ↓</a></div>
+  </div>
+</section>
+
+<!-- ===== 문장 · 관계 · 사건 ===== -->
+<section id="experience" class="ir-page" aria-labelledby="ir-memory">
+  <div class="wrap">
+    <div class="ir-title">
+      <div class="kick">Episode Brain · 연구 개발 알고리즘</div>
+      <h2 id="ir-memory">문장과 관계를 넘어, <em>그때의 판단을 기억합니다</em></h2>
+      <p>“비슷한 불량을 지난번에는 어떻게 해결했지?” 같은 질문에도 무엇을 기억하는지에 따라 답이 달라집니다.</p>
+    </div>
+    <div class="ir-recall">
+      <div class="ir-kinds">
+        <div data-rise>
+          <h3>문서 검색 AI</h3>
+          <svg viewBox="0 0 180 112" aria-label="문서에서 유사한 문장을 찾는 예시" role="img">
+            <path d="M13 25L54 17L65 83L24 91Z" fill="#dce4f9"/><path d="M25 25H72V91H25Z" fill="#fff"/><path d="M35 38H62M35 47H62M35 56H62M35 65H53M82 56H102M96 50L102 56L96 62"/>
+            <g fill="#d4ebf9"><rect x="115" y="27" width="49" height="13" rx="3"/><rect x="115" y="50" width="49" height="13" rx="3"/><rect x="115" y="73" width="32" height="13" rx="3"/></g>
+          </svg>
+          <b>비슷한 문장</b><p>문서 속 표현을 찾습니다. 조치 전후의 맥락과 수치의 출처가 빠질 수 있습니다.</p>
+        </div>
+        <div data-rise>
+          <h3>온톨로지 · 지식 그래프</h3>
+          <svg viewBox="0 0 180 112" role="img" aria-label="설비, 공정, 자재, 조건과 불량의 관계">
+            <path d="M27 51L86 22L151 47L120 87L60 87Z M86 22L120 87" stroke-dasharray="3 3"/>
+            <g fill="#fff"><circle cx="27" cy="51" r="19"/><circle cx="86" cy="22" r="19"/><circle cx="151" cy="47" r="19"/><circle cx="120" cy="87" r="19"/><circle cx="60" cy="87" r="19"/></g>
+            <text x="27" y="55">설비</text><text x="86" y="26">공정</text><text x="151" y="51">자재</text><text x="120" y="91">조건</text><text x="60" y="91">불량</text>
+          </svg>
+          <b>개념과 관계</b><p>연결된 대상을 보여 줍니다. 이 예시에서는 사건의 시점과 결과가 빠져 있습니다.</p>
+        </div>
+      </div>
+      <div class="ir-history" data-rise>
+        <div class="ir-months">
+          <h3>EXPAI Episode Brain <small>과거 3개월과 오늘 · 가상 예시</small></h3>
+          <div class="ir-map">
+            <svg class="ir-lines" viewBox="0 0 600 66" preserveAspectRatio="none" aria-hidden="true"><path d="M50 20L150 20L250 20L350 20L450 20L550 20 M50 20L75 66L150 20L225 66L350 20L375 66L450 20L525 66L550 20 M250 20L75 66M250 20L525 66"/></svg>
+            <span>설비</span><span>공정</span><span>자재</span><span>조건</span><span>불량</span><span>LOT</span>
+          </div>
+          <div class="ir-moments" role="group" aria-label="과거 사례별 맥락 선택">
+            <button type="button" aria-pressed="true"><b>9월</b><span>대부분 일치</span></button>
+            <button type="button" aria-pressed="false"><b>10월</b><span>일부 일치</span></button>
+            <button type="button" aria-pressed="false"><b>11월</b><span>증상만 같음</span></button>
+            <button type="button" aria-pressed="false"><b>오늘</b><span>현재 불량</span></button>
+          </div>
+          <p role="status">9월에는 설비·공정·조건이 대부분 같아 당시 판단과 조치를 먼저 살핍니다.</p>
+        </div>
+        <table class="ir-table" aria-label="기억하는 단위와 지식의 차이">
+          <thead><tr><th scope="col">비교 항목</th><th scope="col">문서 검색</th><th scope="col">지식 그래프</th><th scope="col">Episode Brain</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">기억 단위</th><td>문장 조각</td><td>개념과 관계</td><td>사건 · 상황 → 원인 → 조치 → 결과</td></tr>
+            <tr><th scope="row">시간과 결과</th><td>없음</td><td>관계 중심</td><td>언제, 무엇을 했고, 어떻게 됐는지</td></tr>
+            <tr><th scope="row">지식 유형</th><td>문서의 명시지</td><td>정의한 명시지</td><td>숙련자의 판단과 조치 경험인 암묵지</td></tr>
+            <tr><th scope="row">작성과 확인</th><td>문서 업로드</td><td>전문가가 설계</td><td>현장 기록과 보고서에서 찾아 담당자가 확인</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="ir-finish" data-rise><b>지식 그래프가 지도라면, Episode Brain은 베테랑의 현장 일지입니다.</b>
+      <div class="more"><button data-detail="memory">기억의 차이</button><button data-detail="approach">접근 방식 비교</button></div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== EPISODE MINING ===== -->
 <section id="mining">
   <div class="wrap">
     <div class="sec-head">
 <div><div class="kick rv">EPISODE MINING · 연구 개발 알고리즘</div><h2 class="rv">작업 기록에서<br><em>전문가의 경험</em>을 찾습니다</h2></div>
-<p class="lead rv">작업지시서에는 점검 순서가 적혀 있습니다. 숙련자가 그 순서를 바꾼 이유는 어디에 남을까요? Episode&nbsp;Mining은 여러 기록에서 판단의 단서를 자동으로 찾는 연구입니다.</p>
+<p class="lead rv">작업지시서에는 검사 순서가 적혀 있습니다. 숙련자가 어떤 장면을 보고 재검사를 택했는지는 어디에 남을까요? Episode&nbsp;Mining은 여러 기록에서 그 단서를 찾습니다.</p>
     </div>
     <div class="mine">
       <div class="pipe rv" id="pipe">
@@ -1097,13 +1227,16 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
         </div>
       </div>
       <div class="mine-r rv" style="transition-delay:.1s">
-        <div class="mine-vis"><canvas id="miner2"></canvas><div class="cap">신호와 대응 시점 · 재구성 예시</div>
-          <div class="mv" data-i="0"><video src="media/act_hmi.mp4" poster="media/act_hmi_poster.jpg" muted loop playsinline preload="metadata"></video><div class="al"><small>조작</small><b>HMI 조작 · 설정 변경</b></div></div>
-          <div class="mv" data-i="1"><video src="media/judge_tablet.mp4" poster="media/judge_tablet_poster.jpg" muted loop playsinline preload="metadata"></video><div class="al"><small>판단</small><b>데이터 확인 · 원인 판단</b></div></div>
-          <div class="mv" data-i="2"><video src="media/act_valve.mp4" poster="media/act_valve_poster.jpg" muted loop playsinline preload="metadata"></video><div class="al"><small>조치</small><b>설비 점검 · 조치</b></div></div>
+        <div class="mine-vis"><div class="cap">서로 다른 기록이 연결되는 과정 · 재구성 예시</div>
+          <svg class="ir-lines" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M108 0 V24 Q108 45 140 45 H262 Q300 45 300 80 V100M300 0 V100M492 0 V24 Q492 45 462 45H338 Q300 45 300 80 V100"/>
+          </svg><span class="em-merge">후보 Episode</span>
+          <div class="mv show" data-i="0"><video src="media/act_hmi.mp4" poster="media/act_hmi_poster.jpg" muted loop playsinline preload="metadata"></video><div class="al"><small>조작</small><b>HMI 조작 · 설정 변경</b></div></div>
+          <div class="mv show" data-i="1"><video src="media/judge_tablet.mp4" poster="media/judge_tablet_poster.jpg" muted loop playsinline preload="metadata"></video><div class="al"><small>판단</small><b>데이터 확인 · 원인 판단</b></div></div>
+          <div class="mv show" data-i="2"><video src="media/act_valve.mp4" poster="media/act_valve_poster.jpg" muted loop playsinline preload="metadata"></video><div class="al"><small>조치</small><b>설비 점검 · 조치</b></div></div>
         </div>
         <div class="acts">
-<div class="episode-card" id="episode-card"><small>Episode</small><b id="episode-id">EP-001</b><span>조작 → 판단 → 조치</span></div>
+<div class="episode-card on" id="episode-card"><small>Episode</small><b id="episode-id">EP-001</b><span>근거와 함께 검토</span></div>
           <div class="mine-note">2026년 12월 특허 출원<div class="more"><a href="#mining-flow">경험이 쌓이는 과정 ↓</a><button data-detail="mining-info">사례 요약</button></div></div>
         </div>
       </div>
@@ -1128,57 +1261,69 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
       </ol>
     </div>
     <div class="rv em-example">
-      <img src="media/act_valve_poster.jpg" alt="설비를 점검하는 작업자의 손과 공구" loading="lazy" width="640" height="360">
+      <img src="images_html/v/ind_semi.jpg" alt="작업자와 부품 트레이가 있는 설비 현장 예시" loading="lazy" width="1376" height="768">
       <div class="em-paper">
-        <p>정비팀의 월 1회 정기 점검 · 가상 사례</p>
-        <div><b>Routine</b><div><h3>평소의 작업 순서</h3><p>지시서에 따라 벨트 장력, 베어링, 윤활 순으로 점검합니다.</p></div></div>
-        <div><b>Event</b><div><h3>점검 순서를 바꾼 날</h3><p>소음과 진동이 기록된 날에는 숙련자가 베어링부터 살폈습니다.</p></div></div>
-        <a href="#mining-demo">시간순으로 점검 기록 보기 <span aria-hidden="true">↓</span></a>
+        <p>포장 외관 검사 · 가상 사례</p>
+        <div><b>Routine</b><div><h3>평소의 검사 흐름</h3><p>정해진 순서에 따라 포장 외관을 살피고 검사 내용을 기록합니다.</p></div></div>
+        <div><b>Event</b><div><h3>숙련자가 재검사를 선택한 순간</h3><p>포장 표면의 줄무늬를 보고 한 번 더 검사하기로 했습니다. 재검사 결과는 아직 알 수 없습니다.</p></div></div>
+        <a href="#mining-demo">포장 검사 기록 따라가기 <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== EPISODE MINING · A2 가상 사례 ===== -->
+<!-- ===== EPISODE MINING · 포장 검사 가상 사례 ===== -->
 <section id="mining-demo" class="em-chapter dark" aria-labelledby="em-case-title">
   <div class="wrap">
     <div class="em-heading rv">
       <div>
         <div class="kick">Episode Mining · 연구 개발 알고리즘</div>
-        <h2 id="em-case-title">숙련자는 왜 <em>베어링부터</em> 점검했을까요?</h2>
+        <h2 id="em-case-title">숙련자는 왜 <em>재검사</em>를 선택했을까요?</h2>
       </div>
       <a href="#mining-research">연구 현황으로 이동 <span aria-hidden="true">↓</span></a>
     </div>
-    <div class="em-replay rv" role="group" aria-label="정기 점검 기록 시뮬레이션">
+    <div class="em-replay rv" role="group" aria-label="포장 외관 검사 기록 시뮬레이션">
       <div class="em-order">
-        <p><b>월 1회 정기 점검</b><span>벨트 장력 → 베어링 → 윤활</span></p>
-        <span>가상 사례 · 재구성 예시 · 합성 데이터</span>
+        <b>포장 외관 검사</b>
+        <span>가상 사례 · 시각과 기록은 재구성 예시입니다</span>
       </div>
       <div class="em-console">
-        <div class="em-trace">
-          <div class="em-sensor"><b>진동 센서</b><span>작업 순서 기준 · 구간별 예시</span></div>
-          <div class="em-plot" aria-hidden="true">
-            <svg viewBox="0 0 800 110" preserveAspectRatio="none">
-              <path class="em-rules" d="M0 20H800M0 55H800M0 90H800M100 0V110M300 0V110M500 0V110M700 0V110"/>
-              <g class="em-wave"><path/><path/><path/></g>
-            </svg>
-            <i></i><span class="em-unknown" hidden>?</span>
+        <div class="em-streams">
+          <div class="em-times" role="group" aria-label="작업 시점 선택">
+            <button type="button" aria-current="step"><time>09:10</time>검사 시작</button>
+            <button type="button"><time>09:11</time>줄무늬 관찰</button>
+            <button type="button"><time>09:12</time>재검사 선택</button>
+            <button type="button"><time>09:13</time>조치 기록</button>
           </div>
-          <div class="em-times" role="group" aria-label="시점 선택">
-            <button type="button" aria-current="step"><time>13:55</time>소음 확인</button>
-            <button type="button"><time>14:00</time>진동 증가</button>
-            <button type="button"><time>14:02</time>우선 점검</button>
-            <button type="button"><time>14:20</time>재측정</button>
-          </div>
-          <div class="em-record">
-            <div class="em-still" aria-hidden="true">
-              <img src="media/judge_tablet_poster.jpg" loading="lazy" width="640" height="360" alt="">
-              <img src="media/act_valve_poster.jpg" loading="lazy" width="640" height="360" alt="">
-              <span>현장 영상 예시</span>
+          <div class="em-feed">
+            <div class="em-lanes">
+              <div class="em-source em-frame" data-start="1">
+                <div class="em-crop" role="img" aria-label="투명 트레이를 확대한 검사 화면 예시">
+                  <span class="em-box" hidden></span>
+                  <span class="em-scan"></span>
+                </div>
+                <div>
+                  <b>현장 영상 <span>· 예시</span></b>
+                  <h3 id="em-sighting">포장 외관 확인 중</h3>
+                  <p id="em-observe">작업지시서에 따라 검사를 시작합니다.</p>
+                </div>
+              </div>
+              <div class="em-source" data-start="1">
+                <b>작업지시서</b><p>포장 외관을 확인하고 검사 내용을 기록하세요.</p>
+              </div>
+              <div class="em-source em-hmi" data-start="2">
+                <b>설비 알람<br>HMI 조작</b>
+                <div><p><time>09:11</time><span id="em-alarm"></span></p><p><time>09:12</time><span id="em-command"></span></p></div>
+              </div>
+              <div class="em-source em-events" data-start="1">
+                <b>검사 로그</b>
+                <table aria-label="시간별 검사와 작업 로그"><tbody></tbody></table>
+              </div>
+              <div class="em-source em-report" data-start="4">
+                <b>조치보고서</b><p id="em-report-text"></p>
+              </div>
             </div>
-            <div class="em-log">
-              <b></b><h3></h3><p></p>
-            </div>
+            <svg class="em-bundle" aria-hidden="true"></svg>
           </div>
         </div>
         <div class="em-file">
@@ -1188,9 +1333,10 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
             <button type="button">승인 후</button>
           </div>
           <div class="em-summary">
-            <h3></h3>
+            <div class="em-context"></div>
+            <h3></h3><p class="em-log"></p>
             <dl></dl>
-            <p></p>
+            <p class="em-note-line"></p>
           </div>
         </div>
       </div>
@@ -1353,41 +1499,7 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
     </div>
   </div>
 </section>
-<!-- ===== BENCHMARK ===== -->
-<section id="bench" class="dark sim">
-  <div class="wrap">
-    <div class="sec-head">
-<div><div class="kick cx rv">BENCHMARK</div><h2 class="rv">같은 작업 이력,<br><em>세 가지 분석 방식</em></h2></div>
-<p class="lead rv">동일한 원천 데이터로 공정 지연, 재작업, 작업 중단을 구분할 수 있는지 비교했습니다. EXPAI는 설비·공정·LOT와 표준작업절차(SOP), 과거 조치를 연결해 소형 사내 AI로 먼저 알렸습니다.</p>
-    </div>
-    <div class="bn-grid">
-      <div class="sim-win bn-win rv" style="transition-delay:.1s">
-        <div class="sim-top"><span class="d" style="background:#EF4444"></span><span class="d" style="background:#F59E0B"></span><span class="d" style="background:#10B981"></span><span class="ttl" id="bn-ttl">기능 비교 · 재구성 예시</span><span class="st" id="bn-st">WAITING</span></div>
-        <div class="bn-tabs" id="bn-tabs">
-<button class="t1"><small>온톨로지 기반</small><b>사내 AI</b><i></i></button>
-          <button class="t2"><small>최상위 AI</small><b>외부 언어모델</b><i></i></button>
-          <button class="t3"><small>EXPAI</small><b>Episode Brain</b><i></i></button>
-        </div>
-        <div class="bn-stage" id="bn-stage"></div>
-      </div>
-      <div class="bn-side rv" style="transition-delay:.16s">
-        <div class="bn-tbl"><table>
-<thead><tr><th scope="col">비교 항목</th><th scope="col">온톨로지<br>기반 비교군</th><th scope="col">최상위 AI<br>언어모델</th><th scope="col" class="c3">EXPAI<br>Episode Brain</th></tr></thead>
-<tbody>
-<tr><th scope="row">질문 전 자동 감지</th><td>없음</td><td>없음</td><td class="c3">먼저 알림</td></tr>
-<tr><th scope="row">생산 이슈 구분</th><td>큰 패턴에 묻힘</td><td>답이 매번 달라짐</td><td class="c3">현장 맥락으로 구분</td></tr>
-<tr><th scope="row">응답 방식</th><td>처음부터 다시 탐색</td><td>전체 데이터 분석</td><td class="c3">구성된 맥락으로 바로 응답</td></tr>
-<tr><th scope="row">원본 기록 확인</th><td>없음</td><td>일부</td><td class="c3">전부</td></tr>
-<tr><th scope="row">공장 밖 데이터 반출</th><td>없음</td><td>전체 반출</td><td class="c3">없음</td></tr>
-</tbody>
-        </table></div>
-<div class="bn-foot"><p>온톨로지 비교군은 객체와 관계 중심으로 자체 구현했으며 상용 제품을 직접 시험하지 않았습니다. 언어모델에는 문제별로 질문했고, 분석 범위를 지정하면 결과가 달라질 수 있습니다. EXPAI는 정상 범주와 Episode를 사전 구성한 뒤 응답했습니다. 이번 배포 환경에서 현재 서비스 중인 기능만 비교했으며 연구 개발 알고리즘은 제외했습니다.</p>
-          <button class="bn-play" onclick="bnOpen()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>비교 영상 보기</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+
 <div id="bnModal" role="dialog" aria-modal="true" aria-label="비교 영상" onclick="if(event.target===this)bnClose()"><button onclick="bnClose()" aria-label="닫기">×</button><video id="bnVid" src="media/bench_compare.mp4" poster="media/bench_compare_poster.jpg" controls playsinline preload="none"></video><div class="movie-copy"></div></div>
 <!-- ===== FILM ===== -->
 <section id="film">
@@ -1530,9 +1642,9 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
 <div class="appbar"><h2 id="mining-title">Episode Mining · 연구 개발 알고리즘</h2><button class="close" aria-label="닫기" autofocus>×</button></div>
 <div class="reading" tabindex="0" role="region" aria-labelledby="mining-title">
 <div><h3>현장 기록에서 판단의 단서를 찾습니다</h3><p>Episode Mining(연구 개발 알고리즘)은 작업 로그, 센서·알람, 현장 영상, 작업지시서와 조치보고서를 함께 살펴 경험의 후보를 자동으로 찾습니다. 반복되는 정상 작업(Routine)과 예외 상황에서의 판단·조치(Event)를 근거와 함께 Episode Brain에 남기는 연구입니다. 예를 들어 정해진 포장 검사 흐름은 일상 작업이고, 줄무늬를 보고 재검사를 선택한 일은 예외 상황입니다. 2026년 12월 특허를 출원했습니다.</p></div>
-<div><h3>가상 사례 · 숙련자는 왜 베어링부터 점검했을까요?</h3><p>월 1회 정기 점검 지시서는 벨트 장력, 베어링, 윤활 순입니다. 정비팀은 평소 이 순서로 점검합니다. 이날은 13:55 순회 중 소음을 확인했고, 14:00 이후 주기적 진동이 증가했습니다. 현장 영상에는 베어링 부근의 고음이 남았습니다.</p></div>
-<div><h3>관찰한 사실과 확인할 내용을 구분합니다</h3><p>14:02 담당자는 베어링부터 점검하고 그리스를 보충했습니다. 14:20 재가동 후 진동을 다시 측정했습니다. 보충 효과는 확인되지 않았습니다. 순서를 바꾼 이유는 담당자에게 확인할 사항입니다.</p></div>
-<div><h3>독립검증과 승인 후에만 다시 씁니다</h3><p>후보와 근거를 검토해 판단 기능을 독립적으로 검증합니다. 공장기술·공장관리 Agent는 승인한 버전만 사용합니다. 예를 들어 2호기에서도 같은 진동과 소음이 관찰됐는지 먼저 묻습니다. 담당자의 판단과 후속 관찰을 새 경험으로 남깁니다.</p></div>
+<div><h3>가상 사례 · 숙련자는 왜 재검사를 선택했을까요?</h3><p>정해진 포장 검사 흐름은 Routine입니다. 숙련자가 표면의 줄무늬를 보고 재검사를 선택한 일은 Event입니다. 영상에서 살핀 위치, 설비 알람과 조작 기록을 검사 로그, 지시서, 보고서와 함께 봅니다.</p></div>
+<div><h3>후보와 확인할 내용을 구분합니다</h3><p>재검사를 선택했다는 기록만으로는 불량 여부를 알 수 없습니다. 담당자에게 어떤 모양이 판단의 근거였는지 묻고 재검사 결과가 남았는지 확인합니다. 시연에 나오는 시각과 기록은 가상 예시입니다.</p></div>
+<div><h3>독립 검증과 승인을 거칩니다</h3><p>승인된 판단 기능만 다음 작업에 활용합니다. 비슷한 기록이 있어도 현재 조건이 같은지는 담당자가 직접 확인하고 조치를 결정합니다.</p></div>
 <div><h3>현장별 도입</h3><p>새 현장마다 데이터 연결, 권한 설정, 검수를 거칩니다. 공통으로 쓰는 것은 후보를 찾는 절차와 검증한 기능입니다. 적용 조건은 현장별 근거로 다시 확인합니다.</p></div>
 </div></dialog>
 <dialog id="approach" class="sheet" aria-labelledby="approach-title">
@@ -1590,6 +1702,7 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
 </div></dialog>
 
 <script defer src="assets/mining.js"></script>
+<script defer src="assets/motion.js"></script>
 <script>
 /* always start at the top (no browser scroll restoration on reload / back) */
 if('scrollRestoration' in history)history.scrollRestoration='manual'
@@ -1597,20 +1710,18 @@ if(!location.hash){document.documentElement.style.scrollBehavior='auto';scrollTo
 /* ===== utilities ===== */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)]
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
-const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+const motionPreference=matchMedia('(prefers-reduced-motion:reduce)')
+let reduced=motionPreference.matches
+motionPreference.addEventListener('change',e=>{reduced=e.matches;if(reduced)document.querySelectorAll('section video:not([controls])').forEach(el=>el.pause())})
 /* nav */
 new MutationObserver(()=>$('.burger').setAttribute('aria-expanded',$('#mnav').classList.contains('open'))).observe($('#mnav'),{attributes:true,attributeFilter:['class']})
 const nav=$('#nav');const navSc=()=>nav.classList.toggle('sc',scrollY>24);addEventListener('scroll',navSc,{passive:true});navSc()
 const navLinks=$$('#nav ul a:not(.cta)')
-$$('section[id]').forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=s.classList.contains('em-chapter')?'#mining':'#'+s.id;navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===id||(id==='#cortex-live'&&a.getAttribute('href')==='#reflex-live')))}}),{rootMargin:'-40% 0px -55% 0px'}).observe(s))
+$$('section[id]').forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=s.classList.contains('em-chapter')?'#mining':s.id==='experience'?'#brain':'#'+s.id;navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===id||(id==='#cortex-live'&&a.getAttribute('href')==='#reflex-live')))}}),{rootMargin:'-40% 0px -55% 0px'}).observe(s))
 /* reveal */
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'})
 $$('.rv').forEach(el=>ro.observe(el))
-/* counters */
-const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||e.target.dataset.done)return;e.target.dataset.done=1
-  const t=+e.target.dataset.t,sfx=e.target.dataset.s||'',t0=performance.now(),d=reduced?1:950
-  const tick=n=>{const k=clamp((n-t0)/d,0,1),v=Math.round(t*(1-Math.pow(1-k,3)));e.target.textContent=v.toLocaleString()+sfx;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.6})
-$$('.grow .cnt').forEach(el=>co.observe(el))
+
 function onVisible(el,cb,th=.2){new IntersectionObserver(es=>es.forEach(e=>cb(e.isIntersecting)),{threshold:th}).observe(el)}
 /* demo videos: play only while visible */
 $$('.sim video').forEach(v=>onVisible(v.closest('.demo-focus'),on=>{if(on&&!reduced)v.play().catch(()=>{});else v.pause()},.3))
@@ -1636,6 +1747,7 @@ $$('.sim video').forEach(v=>onVisible(v.closest('.demo-focus'),on=>{if(on&&!redu
  }
  btns.forEach((b,k)=>b.onclick=()=>play(k))
  hold.onclick=()=>{paused=!paused;play(i)}
+ motionPreference.addEventListener('change',()=>{paused=reduced;play(i)})
  onVisible($('#top'),v=>{visible=v;play(i)})
  document.addEventListener('visibilitychange',()=>play(i))
  new MutationObserver(()=>play(i)).observe($('#film-modal'),{attributes:true,attributeFilter:['class']})
@@ -1661,7 +1773,7 @@ const overlay=()=>$('dialog[open],#film-modal.open,#email-modal.open,#bnModal.on
 /* ===== PAGE SNAP (wheel = one section) + side nav ===== */
 {
   const secs=$$('section'),sn=$('#sidenav'),pbar=$('#pbar')
-  const names={top:'처음',problem:'현장의 문제',brain:'Episode Brain',mining:'Episode Mining','mining-flow':'경험의 축적','mining-demo':'베어링 점검 사례','mining-research':'접근 방식과 검증',ami:'AMI Core',rc:'제품','reflex-live':'공장기술','cortex-live':'공장관리','cs-live':'정비 상담',bench:'벤치마크',film:'영상',fields:'도입 사례',why:'도입 효과',growth:'주요 성과',locations:'거점과 협력',press:'언론 보도',contact:'문의'}
+  const names={top:'처음',problem:'현장의 문제',brain:'Episode Brain',experience:'문장 · 관계 · 사건',mining:'Episode Mining','mining-flow':'경험의 축적','mining-demo':'포장 검사 사례','mining-research':'접근 방식과 검증',ami:'AMI Core',rc:'제품','reflex-live':'공장기술','cortex-live':'공장관리','cs-live':'정비 상담',bench:'벤치마크',film:'영상',fields:'도입 사례',why:'도입 효과',growth:'주요 성과',locations:'거점과 협력',press:'언론 보도',contact:'문의'}
   secs.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',(i+1)+' '+names[s.id]);b.innerHTML='<span>'+(names[s.id]||s.id)+'</span>';b.onclick=()=>go(i);sn.appendChild(b)})
   const dots=$$('#sidenav button')
   let cur=0,lock=false,unlockAt=0
@@ -1700,79 +1812,12 @@ const overlay=()=>$('dialog[open],#film-modal.open,#email-modal.open,#bnModal.on
     if(['ArrowDown','PageDown',' '].includes(e.key)&&bot-(y+vh)<=6){e.preventDefault();if(!caseStep(s,1))go(cur+1)}
     if(['ArrowUp','PageUp'].includes(e.key)&&y-top<=6){e.preventDefault();if(!caseStep(s,-1))go(cur-1)}})
 }
-/* ===== 1. EPISODE MINER canvas ===== */
-function miner(cv,opts={}){
-  const ctx=cv.getContext('2d');let W=0,H=0
-  function rs(){const d=Math.min(devicePixelRatio||1,2);if(!cv.clientWidth||W===cv.clientWidth&&H===cv.clientHeight&&cv.width===Math.floor(W*d))return;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
-  rs();addEventListener('resize',rs)
-  const SP=opts.speed||70,STEP=3
-  let t=0,last=0,xGen=0,pts=[],evs=[],eps=[],spike=0,nextEv=8,n=0,running=false
-  const f=x=>{const s=x/60;return .28*Math.sin(s*1.1)+.12*Math.sin(s*3.7+1)+.08*Math.sin(s*7.3)}
-  const labels=opts.labels||['확인','조치','결과']
-  function gen(off){while(xGen<off+W+STEP){pts.push({x:xGen,y:f(xGen)+(Math.random()-.5)*.06+spike});xGen+=STEP;if(spike>0)spike=Math.max(0,spike-.09)}while(pts.length&&pts[0].x<off-20)pts.shift()}
-  function frame(now){
-    requestAnimationFrame(frame);if(!running||!W)return
-    const dt=last?Math.min(.05,(now-last)/1000):0;last=now;t+=dt
-    const off=t*SP
-    if(!n){
-      gen(W*.3-W)
-      spike=1.05
-      evs.push({x:xGen,id:++n,st:0})
-    }
-    gen(off)
-    if(t>nextEv){nextEv=t+(opts.every||4.5)+Math.random()*2.5;spike=1.05;n++;evs.push({x:xGen,id:n,st:0})}
-    const mid=H*(opts.mid||.62),amp=H*(opts.amp||.16),band=.36*amp;ctx.lineWidth=1
-    ctx.clearRect(0,0,W,H)
-    ctx.fillStyle='rgba(56,189,248,.10)';ctx.fillRect(0,mid-band,W,band*2)
-    ctx.strokeStyle='rgba(56,189,248,.35)';ctx.lineWidth=1;ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(0,mid-band);ctx.lineTo(W,mid-band);ctx.moveTo(0,mid+band);ctx.lineTo(W,mid+band);ctx.stroke();ctx.setLineDash([])
-    ctx.font='600 9.5px Pretendard Variable';ctx.fillStyle='rgba(148,163,184,.8)';ctx.fillText('NORMAL BAND',8,mid-band-6)
-    ctx.lineWidth=2;ctx.lineJoin='round'
-    for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];const bad=Math.abs(b.y)>.36
-      ctx.strokeStyle=bad?'#EF4444':'#38BDF8';ctx.beginPath();ctx.moveTo(a.x-off,mid-a.y*amp);ctx.lineTo(b.x-off,mid-b.y*amp);ctx.stroke()}
-    const D=(opts.moments||[40,150,280]).map(d=>d*Math.min(1,W/640)),ML=labels
-    const yAt=gx=>{const i=Math.round((gx-pts[0].x)/STEP);const q=pts[Math.max(0,Math.min(pts.length-1,i))];return q?mid-q.y*amp:mid}
-    for(const e of evs){const x=e.x-off;if(x<-360)continue
-      const yTop=mid-band-16
-      // event marker + T+0 label
-      ctx.strokeStyle='rgba(239,68,68,.55)';ctx.lineWidth=1;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(x,yTop-10);ctx.lineTo(x,H-26);ctx.stroke();ctx.setLineDash([])
-      ctx.fillStyle='#EF4444';ctx.beginPath();ctx.arc(x,yAt(e.x),5,0,6.3);ctx.fill();ctx.strokeStyle='rgba(239,68,68,.45)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,yAt(e.x),10+4*Math.sin(t*4),0,6.3);ctx.stroke()
-      ctx.font='700 10px Pretendard Variable';ctx.fillStyle='#FCA5A5';if(x>0&&x<W-52)ctx.fillText('EVENT',x+8,H-30)
-      // timeline bar from event through the action moments
-      const lastX=x+D[2],reach=Math.min(lastX,W-8)
-      if(reach>x){ctx.strokeStyle='rgba(167,139,250,.6)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,H-18);ctx.lineTo(reach,H-18);ctx.stroke()}
-      for(let i=0;i<3;i++){const mx=x+D[i];if(mx>W-4)break
-        const my=yAt(e.x+D[i])
-        ctx.strokeStyle='rgba(167,139,250,.55)';ctx.lineWidth=1;ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(mx,(opts.cardBottom||0)+i*10);ctx.lineTo(mx,H-18);ctx.stroke();ctx.setLineDash([])
-        ctx.fillStyle='#A78BFA';ctx.beginPath();ctx.arc(mx,my,4,0,6.3);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(mx,my,1.6,0,6.3);ctx.fill()
-        ctx.fillStyle='#A78BFA';ctx.beginPath();ctx.arc(mx,H-18,4.5,0,6.3);ctx.fill()
-        ctx.font='700 10px Pretendard Variable, sans-serif';ctx.fillStyle='#DDD6FE';if(mx>14&&mx<W-14)ctx.fillText(ML[i],mx-9,H-4)
-        if(!e['c'+i]){e['c'+i]=1;opts.onChunk&&opts.onChunk(i,e)}}
-      if(!e.st&&lastX<W*.55){e.st=1;eps.unshift({id:e.id,t0:t});if(eps.length>3)eps.pop();opts.onEpisode&&opts.onEpisode(e.id)}
-      if(e.st&&lastX>=0&&lastX<W-75){ctx.font='700 9.5px Pretendard Variable';ctx.fillStyle='#C4B5FD';ctx.fillText('EP-'+String(e.id).padStart(3,'0'),x+D[2]+12,H-30)}}
-    opts.onFrame&&opts.onFrame(evs,off,W,D)
-    while(evs.length&&evs[0].x-off<-260)evs.shift()
-    eps.forEach((p,i)=>{if(opts.noStack)return;const k=clamp((t-p.t0)/.5,0,1);const y=44+i*46,w=196,x=W-w-14+(1-k)*30
-      ctx.globalAlpha=k*(1-i*.22);ctx.fillStyle='rgba(255,255,255,.96)';ctx.beginPath();ctx.roundRect(x,y,w,38,9);ctx.fill()
-      ctx.fillStyle='#6366F1';ctx.beginPath();ctx.roundRect(x,y,4,38,2);ctx.fill()
-      ctx.font='700 10px Pretendard Variable';ctx.fillStyle='#6366F1';ctx.fillText('EP-'+p.id.toLocaleString(),x+14,y+15)
-      ctx.font='600 11px Pretendard Variable, sans-serif';ctx.fillStyle='#0F172A';ctx.fillText('전문가 행동 · 조작 → 판단 → 조치 저장',x+14,y+30);ctx.globalAlpha=1})
+onVisible($('#mining'),v=>{
+  for(const film of $$('#mining video')){
+    if(v&&!reduced)film.play().catch(()=>{})
+    else film.pause()
   }
-  requestAnimationFrame(frame)
-  onVisible(cv,v=>{running=v&&!reduced;if(!v)last=0;else rs()})
-}
-{const mvs=$$('#mining .mv'),ep=$('#episode-card'),epId=$('#episode-id');let tm=0
-  miner($('#miner2'),{speed:26,mid:.76,amp:.14,labels:['조작','판단','조치'],every:13,moments:[10,186,362],noStack:true,cardBottom:126,
-    onChunk:(i,e)=>{const m=mvs[i];m.classList.add('show','on');const v=m.querySelector('video');v.currentTime=0;v.play().catch(()=>{});setTimeout(()=>m.classList.remove('on'),2200)},
-    onEpisode:id=>{epId.textContent='EP-'+String(id).padStart(3,'0');ep.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>ep.classList.remove('on'),3200)},
-    onFrame:(evs,off,W,D)=>{const e=evs[evs.length-1];if(!e){mvs.forEach(m=>m.classList.remove('show'));return}
-      const x=e.x-off;mvs.forEach((m,i)=>{const mx=x+D[i];if(mx>W-4||mx<-90){m.classList.remove('show');return}m.style.left=mx+'px';m.style.top=(33+i*(W<490?0:4))+'px'})}})
-  onVisible($('#mining'),v=>{mvs.forEach(m=>{const vd=m.querySelector('video');if(v&&!reduced)vd.play().catch(()=>{});else vd.pause()})},.2)}
-/* ===== brain layers auto-cycle ===== */
-{const ls=$$('#layers .layer'),gs=['l0','l1','l2'].map(c=>$('.blab.'+c));let i=0,run=false
-  const set=k=>{ls.forEach((l,j)=>{l.classList.toggle('on',j===k);l.setAttribute('aria-pressed',j===k)});gs.forEach((g,j)=>{g.classList.toggle('on',j===k);g.setAttribute('aria-hidden',j!==k)})};set(0)
-  setInterval(()=>{if(!run||reduced||$("#layers:hover,#layers:focus-within"))return;i=(i+1)%3;set(i)},4200)
-  ls.forEach((l,j)=>l.onmouseenter=l.onclick=()=>{i=j;set(j)})
-  onVisible($('#brain'),v=>run=v)}
+})
 /* ===== mining pipeline auto-step ===== */
 {const st=$$('#pipe .st');let i=0,run=false
   setInterval(()=>{if(!run||reduced)return;i=(i+1)%st.length;st.forEach((s,j)=>s.classList.toggle('on',j===i))},1700)
@@ -1805,7 +1850,8 @@ function miner(cv,opts={}){
     [9.2,4,()=>{$('#rf-rep').textContent='현장 대응 보고서.docx · 원인과 조치 내역';return '결과를 기록해 다음 대응에 활용합니다.'}],
     [12.5,-1,null]]
   function frame(now){
-    requestAnimationFrame(frame);if(!running)return
+    if(!running||reduced){running=false;return}
+    requestAnimationFrame(frame)
     const dt=last?Math.min(.05,(now-last)/1000):0;last=now
     if(!W)rs();if(playing){off+=dt*SP
       const c=cyc+Math.floor((off+W*.7)/CYC)
@@ -1838,7 +1884,6 @@ function miner(cv,opts={}){
     ctx.font='700 '+labelSize+'px "Pretendard Variable", sans-serif';ctx.fillStyle=playing?'#6EE7B7':'#FCA5A5';ctx.fillText(playing?'JUDGE':'STOP',jx+6,45)
     if(!playing){const ax=(anomCyc-cyc)*CYC-off+CYC*.58;ctx.fillStyle='rgba(239,68,68,.12)';ctx.fillRect(ax,0,CYC*.24,H);ctx.fillStyle='#FCA5A5';ctx.fillText('이탈 신호',clamp(ax+4,8,W-68),65)}
   }
-  requestAnimationFrame(frame)
   function showStep(k){
     playing=false;seqT=S[k][0];si=k+1
     reset();stEl.textContent='담당자 확인';stop.classList.add('on')
@@ -1850,7 +1895,7 @@ function miner(cv,opts={}){
     s.tabIndex=0;s.setAttribute('role','button');s.onclick=()=>showStep(i)
     s.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();showStep(i)}}
   })
-  onVisible($('#reflex-live'),v=>{running=v&&!reduced;if(!v)last=0;else rs()})
+  onVisible($('#reflex-live'),v=>{if(!v){running=false;last=0;return}rs();if(!running&&!reduced){running=true;requestAnimationFrame(frame)}})
 }
 /* ===== 3. 공장관리 ===== */
 {
@@ -1901,43 +1946,16 @@ function miner(cv,opts={}){
 }
 /* ===== BENCHMARK ===== */
 {
-  const stage=$('#bn-stage'),tabs=$$('#bn-tabs button'),st=$('#bn-st'),ttl=$('#bn-ttl')
-  const wait=ms=>new Promise(r=>setTimeout(r,ms))
-  let running=false,loopId=0,cur=0
-  const add=(html,cls)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;stage.appendChild(d);while(stage.children.length>9)stage.firstChild.remove();return d}
-  const msg=(html,cls)=>add(html,'msg '+cls)
-  async function typing(ms){const d=add('<i></i><i></i><i></i>','typing');await wait(ms);d.remove()}
-  async function user(t,id){const d=msg('','u');for(let i=1;i<=t.length;i++){if(id!==loopId)return;d.textContent=t.slice(0,i);await wait(28)}await wait(450)}
-  function setTab(k){cur=k;tabs.forEach((b,i)=>{b.classList.toggle('on',i===k);const bar=b.querySelector('i');bar.style.transition='none';bar.style.width='0'})}
-  function tabTimer(ms){const bar=tabs[cur].querySelector('i');requestAnimationFrame(()=>{bar.style.transition='width '+ms+'ms linear';bar.style.width='100%'})}
-  const tests=[
-    ['자체 구현한 온톨로지와 사내 AI','작업 이력을 처음부터 다시 탐색했습니다.','작은 이상이 큰 패턴에 묻혀 이슈를 구분하기 어려웠습니다.','원본 기록 확인 불가 · 공장 내 처리'],
-    ['최상위 AI 언어모델','작업 이력 전체를 외부로 보내 문제별로 질문했습니다.','동일한 문제에도 답변이 달라졌습니다. 분석 범위를 지정하면 결과가 달라질 수 있습니다.','원본 일부 확인 · 전체 작업 이력 반출'],
-    ['EXPAI Episode Brain','공정 지연, 재작업, 작업 중단을 감지했습니다.','정상 범주와 과거 Episode를 사전에 구성해 현장 맥락으로 이슈를 구분했습니다.','원본 전부 확인 · 공장 내 처리']
+  const detail=[
+    '관계를 구성한 사내 AI는 질문마다 다시 탐색했고 작은 이슈를 구분하기 어려웠습니다.',
+    '외부 언어모델은 전체 이력을 분석했습니다. 같은 질문에 다른 답을 내놓기도 했습니다.',
+    'EXPAI는 질문 전에 이상을 알리고 근거 기록을 제시했습니다.'
   ]
-  const SCN=tests.map(([name,action,result,evidence],k)=>async id=>{
-    st.textContent=k===2?'자동 알림':'질문 후 분석'
-    if(!reduced)tabTimer(8500)
-    if(k!==2){
-      if(reduced)msg('생산 이슈가 있나요?','u')
-      else await user('생산 이슈가 있나요?',id)
-    }
-    if(id!==loopId)return
-    if(!reduced)await typing(650)
-    if(id!==loopId)return
-    msg('<span class="who">'+name+'</span>'+action,'a')
-    if(!reduced)await wait(1150)
-    if(id!==loopId)return
-    msg(result,'a')
-    if(!reduced)await wait(1050)
-    if(id!==loopId)return
-    add(evidence,'bn-verdict '+(k===2?'good':''))
-    if(!reduced)await wait(k===2?5650:4700)
+  const tabs=$$('#bn-tabs button')
+  tabs.forEach((b,i)=>b.onclick=()=>{
+    tabs.forEach((v,n)=>v.setAttribute('aria-pressed',String(n===i)))
+    $('#bn-stage .bn-verdict').textContent=detail[i]
   })
-  async function run(id,k){while(id===loopId){setTab(k);stage.innerHTML='';await SCN[k](id);if(reduced||id!==loopId)return;k=(k+1)%3}}
-  tabs.forEach((b,i)=>b.onclick=()=>{loopId++;running=true;run(loopId,i)})
-  const bars=$$('#bn-bars .tr i')
-  onVisible($('#bench'),v=>{if(v){bars.forEach(b=>b.style.width=b.dataset.w+'%');if(!running){running=true;run(++loopId,0)}}else if(running){running=false;loopId++}})
   window.bnOpen=()=>{$('#bnModal').classList.add('on');$('#bnModal button').focus();const v=$('#bnVid');v.currentTime=0;v.play().catch(()=>{})}
   window.bnClose=()=>{$('#bnModal').classList.remove('on');$('#bnVid').pause()}
   addEventListener('keydown',e=>{if(e.key==='Escape')bnClose()})

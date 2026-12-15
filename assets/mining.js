@@ -1,128 +1,176 @@
-// A2 가상 점검 기록. 화면에서 승인이나 실제 설비 조작을 실행하지 않는다.
+// 포장 외관 검사 가상 사례. 시간과 조작 내역은 예시이며 실제 설비에 연결되지 않는다.
 (() => {
   const root = document.getElementById('mining-demo')
   const find = selector => root.querySelector(selector)
-  const times = [...root.querySelectorAll('.em-times button')]
+  const rail = find('.em-times')
+  const times = [...rail.querySelectorAll('button')]
   const stages = [...root.querySelectorAll('.em-status button')]
-  const record = find('.em-record')
-  const summary = find('.em-summary')
+  const sources = [...root.querySelectorAll('.em-source')]
   const play = find('.em-play')
   const next = find('.em-next')
   const prev = find('.em-prev')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-
+  const compact = matchMedia('(max-width: 760px)')
   const entries = [
     {
-      source:'13:55 · 순회 기록', title:'설비에서 소음이 들립니다',
-      note:'정비팀이 순회 중 소음을 확인했습니다. 현장 영상에는 베어링 부근의 고음이 남았습니다.',
-      heading:'소음이 기록된 정기 점검', row:['관찰','베어링 부근에서 고음이 들림'],
-      message:'같은 작업의 진동 기록을 살펴보세요.', action:'진동 보기'
+      label:'Routine · 평소 작업',title:'정해진 순서로 검사합니다',
+      note:'작업지시서와 검사 시작 기록이 같은 시간축에 놓입니다.',
+      rows:[['기준','포장 외관 확인 후 기록'],['작업','09:10 검사 시작']],
+      message:'어떤 장면에서 평소와 다른 판단이 나올까요?',active:[0,1,3],action:'관찰 보기'
     },
     {
-      source:'14:00 이후 · 센서 기록', title:'주기적인 진동이 커집니다',
-      note:'센서에 진동 증가가 나타납니다. 지시서의 첫 점검 항목은 벨트 장력입니다.',
-      heading:'소음과 진동이 함께 나타난 날', row:['센서','14:00 이후 주기적 진동 증가'],
-      message:'숙련자는 어디부터 점검했을까요?', action:'조치 보기'
+      label:'Event · 관찰',title:'줄무늬가 눈에 띕니다',
+      note:'숙련자가 본 장면과 같은 시각에 남은 알람과 작업 로그를 함께 살핍니다.',
+      rows:[['영상','포장 표면의 줄무늬'],['알람','외관 확인 요청']],
+      message:'줄무늬만으로 불량 여부를 확정할 수 없습니다.',active:[0,2,3],action:'조치 보기'
     },
     {
-      source:'14:02 · 작업 로그', title:'베어링을 먼저 점검합니다',
-      note:'숙련자는 벨트 장력보다 베어링을 먼저 확인하고 그리스를 보충했습니다.',
-      heading:'베어링을 먼저 점검한 기록', row:['조치','베어링 우선 점검 후 그리스 보충'],
-      message:'점검 순서를 바꾼 이유는 아직 알 수 없습니다.', action:'재측정 보기'
+      label:'Event · 판단과 조치',title:'숙련자가 재검사를 선택합니다',
+      note:'조작 화면에 남은 선택과 검사 로그를 현장 영상에 연결합니다.',
+      rows:[['관찰','09:11 줄무늬 확인'],['조작','09:12 HMI에서 재검사 선택']],
+      message:'숙련자가 본 장면과 선택한 조치가 연결됐습니다.',active:[0,2,3],action:'기록 묶기'
     },
     {
-      source:'14:20 · 후속 관찰', title:'재가동 후 진동을 다시 잽니다',
-      note:'재측정 기록은 있지만 그리스 보충 효과는 확인되지 않았습니다.',
-      heading:'베어링을 먼저 점검한 기록', row:['후속','14:20 재측정 · 보충 효과 미확인'],
-      message:'이 기록을 Event 후보로 묶어 담당자에게 확인합니다.', action:'검토하기'
+      label:'Event · 경험 후보',title:'한 건의 후보 Episode',
+      note:'영상부터 조치보고서까지 한 사건으로 묶습니다.',
+      rows:[['관찰','포장 표면의 줄무늬'],['조치','숙련자가 재검사를 선택'],['결과','재검사 결과 미확인']],
+      message:'담당자의 검토가 필요한 후보입니다.',active:[0,1,2,3,4],action:'검토하기'
     },
     {
-      source:'담당자 검토 · Event 후보', title:'왜 순서를 바꾸셨나요?',
-      note:'센서 구간, 현장 영상과 작업 로그를 대조해 담당자의 판단 근거를 확인합니다.',
-      heading:'담당자에게 확인할 사항',
-      rows:[['판단','무엇을 보고 베어링부터 점검했나요?'],['결과','재측정에서 어떤 변화가 있었나요?']],
-      message:'보충 효과는 미확인입니다. 판단 기능은 독립 검증과 승인이 필요합니다.', action:'승인 후 예시'
+      label:'담당자 검토',title:'어떤 단서를 보셨나요?',
+      note:'담당자가 원래 기록을 대조하고 판단의 근거와 후속 결과를 확인합니다.',
+      rows:[['근거','어떤 모양을 보고 재검사를 택했나요?'],['결과','재검사 결과가 기록됐나요?']],
+      message:'결과는 미확인입니다. 판단 기능은 독립 검증과 승인이 필요합니다.',active:[0,4],action:'승인 후 예시'
     },
     {
-      source:'승인 후 재사용 예시 · 2호기', title:'이번에도 같은 징후가 있나요?',
-      note:'이전 점검 기록을 근거로 묻습니다. 2호기의 현재 상태를 확인하고 조치를 정하는 사람은 담당자입니다.',
-      heading:'Episode Brain에서 다시 찾은 경험',
-      rows:[['근거','이전에는 베어링을 먼저 점검했습니다.'],['확인','2호기에도 같은 진동과 소음이 있나요?']],
-      message:'승인을 가정한 예시입니다. 담당자의 판단과 후속 관찰은 새 경험으로 남습니다.', action:'처음부터'
+      label:'Episode Brain · 승인 후 예시',title:'다음 검사에서 다시 묻습니다',
+      note:'검증과 승인을 가정한 예시입니다. 이전 기록을 다음 판단의 근거로 제시합니다.',
+      rows:[['이전','줄무늬를 보고 재검사 선택'],['현재','이번에도 같은 무늬가 보이나요?']],
+      message:'실제 재검사 여부는 현장 담당자가 결정합니다.',active:[1,3,4],action:'처음부터'
     }
   ]
-
-  // Relative synthetic trace only. No post-maintenance value is implied.
-  const waves = [...root.querySelectorAll('.em-wave path')]
-  const cuts = [0, 300, 400, 500]
-  waves.forEach((path,i) => {
-    let line = ''
-    for(let x=cuts[i];x<=cuts[i+1];x++){
-      const amplitude = x<=300 ? 9 : 29+11*Math.sin((x-300)/10)
-      const y = 55 + amplitude*(Math.sin(x*.42)+.19*Math.sin(x*.91))
-      line += (x===cuts[i]?'M':'L')+x+' '+y.toFixed(1)
-    }
-    path.setAttribute('d',line)
+  const events = [
+    ['09:10','검사','외관 검사 시작'],
+    ['09:11','관찰','줄무늬 확인'],
+    ['09:12','조작','재검사 선택'],
+    ['09:13','기록','조치보고서 작성']
+  ]
+  const table = find('.em-events tbody')
+  const links = find('.em-bundle')
+  const paths = sources.map(()=>{
+    const path = document.createElementNS(links.namespaceURI,'path')
+    path.setAttribute('pathLength','1')
+    links.append(path)
+    return path
   })
-
-  let current = 0
-  let timer
+  // Only the reserved gutter carries the connections. Mobile routes down to the dossier.
+  function connect(){
+    const w=links.clientWidth, h=links.clientHeight
+    if(!w||!h) return
+    const end=compact.matches ? h : h/2
+    const positions=sources.map(row=>row.offsetTop+row.offsetHeight/2)
+    paths.forEach((path,i)=>{
+      const y=positions[i]
+      path.setAttribute('d',compact.matches
+        ? 'M0 '+y+' Q'+w*.65+' '+y+' '+w*.65+' '+(y+10)+' V'+(h-9)+' Q'+w*.65+' '+h+' 0 '+h
+        : 'M0 '+y+' C'+w*.57+' '+y+' '+w*.43+' '+end+' '+w+' '+end)
+    })
+  }
+  const resize=new ResizeObserver(connect)
+  resize.observe(find('.em-feed'))
+  sources.forEach(row=>resize.observe(row))
+  compact.addEventListener('change',connect)
+  let current=0,timer,typingTimer
+  const animations=[]
+  function animate(el,frames,options){
+    animations.push(el.animate(frames,options))
+  }
   function stop(){
     clearTimeout(timer)
-    timer = null
-    play.innerHTML = '<span aria-hidden="true">▶</span> 자동 재생'
+    timer=null
+    play.innerHTML='<span aria-hidden="true">▶</span> 자동 재생'
+  }
+  function writeNote(text){
+    const el=find('.em-note-line')
+    clearTimeout(typingTimer)
+    el.setAttribute('aria-label',text)
+    if(reduced.matches||!root.matches('.in-view')){
+      el.textContent=text
+      return
+    }
+    const stride=compact.matches ? 4 : 2
+    let i=0
+    function tick(){
+      i+=stride
+      el.textContent=text.slice(0,i)
+      if(i<text.length) typingTimer=setTimeout(tick,24)
+    }
+    tick()
   }
   function render(index,auto=false){
     stop()
-    current = index
-    const item = entries[index]
-    const time = Math.min(index,3)
-    const stage = Math.max(0,index-3)
-    const rows = item.rows || entries.slice(0,index+1).map(entry=>entry.row)
-    root.style.setProperty('--em-point', (time*25+12.5)+'%')
-    root.dataset.step = index+1
-    root.style.setProperty('--em-trace-end', [13,46,62.5,62.5][time]+'%')
-    find('.em-unknown').hidden = time!==3
+    for(const animation of animations)animation.cancel()
+    animations.length=0
+    current=index
+    const item=entries[index], time=Math.min(index,3), stage=Math.max(0,index-3)
+    rail.style.setProperty('--em-fraction',(time+.5)/times.length)
+    root.dataset.step=index+1
     times.forEach((button,i)=>{
       button.classList.toggle('past',i<time)
-      if(i===time && index<=3) button.setAttribute('aria-current','step')
+      if(i===time)button.setAttribute('aria-current','step')
       else button.removeAttribute('aria-current')
     })
     stages.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===stage)))
-    find('.em-log b').textContent = item.source
-    find('.em-log h3').textContent = item.title
-    find('.em-log p').textContent = item.note
-    summary.querySelector('h3').textContent = item.heading
-    const lines = item.rows || entries.slice(0,4).map(entry=>entry.row)
-    summary.querySelector('dl').replaceChildren(...lines.flatMap(([key,value],i)=>{
-      const dt = document.createElement('dt'), dd = document.createElement('dd')
-      dt.textContent = key
-      if(i<rows.length) dd.textContent = value
-      else {
-        dd.textContent = times[i].querySelector('time').textContent+' 기록 대기'
-        dd.className = 'em-waiting'
-      }
+    sources.forEach((row,i)=>{
+      const active=item.active.includes(i)
+      const pending=index+1<Number(row.dataset.start)
+      row.classList.toggle('em-lit',active)
+      row.classList.toggle('em-pending',pending)
+      paths[i].classList.toggle('linked',!pending)
+      paths[i].classList.toggle('hot',active)
+    })
+    find('.em-box').hidden=index===0
+    find('#em-sighting').textContent=index===0?'포장 외관 확인 중':'줄무늬 관찰 위치'
+    find('#em-observe').textContent=index===0?'정해진 순서로 외관을 확인합니다.':'숙련자가 살핀 부분을 표시했습니다.'
+    find('#em-alarm').textContent=index>0?'외관 확인 요청':'알람 대기'
+    find('#em-command').textContent=index>1?'재검사 선택':'조작 대기'
+    find('#em-report-text').textContent=index<3?'작성 전':'재검사 선택 · 결과 미확인'
+    const rows=events.slice(Math.max(0,time-1),time+1)
+    table.replaceChildren(...rows.map(values=>{
+      const tr=document.createElement('tr')
+      values.forEach(value=>tr.insertCell().textContent=value)
+      return tr
+    }))
+    find('.em-context').textContent=item.label
+    find('.em-summary h3').textContent=item.title
+    find('.em-log').textContent=item.note
+    find('.em-summary dl').replaceChildren(...item.rows.flatMap(([key,value])=>{
+      const dt=document.createElement('dt'), dd=document.createElement('dd')
+      dt.textContent=key
+      dd.textContent=value
       return [dt,dd]
     }))
-    summary.querySelector('p').textContent = item.message
-    prev.disabled = index===0
-    next.textContent = item.action + (index===5?' ↺':' →')
-    find('.em-count').textContent = (index+1)+' / '+entries.length
-    find('.em-readout').textContent = [(index+1)+'단계',item.source,item.title,item.note,item.heading,...rows.flat(),item.message].join('  ')
-    if(!reduced.matches){
-      const reveal = stage ? summary : summary.querySelectorAll('dd')[time]
-      for(const el of [record,reveal]){
-        el.getAnimations().forEach(animation=>animation.cancel())
-        el.animate([{opacity:.25,transform:'translateY(8px)'},{opacity:1,transform:'none'}],
-          {duration:320,delay:el===record?0:140,fill:'backwards',easing:'ease-out'})
+    writeNote(item.message)
+    prev.disabled=index===0
+    next.textContent=item.action+(index===5?' ↺':' →')
+    find('.em-count').textContent=(index+1)+' / '+entries.length
+    find('.em-readout').textContent=[(index+1)+'단계',item.label,item.title,item.note,...item.rows.flat(),item.message].join('  ')
+    if(!reduced.matches && root.classList.contains('in-view')){
+      const scan=find('.em-scan')
+      animate(scan,[{transform:'translateY(0)',opacity:0},{opacity:.8,offset:.3},{transform:'translateY(100%)',opacity:0}],{duration:650})
+      const panel=find('.em-summary')
+      animate(panel,[{opacity:.4,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:270,easing:'ease-out'})
+      for(const i of item.active){
+        const line=paths[i]
+        animate(line,[{strokeDashoffset:'1'},{strokeDashoffset:'0'}],{duration:420,delay:i*38,fill:'backwards',easing:'ease-out'})
       }
     }
-    // Playback ends at review. Reuse is a separate hypothetical example.
     if(auto && index<4){
-      play.innerHTML = '<span aria-hidden="true">Ⅱ</span> 일시 정지'
-      timer = setTimeout(()=>render(current+1,true),3800)
+      play.innerHTML='<span aria-hidden="true">Ⅱ</span> 일시 정지'
+      timer=setTimeout(()=>render(current+1,true),3800)
     }
   }
+
   function step(dir){
     if(current+dir<0 || current+dir>=entries.length) return false
     render(current+dir)
@@ -165,10 +213,11 @@
   },{passive:false})
   panel.addEventListener('touchcancel',()=>{start=null},{passive:true})
   new IntersectionObserver(([entry])=>{
-    if(!entry.isIntersecting) stop()
+    root.classList.toggle('in-view',entry.isIntersecting)
+    if(!entry.isIntersecting)stop()
   }).observe(root)
   document.addEventListener('visibilitychange',()=>{if(document.hidden) stop()})
-  reduced.addEventListener('change',stop)
+  reduced.addEventListener('change',()=>{stop();render(current)})
   window.miningReplay = {step}
   render(0)
 })()

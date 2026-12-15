@@ -1,0 +1,64 @@
+/* Shared motion and diagram presentation */
+#flow-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#top .hero{position:relative;z-index:1}
+#top .hero-foot{z-index:2}
+#mining .mine-vis{display:block;background:#0d2033}
+#mining .mine-vis .mv{position:absolute;top:14%!important;bottom:auto!important;right:auto!important;width:27%;max-width:175px;opacity:1;transform:translateX(-50%);border:1px solid #4c7592;box-shadow:none;will-change:auto}
+#mining .mine-vis .mv[data-i="0"]{left:18%!important}
+#mining .mine-vis .mv[data-i="1"]{left:50%!important}
+#mining .mine-vis .mv[data-i="2"]{left:82%!important}
+#mining .mine-vis .mv .al{text-align:center;background:#142e46;padding:6px}
+#mining .mv .al small{font-size:14px;color:#aae3fb}
+#mining .mv .al b{font-size:13px;letter-spacing:-.02em}
+#mining .mine-vis .ir-lines{inset:auto 0 17%;height:24%;stroke:#75c4e6;z-index:-1}
+#mining .mine-vis{isolation:isolate}
+#mining .em-merge{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);padding:7px 20px;border-radius:8px;background:#194761;border:1px solid #639abb;color:#d6f5ff;white-space:nowrap;font-size:15px;font-weight:680}
+#mining .episode-card.on{background:#f2f8fc;border-color:#bddbea;box-shadow:none}
+#mining .episode-card small{color:#125f81;font-size:13px;letter-spacing:0}
+#mining .episode-card span{font-size:13px}
+#mining .epi small{font-size:13px;letter-spacing:.02em}
+#mining .mine-vis .cap{font-size:13px}
+.em-example img{object-position:50% 68%;filter:saturate(.48) contrast(.95)}
+@media(min-width:1025px) and (max-height:759px){
+ #mining .mine-vis .mv .al b{display:none}
+ #mining .mine-vis .mv{max-width:142px}
+}
+@media(max-width:1024px){
+ #mining .mine-vis .ir-lines{bottom:18%;height:29%}
+ #mining .mine-vis .mv .al b{display:none}
+}
+@media(max-width:700px){
+ #mining .mine-vis .mv{top:18%!important}
+ #mining .em-merge{font-size:14px}
+ #mining .mine-vis .ir-lines{height:35%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .word-rise{display:inline-block}
+ .lift-words .word-rise{animation:word-arrive .57s cubic-bezier(.2,.75,.21,1) both;animation-delay:var(--wait)}
+ @keyframes word-arrive{0%{opacity:0;transform:translateY(.45em)}100%{opacity:1;transform:none}}
+ #top .lift-words .word-rise{animation-name:first-arrive}
+ @keyframes first-arrive{from{opacity:.78;transform:translateY(.11em)}to{opacity:1;transform:none}}
+ [data-rise].entered{animation:arrive .54s cubic-bezier(.21,.87,.32,1) both;animation-delay:var(--wait)}
+ @keyframes arrive{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+ .ir-lines path{transition:stroke-dashoffset .18s ease-out}
+ .em-path li:after{transform-origin:top;transform:scaleY(var(--scroll-line,1))}
+ .scan-zone{position:relative;isolation:isolate;overflow:hidden}
+ .scan-zone:after{content:"";position:absolute;pointer-events:none;inset:0;z-index:2;opacity:0;background:linear-gradient(transparent 86%,#94dafa20 99%,#94dafa9c)}
+ .scan-zone.detect:after{animation:trace-scan 1.15s ease-in-out}
+ @keyframes trace-scan{0%{transform:translateY(-100%);opacity:0}30%{opacity:.8}100%{transform:translateY(0);opacity:0}}
+ .cnt{font-variant-numeric:tabular-nums}
+}
+@media(pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference){
+ .hover-lens{position:fixed;left:0;top:0;width:290px;height:290px;pointer-events:none;opacity:0;z-index:81;border-radius:50%;background:radial-gradient(closest-side,rgba(89,189,231,.075),transparent);transition:opacity .2s}
+ .facet{position:relative;isolation:isolate;perspective:850px}
+ .facet .shine{position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:inherit;background:radial-gradient(ellipse at var(--px,50%) var(--py,50%),#9edffd38,transparent 62%);opacity:0;transition:opacity .25s}
+ .facet:hover .shine{opacity:1}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+ .lift-words .word-rise,[data-rise].entered{animation-duration:.36s}
+}
+@media(prefers-reduced-motion:reduce){
+ #flow-field,.hover-lens,.shine{display:none!important}
+ .ir-lines path{stroke-dashoffset:0!important}
+ .em-path li:after{transform:none!important}
+}
