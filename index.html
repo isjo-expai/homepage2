@@ -475,10 +475,6 @@ footer{padding:28px 0 22px;position:relative;z-index:1}
 .bn-foot p{font-size:11.5px;color:#64748B;line-height:1.5;flex:1;min-width:220px}
 .bn-play{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#fff;color:var(--ink);font-weight:700;font-size:13.5px;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
 .bn-play svg{width:14px;height:14px}
-#bnModal{position:fixed;inset:0;z-index:200;background:rgba(2,6,23,.86);display:none;align-items:center;justify-content:center;padding:24px}
-#bnModal.on{display:flex}
-#bnModal video{width:min(1200px,100%);max-height:86vh;border-radius:14px;background:#000;box-shadow:0 40px 120px -30px rgba(0,0,0,.9)}
-#bnModal button{all:unset;cursor:pointer;position:absolute;top:18px;right:22px;color:#fff;font-size:30px;line-height:1}
 @media(max-height:900px) and (min-width:1025px){#bench .lead{display:none}#bench .sec-head{grid-template-columns:1fr}.bn-bars{display:none}}
 @media(max-width:1024px){.bn-grid{grid-template-columns:1fr}.bn-win{height:auto;max-height:none;min-height:0}.bn-stage{min-height:460px}}
 @media(max-width:640px){.bn-tabs button b{display:none}.bn-tabs button small{font-size:12px}.bn-tabs button{padding:10px 8px}.bn-tbl th,.bn-tbl td{padding:8px 6px;font-size:11.5px}.bn-tbl .c3{font-size:12.5px}.bn-bar{grid-template-columns:92px 1fr 54px}}
@@ -899,8 +895,7 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
 .sim .rf-chart .stop{align-items:flex-end;bottom:8px}
 .sim .rf-chart .stop span{padding:5px 10px;background:#471e26e6;color:#ffe6e6}
 .sim .msg .why{padding:8px 14px}
-#bnModal,#film-modal{flex-direction:column}
-#bnModal video{max-height:73svh}
+#film-modal{flex-direction:column}
 #film-modal .box{width:min(1200px,100%,calc(71svh * 16 / 9))}
 .movie-copy{font:450 16px/1.55 var(--sans);color:#eef7fc;max-width:min(96%,950px);margin-top:18px;text-align:center}
 .movie-copy b{margin-right:12px;color:#afe3ff}
@@ -955,12 +950,11 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
  .sim .bn-play{align-self:flex-start}
  .sim .bn-tabs{padding-inline:8px}
  .sim .bn-win .bn-stage{min-height:380px;overflow:visible}
- #bnModal{padding-inline:10px}
  .movie-copy{font-size:15px}
  .movie-copy b{display:block;margin:0 0 5px}
 }
 @media(max-height:520px) and (orientation:landscape){
- #film-modal .box,#bnModal video{max-height:62svh}
+ #film-modal .box{max-height:62svh}
  .movie-copy{font-size:13px;margin-top:8px}
 }
 @media(min-width:1025px) and (max-height:960px){
@@ -989,6 +983,7 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
 <link rel="stylesheet" href="assets/mining.css">
 <link rel="stylesheet" href="assets/field.css">
 <link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/benchmark.css">
 </head>
 <body>
 <div id="pbar"></div><div id="sidenav" role="navigation" aria-label="섹션 바로가기"></div>
@@ -1074,11 +1069,11 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
       <div class="ir-test" data-rise>
         <div class="ir-query"><b>현장 작업 이력</b><span>생산 이슈가 있나요?</span></div>
         <div id="bn-tabs" aria-label="구성별 응답 보기" role="group">
-          <button type="button" aria-pressed="false"><b>온톨로지 비교군</b><span>객체와 관계를 자체 구현한 사내 AI</span><span>질문이 오면 처음부터 탐색</span><strong>찾기 어려움</strong><small>작은 이상이 큰 패턴에 묻힘</small></button>
+          <button type="button" aria-pressed="false"><b>자체 구현 사내 AI</b><span>설비와 공정의 관계를 온톨로지로 구성</span><span>질문을 받으면 처음부터 재탐색</span><strong>찾기 어려움</strong><small>작은 이상이 큰 패턴에 묻힘</small></button>
           <button type="button" aria-pressed="false"><b>외부 언어모델</b><span>작업 이력 전체를 외부로 보내 분석</span><span>문제별로 질문해 응답 확인</span><strong>응답 불안정</strong><small>같은 질문에도 답이 달라짐</small></button>
-          <button type="button" aria-pressed="true"><b>EXPAI Episode Brain</b><span>현장 맥락을 미리 구성한 소형 사내 AI</span><span>질문 전에 이상 감지</span><strong>세 이슈 구분</strong><small>지연 · 반복 · 중단 이력 확인</small></button>
+          <button type="button" aria-pressed="true"><b>EXPAI Episode Brain</b><span>현장 맥락을 미리 구성한 소형 사내 AI</span><span>질문 전에 이상 감지</span><strong>세 이슈 구분</strong><small>공정 지연 · 재작업 · 작업 중단</small></button>
         </div>
-        <div id="bn-stage" role="status"><span class="bn-verdict">EXPAI는 질문 전에 이상을 알리고 근거 기록을 제시했습니다.</span></div>
+        <div id="bn-stage" role="status"><span class="bn-verdict">EXPAI는 질문 전에 이상을 알리고 공정 지연, 재작업, 작업 중단을 구분했습니다.</span></div>
       </div>
       <table class="ir-table" data-rise aria-label="구성 방식에 따른 기능 다섯 가지 비교">
         <thead><tr><th scope="col">비교 항목</th><th scope="col">자체 구현<br>사내 AI</th><th scope="col">외부<br>언어모델</th><th scope="col">EXPAI<br>Episode Brain</th></tr></thead>
@@ -1092,8 +1087,8 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
       </table>
     </div>
     <div class="ir-formula" data-rise><b>설비 · 공정 · LOT 관계</b><span>＋</span><b>판단 기준 · SOP</b><span>＋</span><b>과거 조치 경험</b><span>→</span><strong>Agent가 활용할 현장 맥락</strong></div>
-    <div class="ir-scope"><p>동일한 원천 데이터로 현재 서비스 중인 기능을 비교했습니다. 온톨로지 비교군은 자체 구현했으며 상용 제품을 직접 시험하지 않았습니다. 언어모델은 분석 범위를 지정하면 결과가 달라질 수 있습니다. EXPAI는 정상 범주와 Episode를 사전 구성했습니다. 연구 개발 알고리즘은 제외했습니다.</p>
-      <button class="bn-play" onclick="bnOpen()"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>비교 영상 보기</button>
+    <div class="ir-scope"><p>동일한 원천 데이터로 현재 서비스 중인 기능을 비교했습니다. 사내 AI 비교군은 온톨로지를 자체 구현했으며 상용 제품을 직접 시험하지 않았습니다. 언어모델은 분석 범위를 지정하면 결과가 달라질 수 있습니다. EXPAI는 정상 범주와 Episode를 사전 구성했습니다. 연구 개발 알고리즘은 제외했습니다.</p>
+      <button class="bn-play" aria-haspopup="dialog" aria-controls="bnModal"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>비교 영상 보기</button>
     </div>
   </div>
 </section>
@@ -1500,7 +1495,59 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
   </div>
 </section>
 
-<div id="bnModal" role="dialog" aria-modal="true" aria-label="비교 영상" onclick="if(event.target===this)bnClose()"><button onclick="bnClose()" aria-label="닫기">×</button><video id="bnVid" src="media/bench_compare.mp4" poster="media/bench_compare_poster.jpg" controls playsinline preload="none"></video><div class="movie-copy"></div></div>
+<div id="bnModal" class="ir-page" role="dialog" aria-modal="true" aria-labelledby="bn-title">
+  <div class="br-player">
+    <div class="br-head">
+      <img src="images_html/expai_logo_dark.png" alt="EXPAI">
+      <h2 id="bn-title">생산 이슈 비교</h2>
+      <span class="br-count" aria-hidden="true"></span>
+      <button class="br-close" aria-label="비교 영상 닫기">×</button>
+    </div>
+    <div class="br-chapters" role="group" aria-label="비교 장면 이동">
+      <button>질문</button><button>사내 AI</button><button aria-label="외부 언어모델">외부 모델</button>
+      <button>EXPAI</button><button>판정 근거</button><button>결과</button>
+    </div>
+    <div class="br-stage" id="bn-stage-body" tabindex="0" role="region" aria-label="비교 내용">
+      <div class="br-intro">
+        <div class="ir-query"><b>현장 작업 이력</b><h3></h3></div>
+        <ol class="br-issues">
+          <li><b>공정 지연</b><span>정체 구간</span></li>
+          <li><b>재작업</b><span>반복 구간</span></li>
+          <li><b>작업 중단</b><span>중단 이력</span></li>
+        </ol>
+      </div>
+      <div class="br-method" hidden>
+        <div class="br-approach">
+          <h3></h3>
+          <p></p>
+          <div class="br-finding"><b></b><span></span></div>
+        </div>
+        <div class="br-window">
+          <dl class="br-facts"></dl>
+          <div class="br-crop" aria-hidden="true">
+            <video id="bnVid" src="media/bench_compare.mp4" poster="media/bench_compare_poster.jpg"
+              muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+          </div>
+        </div>
+      </div>
+      <div class="br-evidence" hidden>
+        <h3>세 방식의 결과가 달라진 이유</h3>
+        <dl></dl>
+      </div>
+      <div class="br-result" hidden>
+        <h3>다섯 항목으로 본 비교 결과</h3>
+      </div>
+    </div>
+    <div class="movie-copy" aria-live="polite" aria-atomic="true"></div>
+    <div class="br-controls" role="group" aria-label="비교 영상 재생 조작">
+      <button class="br-toggle" aria-label="재생"></button>
+      <span class="br-time"></span>
+      <input type="range" min="0" value="0" step="0.1" aria-label="비교 영상 재생 위치">
+      <button class="br-prev" aria-label="이전 장면">‹</button>
+      <button class="br-next" aria-label="다음 장면">›</button>
+    </div>
+  </div>
+</div>
 <!-- ===== FILM ===== -->
 <section id="film">
   <div class="wrap">
@@ -1703,6 +1750,7 @@ html:has(dialog[open],#film-modal.open,#email-modal.open,#bnModal.on){overflow:h
 
 <script defer src="assets/mining.js"></script>
 <script defer src="assets/motion.js"></script>
+<script defer src="assets/benchmark.js"></script>
 <script>
 /* always start at the top (no browser scroll restoration on reload / back) */
 if('scrollRestoration' in history)history.scrollRestoration='manual'
@@ -1765,7 +1813,7 @@ for(const modal of $$('#film-modal,#email-modal,#bnModal')){
     }
   }).observe(modal,{attributes:true,attributeFilter:['class']})
 }
-for(const b of $$('[onclick*="openFilm("],[onclick*="bnOpen("],[onclick*="openEmail("]')){
+for(const b of $$('[onclick*="openFilm("],.bn-play,[onclick*="openEmail("]')){
  b.addEventListener('click',()=>{for(const m of $$('#film-modal,#email-modal,#bnModal'))m._opener=b},true)
 }
 const overlay=()=>$('dialog[open],#film-modal.open,#email-modal.open,#bnModal.on,#mnav.open')
@@ -1944,24 +1992,6 @@ onVisible($('#mining'),v=>{
   }
   onVisible($('#cortex-live'),v=>{if(reduced){chat.innerHTML='<div class="msg u">팀별 생산량도 비교할 수 있어?</div><div class="msg a">팀별 담당 공정과 인원 자료를 추가해 주세요.</div>';return}if(v&&!running){running=true;run(++loopId)}else if(!v&&running){running=false;loopId++}})
 }
-/* ===== BENCHMARK ===== */
-{
-  const detail=[
-    '관계를 구성한 사내 AI는 질문마다 다시 탐색했고 작은 이슈를 구분하기 어려웠습니다.',
-    '외부 언어모델은 전체 이력을 분석했습니다. 같은 질문에 다른 답을 내놓기도 했습니다.',
-    'EXPAI는 질문 전에 이상을 알리고 근거 기록을 제시했습니다.'
-  ]
-  const tabs=$$('#bn-tabs button')
-  tabs.forEach((b,i)=>b.onclick=()=>{
-    tabs.forEach((v,n)=>v.setAttribute('aria-pressed',String(n===i)))
-    $('#bn-stage .bn-verdict').textContent=detail[i]
-  })
-  window.bnOpen=()=>{$('#bnModal').classList.add('on');$('#bnModal button').focus();const v=$('#bnVid');v.currentTime=0;v.play().catch(()=>{})}
-  window.bnClose=()=>{$('#bnModal').classList.remove('on');$('#bnVid').pause()}
-  addEventListener('keydown',e=>{if(e.key==='Escape')bnClose()})
-}
-/* ===== FILM ===== */
-/* The original recording is anonymized. Keep its public explanation legible at any viewport size. */
 const sceneText={
  reflex:[
   [0,'이상 신호 확인','정상 범위를 벗어난 구간을 확인합니다. 설비 정지는 담당자가 결정합니다.'],
@@ -1976,13 +2006,6 @@ const sceneText={
   [11,'계산 근거','계산에 쓴 원본 작업 이력과 기간을 담당자가 직접 확인할 수 있습니다.'],
   [15,'추가 자료 요청','팀별 비교에는 담당 공정과 인원 자료가 필요합니다. 자료가 없으면 추정하지 않습니다.'],
   [21,'의견 반영과 검증','담당자의 의견에 답변 근거를 첨부하고 같은 오류가 반복되는지 검증합니다.']
- ],
- bench:[
-  [0,'동일한 작업 이력','공정 지연, 재작업, 작업 중단을 구분하는 방식을 비교했습니다.'],
-  [11,'온톨로지 기반 비교군','사내에서 질문 후 탐색했습니다. 작은 이상이 큰 패턴에 묻혔고 원본 확인은 어려웠습니다.'],
-  [34,'최상위 AI 언어모델','작업 이력 전체를 외부로 전송했습니다. 같은 질문에도 답이 달라졌고 원본은 일부만 확인했습니다.'],
-  [52,'EXPAI Episode Brain','공장 안에서 정상 범주와 과거 조치를 미리 구성해 질문 전 이상을 알리고 원본을 제시했습니다.'],
-  [77,'비교 범위','자체 구현한 비교군으로 현재 서비스 기능을 비교했습니다. 상용 제품 직접 시험과 연구 개발 알고리즘은 제외했습니다.']
  ]
 }
 function caption(video,key,target){
@@ -2003,7 +2026,6 @@ for(const key of ['reflex','cortex']){
  const demo=document.getElementById(key+'-live')
  caption($('.vid video',demo),key,$('.demo-copy',demo))
 }
-caption($('#bnVid'),'bench',$('#bnModal .movie-copy'))
 const FILMS=[
  {src:'assets/overview.mp4',tag:'COMPANY FILM',title:'베테랑의 경험을 잇는 ExpertX',dur:'0:31',poster:'media/expai_intro_poster.jpg',chapters:[[0,'ExpertX'],[4,'숙련자의 판단'],[12,'Episode Brain'],[16,'공장기술'],[21,'공장관리'],[26,'정비 상담']]},
  {src:'media/reflex_demo.mp4',tag:'공장기술 AGENT',title:'이상 신호부터 복구 기록까지',dur:'0:27',poster:'media/reflex_demo_poster.jpg',chapters:[[0,'설비 신호'],[9,'이력 검색'],[13,'판단 근거'],[19,'점검과 복구'],[23,'보고서']]},
